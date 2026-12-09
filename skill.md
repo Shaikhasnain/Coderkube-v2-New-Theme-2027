@@ -44,7 +44,7 @@ Every standalone HTML page must preserve the exact zero-bloat stack from `index.
    }
    ```
 3. **Dependencies (Before Closing `</body>`)**:
-   - `https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js` (single icon library; invoke `lucide.createIcons({ attrs: { 'stroke-width': 1.85 } })` after template renders)
+   - `https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js` (single icon library; invoke `lucide.createIcons({ attrs: { 'stroke-width': 1.65 } })` after template renders)
    - `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js`
    - `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js`
    - `https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js`
