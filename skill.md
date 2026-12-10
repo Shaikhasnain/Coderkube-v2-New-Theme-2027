@@ -56,7 +56,7 @@ Every standalone HTML page must preserve the exact zero-bloat stack from `index.
 ### Step 1: Establish Page Chrome
 - Include the Bitwip-inspired pill-morph `nav` (`#main-nav` with `CoderKube/` `--ac2` superscript `/`, underline-animated links, compact theme `.cta.nav-cta` `Get a quote` pill with `.btn-ico`, morphing into centered frosted `.nav.is-pill` on `scrollY > 60` + `.on-dark` inversion over dark sections, and mobile `.nav-burger` + `#menu` overlay).
 - Include `#noise` (fixed SVG `<feTurbulence>` grain at `z-index: 0` behind `z-index: 1` sections), `#bar` (top scroll progress line), `.scroll-indicator` (`#rail` velocity-reactive right-edge tick wave on `>960px`, switching on `[data-nav-theme="dark"]`), and `#cur` (drag cursor on mobile/fallback `[data-cur]` tracks).
-- End every page with the dark rounded `.cta-big` (`#dots` interactive `<canvas>`, `data-nav-theme="dark"`) and the editorial `<footer>` featuring `.ft-logo-slot`, `.ft-cols`, and the character-animated `.ft-display` bold `Inter Tight` wordmark.
+- End every page with the dark rounded `.cta-big` (`#dots` interactive `<canvas>`, `data-nav-theme="dark"`) and the editorial `<footer>` featuring `.ft-logo-slot`, `.ft-cols`, and `.ft-bot`.
 
 ### Step 2: Structure Sections Using Editorial Rhythm
 - Use `5vw` horizontal gutters everywhere.

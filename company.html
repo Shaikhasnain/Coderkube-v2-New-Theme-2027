@@ -1,0 +1,3593 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Company &amp; About Us — CoderKube Technologies | Trusted IT Experts Since 2015</title>
+  <meta name="description"
+    content="About CoderKube Technologies: headquartered in Surat, Gujarat with 10+ years of experience, 4,000+ completed projects, 2,500+ global clients, and 75+ skilled professionals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #141414;
+      --mute: #6f6f6a;
+      --line: #e6e6e2;
+      --ac: #2438ff;
+      --ac2: #ff5a1f;
+      --f: 'Inter Tight', system-ui, sans-serif;
+      --d: 'Inter Tight', system-ui, sans-serif;
+      --hw: 'Caveat', cursive;
+      --sheet-r: clamp(24px, 3.2vw, 42px);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    *,
+    *:before,
+    *:after {
+      box-sizing: inherit;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      color-scheme: light;
+      overflow-x: clip;
+      scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px))
+    }
+
+    html.lenis,
+    html.lenis body {
+      height: auto
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 400 17px/1.55 var(--f);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased
+    }
+
+    header,
+    section,
+    footer,
+    .mq,
+    .bridge {
+      position: relative;
+      z-index: 1
+    }
+
+    /* Subtle Fixed Paper Grain (#noise) */
+    #noise {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    #noise:after {
+      content: "";
+      position: absolute;
+      inset: -10rem;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+      opacity: .038;
+      will-change: transform;
+      animation: noiseShift 1.1s steps(2) infinite
+    }
+
+    @keyframes noiseShift {
+      0% {
+        transform: translate3d(0, 0, 0)
+      }
+
+      25% {
+        transform: translate3d(-2%, 3%, 0)
+      }
+
+      50% {
+        transform: translate3d(3%, -2%, 0)
+      }
+
+      75% {
+        transform: translate3d(-3%, -3%, 0)
+      }
+
+      100% {
+        transform: translate3d(2%, 2%, 0)
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 4px
+    }
+
+    .big {
+      font-family: var(--d);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.06
+    }
+
+    .mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding: .14em .06em .22em;
+      margin: -.14em -.06em -.22em
+    }
+
+    .mask>span {
+      display: inline-block
+    }
+
+    [data-lucide] {
+      display: block;
+      flex: none
+    }
+
+    .lbl {
+      color: var(--mute);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .lbl:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ac2);
+      flex: none
+    }
+
+    .lbl em {
+      font-style: normal;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums
+    }
+
+    /* Layered Sheet Junctions */
+    .sheet-dark {
+      background: var(--fg);
+      color: #fff;
+      border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+      position: relative;
+      z-index: 2
+    }
+
+    .sheet-light {
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+      margin-top: calc(-1 * var(--sheet-r));
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 -18px 48px rgba(20, 20, 20, .14)
+    }
+
+    /* Top Scroll Bar */
+    #bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: var(--ac);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 95
+    }
+
+    /* Pill-Morph Header */
+    .nav {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+      transition: color .35s
+    }
+
+    .nav:after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: env(safe-area-inset-top, 0px);
+      height: 74px;
+      background: rgba(255, 255, 255, .84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      z-index: -1;
+      transition: opacity .35s
+    }
+
+    .nav.is-pill:after {
+      opacity: 0
+    }
+
+    .nav-bar {
+      pointer-events: auto;
+      position: relative;
+      margin: 0 5vw;
+      height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .nav-bar:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--pill-w, 720px);
+      height: 58px;
+      margin: -29px 0 0 calc(var(--pill-w, 720px) / -2);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(20, 20, 20, .08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      opacity: 0;
+      transform: scaleX(1.06);
+      transition: opacity .4s, transform .75s cubic-bezier(.22, 1, .36, 1), background-color .35s, border-color .35s;
+      pointer-events: none
+    }
+
+    .nav.is-pill .nav-bar {
+      transform: translateY(10px)
+    }
+
+    .nav.is-pill .nav-bar:before {
+      opacity: 1;
+      transform: scaleX(1)
+    }
+
+    .nav .logo {
+      position: relative;
+      z-index: 1;
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: -.04em;
+      flex: none;
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .nav .logo sup {
+      color: var(--ac2);
+      font-size: 1em;
+      margin-left: 2px
+    }
+
+    .nav.is-pill .logo {
+      transform: translateX(var(--pill-dl, 0px))
+    }
+
+    .nav-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 24px);
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .nav.is-pill .nav-right {
+      transform: translateX(var(--pill-dr, 0px))
+    }
+
+    .nav ul {
+      display: flex;
+      gap: clamp(14px, 1.7vw, 22px);
+      list-style: none;
+      font-size: 15px
+    }
+
+    .nav ul a {
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap
+    }
+
+    .nav ul a:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1.5px;
+      width: 100%;
+      background: var(--ac2);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .nav ul a:hover:after,
+    .nav ul a[aria-current="page"]:after {
+      transform: scaleX(1)
+    }
+
+    .nav ul a[aria-current="page"] {
+      color: var(--ac);
+      font-weight: 500
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--fg);
+      color: #fff;
+      padding: 5px 5px 5px 20px;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: 14.5px;
+      border: 0;
+      cursor: pointer;
+      transition: background .35s, color .35s, transform .25s
+    }
+
+    .cta .btn-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .35s, color .35s
+    }
+
+    .cta .btn-ico svg {
+      width: 14px;
+      height: 14px;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .cta:hover {
+      background: var(--ac)
+    }
+
+    .cta:hover .btn-ico svg {
+      transform: rotate(-45deg)
+    }
+
+    .cta.nav-cta {
+      padding: 4px 4px 4px 14px;
+      gap: 8px;
+      font-size: 13px;
+      background: var(--fg);
+      color: #fff
+    }
+
+    .cta.nav-cta .btn-ico {
+      width: 26px;
+      height: 26px
+    }
+
+    .cta.nav-cta .btn-ico svg {
+      width: 12.5px;
+      height: 12.5px
+    }
+
+    .cta.nav-cta:hover {
+      background: var(--ac)
+    }
+
+    .nav.is-pill.on-dark {
+      color: #fff
+    }
+
+    .nav.is-pill.on-dark ul a[aria-current="page"] {
+      color: #8b97ff
+    }
+
+    .nav.is-pill.on-dark .nav-bar:before {
+      background: rgba(24, 24, 26, .82);
+      border-color: rgba(255, 255, 255, .16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .35)
+    }
+
+    .nav.is-pill.on-dark .cta.nav-cta {
+      background: #fff;
+      color: var(--fg)
+    }
+
+    .nav.is-pill.on-dark .cta.nav-cta .btn-ico {
+      background: var(--fg);
+      color: #fff
+    }
+
+    .nav.is-pill.on-dark .cta.nav-cta:hover {
+      background: var(--ac);
+      color: #fff
+    }
+
+    .nav.is-pill.on-dark .cta.nav-cta:hover .btn-ico {
+      background: #fff;
+      color: var(--fg)
+    }
+
+    .nav-burger {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      height: 42px;
+      padding: 0 6px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .9);
+      font: 500 14px var(--f);
+      cursor: pointer;
+      transition: .3s
+    }
+
+    .burger-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--fg);
+      color: #fff;
+      position: relative;
+      display: grid;
+      place-items: center
+    }
+
+    .burger-ico svg {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s
+    }
+
+    .burger-ico .ico-close {
+      opacity: 0;
+      transform: rotate(-90deg) scale(.6)
+    }
+
+    .nav-burger[aria-expanded="true"] .burger-ico .ico-menu {
+      opacity: 0;
+      transform: rotate(90deg) scale(.6)
+    }
+
+    .nav-burger[aria-expanded="true"] .burger-ico .ico-close {
+      opacity: 1;
+      transform: rotate(0) scale(1)
+    }
+
+    #menu {
+      position: fixed;
+      inset: 0;
+      background: #e3e6ff;
+      color: var(--fg);
+      z-index: 49;
+      clip-path: circle(0 at calc(100% - 60px) 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: 5vw;
+      visibility: hidden
+    }
+
+    #menu a {
+      font: 500 clamp(2.4rem, 11vw, 5rem)/1.12 var(--d);
+      letter-spacing: -.04em;
+      width: fit-content
+    }
+
+    @media(max-width:900px) {
+
+      .nav ul,
+      .nav-cta {
+        display: none
+      }
+
+      .nav-burger {
+        display: inline-flex
+      }
+
+      .nav.is-pill .nav-bar,
+      .nav.is-pill .logo,
+      .nav.is-pill .nav-right {
+        transform: none
+      }
+
+      .nav.is-pill .nav-bar:before {
+        opacity: 0
+      }
+
+      .nav.is-pill:after {
+        opacity: 1
+      }
+    }
+
+    /* Microdose Right-Side Tick Indicator */
+    .scroll-indicator {
+      position: fixed;
+      right: clamp(16px, 2.2vw, 34px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 55;
+      width: 48px;
+      cursor: pointer;
+      touch-action: none
+    }
+
+    .scroll-indicator-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end
+    }
+
+    .scroll-tick {
+      height: 1px;
+      background: rgba(20, 20, 20, .16);
+      width: 22px;
+      flex-shrink: 0;
+      will-change: width, background-color
+    }
+
+    .scroll-tick-major {
+      height: 1px;
+      background: rgba(20, 20, 20, .3);
+      width: 38px;
+      flex-shrink: 0;
+      will-change: width, background-color
+    }
+
+    .rail-readout {
+      position: absolute;
+      right: 58px;
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      opacity: 0;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--fg);
+      transition: opacity .25s, transform .25s, background-color .25s, color .25s, border-color .25s
+    }
+
+    .rail-readout span {
+      color: var(--ac2);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums
+    }
+
+    .rail-readout b {
+      font-weight: 500
+    }
+
+    .scroll-indicator:hover .rail-readout,
+    .scroll-indicator.is-scrolling .rail-readout {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0)
+    }
+
+    .scroll-indicator.on-dark .rail-readout {
+      background: rgba(20, 20, 20, .88);
+      border-color: rgba(255, 255, 255, .18);
+      color: #fff
+    }
+
+    @media(max-width:960px) {
+      .scroll-indicator {
+        display: none
+      }
+    }
+
+    /* 01 · FULL-VIEWPORT KINETIC POSTER HERO + EXPANDING APERTURE STRIP */
+    .co-hero {
+      min-height: 100svh;
+      padding: calc(74px + clamp(22px, 3.6vh, 42px)) 5vw clamp(26px, 3.6vh, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(22px, 3.5vh, 38px);
+      position: relative;
+      overflow: hidden
+    }
+
+    .co-hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(680px circle at var(--mx, 75%) var(--my, 28%), rgba(36, 56, 255, .075), transparent 62%)
+    }
+
+    .co-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 2
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .meta i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ab36b;
+      display: block;
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(42, 179, 107, .55)
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px rgba(42, 179, 107, 0)
+      }
+    }
+
+    .co-quick-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .co-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--mute);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, .86)
+    }
+
+    .co-crumb a:hover,
+    .co-jump:hover {
+      color: var(--ac)
+    }
+
+    .co-crumb strong {
+      color: var(--fg);
+      font-weight: 500
+    }
+
+    .co-poster {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2.4vh, 26px);
+      margin: auto 0
+    }
+
+    .co-poster-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .co-poster-kicker .lbl {
+      margin-bottom: 0
+    }
+
+    .co-poster-sub {
+      font-size: clamp(15px, 1.2vw, 18px);
+      color: var(--mute);
+      max-width: 44ch;
+      line-height: 1.5
+    }
+
+    .poster-title {
+      font-family: var(--d);
+      font-weight: 500;
+      font-size: clamp(2.8rem, 7.6vw, 7.6rem);
+      line-height: .96;
+      letter-spacing: -.048em;
+      display: flex;
+      flex-direction: column;
+      gap: .08em
+    }
+
+    .poster-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .2em
+    }
+
+    .poster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: .16em .42em;
+      border-radius: 999px;
+      font-size: clamp(15px, 1.55vw, 22px);
+      font-weight: 500;
+      letter-spacing: -.015em;
+      line-height: 1.2;
+      vertical-align: middle;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s, border-color .3s, color .3s
+    }
+
+    .poster-pill svg {
+      width: 18px;
+      height: 18px
+    }
+
+    .poster-pill.is-blue {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff
+    }
+
+    .poster-pill.is-soft {
+      background: #e3e6ff;
+      border-color: rgba(36, 56, 255, .24);
+      color: var(--fg)
+    }
+
+    .poster-pill.is-warm {
+      background: #ffe6d9;
+      border-color: rgba(255, 90, 31, .28);
+      color: var(--fg)
+    }
+
+    .poster-pill:hover {
+      transform: translateY(-2px) scale(1.03)
+    }
+
+    .poster-city {
+      color: var(--ac);
+      display: inline-block;
+      min-width: 5.5ch;
+      transition: opacity .25s, transform .25s
+    }
+
+    .poster-city.is-swap {
+      opacity: 0;
+      transform: translateY(8px)
+    }
+
+    .poster-cta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px
+    }
+
+    .poster-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: #fff;
+      transition: border-color .25s, color .25s, transform .25s
+    }
+
+    .pill-link svg {
+      width: 14px;
+      height: 14px;
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .pill-link:hover {
+      border-color: var(--fg);
+      color: var(--ac)
+    }
+
+    .pill-link:hover svg {
+      transform: translateY(2px)
+    }
+
+    /* Interactive Bottom Discipline Aperture Strip (Replaces Hero Numbers) */
+    .ap-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      min-height: 168px
+    }
+
+    .ap-item {
+      position: relative;
+      flex: 1 1 0;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fafaf8;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      transition: flex-grow .6s cubic-bezier(.22, 1, .36, 1), background-color .4s, border-color .35s, color .35s
+    }
+
+    .ap-item.on {
+      flex-grow: 2.15;
+      border-color: transparent
+    }
+
+    .ap-item[data-ap="0"].on {
+      background: #141414;
+      color: #fff
+    }
+
+    .ap-item[data-ap="1"].on {
+      background: #e3e6ff;
+      color: var(--fg)
+    }
+
+    .ap-item[data-ap="2"].on {
+      background: #ffe6d9;
+      color: var(--fg)
+    }
+
+    .ap-item[data-ap="3"].on {
+      background: #e2efdc;
+      color: var(--fg)
+    }
+
+    .ap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .ap-no {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ac2);
+      font-variant-numeric: tabular-nums
+    }
+
+    .ap-item[data-ap="0"].on .ap-no {
+      color: #8b97ff
+    }
+
+    .ap-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: .65;
+      display: grid;
+      place-items: center;
+      transition: transform .35s
+    }
+
+    .ap-ico svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .ap-item.on .ap-ico {
+      opacity: 1;
+      transform: rotate(-10deg)
+    }
+
+    .ap-body h3 {
+      font: 500 clamp(1.05rem, 1.35vw, 1.32rem)/1.18 var(--d);
+      letter-spacing: -.025em
+    }
+
+    .ap-detail {
+      font-size: 13.5px;
+      line-height: 1.45;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity .35s, max-height .45s, margin-top .35s
+    }
+
+    .ap-item.on .ap-detail {
+      opacity: .84;
+      max-height: 84px;
+      margin-top: 6px
+    }
+
+    @media(max-width:960px) {
+      .co-hero {
+        min-height: auto;
+        padding-bottom: 42px
+      }
+
+      .ap-strip {
+        flex-direction: column;
+        min-height: auto
+      }
+
+      .ap-item.on {
+        flex-grow: 1
+      }
+    }
+
+    /* 02 · Story Manifesto (Clean Typographic Rhythm, Zero Redundant Boxes) */
+    .co-story {
+      padding: clamp(68px, 10vh, 114px) 5vw;
+      border-top: 1px solid var(--line)
+    }
+
+    .story-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start
+    }
+
+    .co-story h2.manifesto {
+      font-size: clamp(1.85rem, 3.6vw, 3.45rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      max-width: 24em
+    }
+
+    .co-story .w {
+      opacity: .18
+    }
+
+    .co-story .w-hi {
+      color: var(--fg);
+      background: linear-gradient(var(--ac), var(--ac)) no-repeat 0 94%/0 2px;
+      transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .3s
+    }
+
+    .co-story .w-hi.lit {
+      color: var(--ac);
+      background-size: 100% 2px
+    }
+
+    .story-aside {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(20px, 2.8vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .story-aside p {
+      font-size: 15px;
+      color: var(--mute);
+      line-height: 1.6
+    }
+
+    .story-commits {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line)
+    }
+
+    .story-commits div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px
+    }
+
+    .story-commits span {
+      color: var(--mute)
+    }
+
+    .story-commits strong {
+      font-weight: 500;
+      color: var(--fg)
+    }
+
+    @media(max-width:920px) {
+      .story-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .story-aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 24px
+      }
+    }
+
+    /* 03 · DARK SHEET: DUAL-POLARITY VISION <-> MISSION STAGE */
+    .co-vm {
+      padding: clamp(78px, 10.5vh, 120px) 5vw calc(clamp(78px, 10.5vh, 120px) + var(--sheet-r));
+      position: relative;
+      overflow: hidden
+    }
+
+    .co-vm .lbl {
+      color: rgba(255, 255, 255, .6)
+    }
+
+    .co-vm .lbl em {
+      color: #fff
+    }
+
+    .vm-arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 28px;
+      overflow: hidden
+    }
+
+    .vm-pole {
+      position: relative;
+      background: #141414;
+      padding: clamp(28px, 4vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(28px, 4.5vh, 48px);
+      cursor: pointer;
+      transition: background-color .5s ease, opacity .4s ease
+    }
+
+    .vm-pole:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      transition: opacity .5s ease;
+      background: radial-gradient(520px circle at 15% 15%, var(--pole-ac, #2438ff), transparent 68%)
+    }
+
+    .vm-pole[data-vm-pole="mission"]:before {
+      background: radial-gradient(520px circle at 85% 15%, #ff5a1f, transparent 68%)
+    }
+
+    .vm-pole.on {
+      background: #191a24
+    }
+
+    .vm-pole[data-vm-pole="mission"].on {
+      background: #1d1816
+    }
+
+    .vm-pole.on:before {
+      opacity: .48
+    }
+
+    @media(hover:hover) {
+      .vm-arena:has(.vm-pole.on) .vm-pole:not(.on) {
+        opacity: .68
+      }
+    }
+
+    .vm-pole>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .vm-pole-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .vm-pole-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #8b97ff;
+      font-weight: 500
+    }
+
+    .vm-pole[data-vm-pole="mission"] .vm-pole-kicker {
+      color: #ff8e66
+    }
+
+    .vm-pole-kicker i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      display: block
+    }
+
+    .vm-pole-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1), background .35s, border-color .35s
+    }
+
+    .vm-pole.on .vm-pole-orb {
+      background: var(--ac);
+      border-color: var(--ac);
+      transform: scale(1.08) rotate(12deg)
+    }
+
+    .vm-pole[data-vm-pole="mission"].on .vm-pole-orb {
+      background: var(--ac2);
+      border-color: var(--ac2)
+    }
+
+    .vm-pole-orb svg {
+      width: 18px;
+      height: 18px
+    }
+
+    .vm-quote {
+      font-family: var(--d);
+      font-weight: 500;
+      font-size: clamp(1.45rem, 2.35vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -.032em;
+      color: #fff
+    }
+
+    .vm-signals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .vm-signals span {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .78);
+      transition: border-color .3s, color .3s, background .3s
+    }
+
+    .vm-pole.on .vm-signals span {
+      border-color: rgba(255, 255, 255, .36);
+      background: rgba(255, 255, 255, .07);
+      color: #fff
+    }
+
+    .vm-switch-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: clamp(26px, 4vh, 42px)
+    }
+
+    .vm-switch-bar h2 {
+      font-size: clamp(2.2rem, 5.4vw, 4.8rem);
+      color: #fff;
+      max-width: 13ch
+    }
+
+    .vm-pills {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .vm-pills button {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, .7);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .3s, color .3s
+    }
+
+    .vm-pills button.on {
+      background: #fff;
+      color: var(--fg)
+    }
+
+    @media(max-width:900px) {
+      .vm-arena {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* 04 · LIGHT SHEET: WHY CHOOSE CODERKUBE (3x3 FILTERABLE ARCHITECTURAL GRID) */
+    .co-pillars {
+      padding: clamp(74px, 10vh, 114px) 5vw
+    }
+
+    .pil-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(30px, 4.5vh, 48px)
+    }
+
+    .pil-head h2 {
+      font-size: clamp(2.2rem, 6vw, 5.4rem);
+      max-width: 12ch
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: #fafaf8;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 5px;
+      flex-wrap: wrap
+    }
+
+    .tabs button {
+      background: transparent;
+      border: 0;
+      border-radius: 99px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mute);
+      cursor: pointer;
+      transition: background .25s, color .25s
+    }
+
+    .tabs button.on {
+      background: var(--fg);
+      color: #fff
+    }
+
+    .pil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-block: 1px solid var(--line)
+    }
+
+    .pil-card {
+      position: relative;
+      background: var(--bg);
+      padding: clamp(22px, 2.8vw, 32px) clamp(18px, 2.2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transition: background-color .35s, opacity .35s
+    }
+
+    .pil-card:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .35s;
+      background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgba(36, 56, 255, .065), transparent 65%)
+    }
+
+    .pil-card:hover:before {
+      opacity: 1
+    }
+
+    .pil-card:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--ac);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .pil-card:hover {
+      background: #fafaff
+    }
+
+    .pil-card:hover:after {
+      transform: scaleX(1)
+    }
+
+    .pil-card.is-hidden {
+      display: none
+    }
+
+    @media(hover:hover) {
+      .pil-grid:has(.pil-card:hover) .pil-card:not(:hover) {
+        opacity: .44
+      }
+    }
+
+    .pil-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .pil-no {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ac2);
+      font-variant-numeric: tabular-nums
+    }
+
+    .pil-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f3f4ff;
+      color: var(--ac);
+      display: grid;
+      place-items: center;
+      transition: background .3s, color .3s, transform .4s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .pil-ico svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .pil-card:hover .pil-ico {
+      background: var(--ac);
+      color: #fff;
+      transform: scale(1.08) rotate(-6deg)
+    }
+
+    .pil-card h3 {
+      font: 500 clamp(1.2rem, 1.75vw, 1.52rem)/1.18 var(--d);
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+      transition: color .3s
+    }
+
+    .pil-card:hover h3 {
+      color: var(--ac)
+    }
+
+    .pil-card p {
+      font-size: 14.5px;
+      color: var(--mute);
+      line-height: 1.55
+    }
+
+    @media(max-width:960px) {
+      .pil-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:620px) {
+      .pil-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* Handwritten Bridges */
+    .bridge {
+      padding: clamp(42px, 6.5vh, 76px) 5vw;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px
+    }
+
+    .bridge p {
+      font: 500 clamp(1.35rem, 2.5vw, 2.35rem)/1.18 var(--d);
+      letter-spacing: -.035em;
+      max-width: 24em
+    }
+
+    .bridge em {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--hw);
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(1.12rem, 1.65vw, 1.42rem);
+      line-height: 1.25;
+      color: var(--ac);
+      white-space: nowrap;
+      margin-left: auto;
+      padding: 2px 6px 4px;
+      transform: rotate(-1.5deg);
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .bridge:hover em {
+      transform: rotate(0deg) translateX(3px)
+    }
+
+    .bridge-svg {
+      width: clamp(64px, 6.8vw, 84px);
+      height: 26px;
+      flex: none;
+      overflow: visible;
+      margin-top: 2px
+    }
+
+    .bridge-svg path {
+      fill: none;
+      stroke: var(--ac);
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    @media(max-width:600px) {
+      .bridge em {
+        display: none
+      }
+    }
+
+    /* 05 · BITWIP-INSPIRED "CODERKUBE THROUGH THE YEARS" TIMELINE + STUDIO ANATOMY (#studio) */
+    .co-studio {
+      padding: clamp(74px, 10vh, 114px) 5vw;
+      border-top: 1px solid var(--line)
+    }
+
+    .studio-top {
+      margin-bottom: clamp(36px, 5.5vh, 62px)
+    }
+
+    .studio-top h2 {
+      font-size: clamp(2.4rem, 6vw, 5.6rem);
+      max-width: 13ch
+    }
+
+    .studio-top h2 em {
+      font-style: normal;
+      color: var(--ac)
+    }
+
+    .ck-histoire {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(18px, 2.4vw, 36px);
+      row-gap: 48px;
+      align-items: start
+    }
+
+    .ck-histoire-side {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: 108px;
+      display: grid;
+      gap: clamp(24px, 3vw, 44px)
+    }
+
+    .ck-histoire-txt {
+      display: grid;
+      gap: 16px;
+      color: var(--mute);
+      max-width: 44ch
+    }
+
+    .ck-histoire-txt .lead {
+      font: 500 clamp(1.3rem, 2vw, 1.75rem)/1.25 var(--d);
+      letter-spacing: -.03em;
+      color: var(--fg)
+    }
+
+    .ck-an-big {
+      display: flex;
+      align-items: flex-start;
+      font-family: var(--d);
+      font-weight: 500;
+      font-size: clamp(4.8rem, 8.6vw, 10.4rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      user-select: none
+    }
+
+    .ck-an-big__fen {
+      display: block;
+      height: 1em;
+      overflow: hidden
+    }
+
+    .ck-an-big__piste {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(calc(var(--k, 0) * -1em));
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ck-an-big__piste span {
+      display: block;
+      height: 1em
+    }
+
+    .ck-an-star {
+      flex: none;
+      width: .22em;
+      height: .22em;
+      margin: .1em 0 0 .08em;
+      color: var(--ac2);
+      transform: rotate(calc(var(--k, 0) * 72deg));
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ck-frise {
+      grid-column: 7 / -1;
+      position: relative
+    }
+
+    .ck-frise:before,
+    .ck-frise:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line)
+    }
+
+    .ck-frise:after {
+      width: 2px;
+      margin-left: -.5px;
+      background: var(--ac);
+      transform-origin: top;
+      transform: scaleY(var(--p, 0));
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ck-frise-beacon {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--ac2);
+      opacity: 0;
+      transform: translate3d(-50%, calc(var(--y, 0px) - 50%), 0) rotate(calc(var(--k, 0) * 72deg));
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .35s;
+      pointer-events: none
+    }
+
+    .ck-frise.is-parti .ck-frise-beacon {
+      opacity: 1
+    }
+
+    .ck-frise-list {
+      list-style: none;
+      border-top: 1px solid var(--line)
+    }
+
+    .ck-an {
+      display: grid;
+      grid-template-columns: minmax(84px, 1.5fr) 5fr;
+      gap: clamp(14px, 2.2vw, 32px);
+      align-items: baseline;
+      padding: clamp(22px, 2.8vw, 36px) 0 clamp(22px, 2.8vw, 36px) clamp(28px, 3.4vw, 52px);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color .3s
+    }
+
+    .ck-an:hover {
+      background: #fafaff
+    }
+
+    .ck-an__yr {
+      font: 500 clamp(1.45rem, 2.2vw, 2.15rem)/1 var(--d);
+      letter-spacing: -.035em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      transition: color .45s
+    }
+
+    .ck-an__body {
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ck-an__t {
+      font: 500 clamp(1.12rem, 1.65vw, 1.48rem)/1.28 var(--d);
+      letter-spacing: -.02em;
+      color: var(--fg);
+      margin-bottom: 4px;
+      transition: color .45s
+    }
+
+    .ck-an__d {
+      font-size: 14.5px;
+      color: var(--mute);
+      line-height: 1.5;
+      max-width: 48ch;
+      transition: color .45s, opacity .45s
+    }
+
+    .ck-an--accent .ck-an__t {
+      color: var(--ac);
+      font-size: clamp(1.25rem, 1.9vw, 1.68rem)
+    }
+
+    .ck-frise.is-vivant .ck-an:not(.is-lu) .ck-an__yr,
+    .ck-frise.is-vivant .ck-an:not(.is-lu) .ck-an__t {
+      color: rgba(20, 20, 20, .28)
+    }
+
+    .ck-frise.is-vivant .ck-an:not(.is-lu) .ck-an__d {
+      opacity: .42
+    }
+
+    .ck-frise.is-vivant .ck-an.is-cur .ck-an__body {
+      transform: translateX(8px)
+    }
+
+    .ck-frise.is-vivant .ck-an.is-cur .ck-an__yr {
+      color: var(--ac)
+    }
+
+    .ck-frise.is-vivant .ck-an.is-cur .ck-an__t {
+      color: var(--fg)
+    }
+
+    .ck-studio-foot {
+      grid-column: 7 / -1;
+      padding-left: clamp(28px, 3.4vw, 52px);
+      display: grid;
+      gap: 18px
+    }
+
+    .ck-studio-foot h3 {
+      font: 500 clamp(1.2rem, 1.8vw, 1.55rem)/1.2 var(--d);
+      letter-spacing: -.03em
+    }
+
+    .studio-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .studio-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    .studio-badges span i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ac);
+      display: block
+    }
+
+    @media(max-width:920px) {
+
+      .ck-histoire-side,
+      .ck-frise,
+      .ck-studio-foot {
+        grid-column: 1 / -1
+      }
+
+      .ck-histoire-side {
+        position: static
+      }
+
+      .ck-an-big {
+        display: none
+      }
+    }
+
+    @media(max-width:560px) {
+      .ck-an {
+        grid-template-columns: 1fr;
+        row-gap: 8px;
+        padding-left: 24px
+      }
+
+      .ck-studio-foot {
+        padding-left: 24px
+      }
+    }
+
+    /* 06 · THE WAY WE WORK — INTERACTIVE ENGINEERING RHYTHM + ANIMATED BLUEPRINT CANVAS */
+    .co-way {
+      padding: clamp(74px, 10.5vh, 118px) 5vw;
+      border-top: 1px solid var(--line)
+    }
+
+    .way-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(30px, 4.8vh, 48px)
+    }
+
+    .way-head h2 {
+      font-size: clamp(2.2rem, 5.6vw, 5.2rem);
+      max-width: 12ch
+    }
+
+    .way-head-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .way-count {
+      font-size: 14px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--mute);
+      margin-right: 4px
+    }
+
+    .way-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .25s, color .25s, border-color .25s
+    }
+
+    .way-arrow svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .way-arrow:hover {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: #fff
+    }
+
+    .way-theater {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: stretch
+    }
+
+    .way-accordion {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line)
+    }
+
+    .way-step {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 20px 18px;
+      cursor: pointer;
+      position: relative;
+      transition: background-color .35s
+    }
+
+    .way-step:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--ac);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .way-step.on {
+      background: #f4f5ff
+    }
+
+    .way-step.on:before {
+      transform: scaleY(1)
+    }
+
+    .way-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px
+    }
+
+    .way-step-l {
+      display: flex;
+      align-items: baseline;
+      gap: 14px
+    }
+
+    .way-step-no {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ac2);
+      font-variant-numeric: tabular-nums
+    }
+
+    .way-step h3 {
+      font: 500 clamp(1.25rem, 2vw, 1.7rem)/1.15 var(--d);
+      letter-spacing: -.03em;
+      transition: color .25s
+    }
+
+    .way-step.on h3 {
+      color: var(--ac)
+    }
+
+    .way-step-tag {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--mute);
+      white-space: nowrap
+    }
+
+    .way-step.on .way-step-tag {
+      border-color: rgba(36, 56, 255, .28);
+      color: var(--ac)
+    }
+
+    .way-step-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .way-step.on .way-step-body {
+      grid-template-rows: 1fr
+    }
+
+    .way-step-inner {
+      overflow: hidden
+    }
+
+    .way-step-inner p {
+      font-size: 15px;
+      color: #3b3b38;
+      line-height: 1.56;
+      padding-top: 12px;
+      max-width: 52ch
+    }
+
+    .way-canvas {
+      border-radius: 28px;
+      background: #141414;
+      color: #fff;
+      padding: clamp(24px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      min-height: 410px
+    }
+
+    .way-canvas:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none
+    }
+
+    .way-canvas>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .way-canvas-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .way-canvas-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .way-canvas-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ac2);
+      display: block
+    }
+
+    .way-svg-stage {
+      display: grid;
+      place-items: center;
+      min-height: 220px
+    }
+
+    .way-svg-stage svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto
+    }
+
+    .way-canvas-foot {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .way-canvas-foot small {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .6);
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .way-canvas-foot strong {
+      font-weight: 500;
+      font-size: 15px;
+      color: #8b97ff
+    }
+
+    @media(max-width:960px) {
+      .way-theater {
+        grid-template-columns: 1fr
+      }
+
+      .way-canvas {
+        min-height: 340px
+      }
+    }
+
+    @media(max-width:560px) {
+      .way-step-tag {
+        display: none
+      }
+    }
+
+    /* 07 · COMPACT 4-COLUMN COMPANY NUMBERS + STUDIO LINKS */
+    .stats {
+      padding: clamp(58px, 7.5vh, 88px) 5vw;
+      border-top: 1px solid var(--line)
+    }
+
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: clamp(26px, 4vh, 42px);
+      flex-wrap: wrap
+    }
+
+    .stats-head h2 {
+      font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+      max-width: 11em
+    }
+
+    .stats-aside {
+      max-width: 34ch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start
+    }
+
+    .stats-aside p {
+      font-size: 15px;
+      color: var(--mute);
+      line-height: 1.55
+    }
+
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #fff
+    }
+
+    .award-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ac2);
+      display: block
+    }
+
+    .ach-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-block: 1px solid var(--line)
+    }
+
+    .ach-row {
+      position: relative;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(20px, 2.5vw, 30px) clamp(16px, 2vw, 26px);
+      transition: background-color .35s ease, opacity .35s ease
+    }
+
+    .ach-row:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--ac);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ach-row:hover {
+      background: #fafaff
+    }
+
+    .ach-row:hover:after {
+      transform: scaleX(1)
+    }
+
+    @media(hover:hover) {
+      .ach-ledger:has(.ach-row:hover) .ach-row:not(:hover) {
+        opacity: .42
+      }
+    }
+
+    .ach-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .ach-no {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ac2);
+      font-variant-numeric: tabular-nums
+    }
+
+    .ach-tag {
+      font-size: 11px;
+      color: var(--mute);
+      letter-spacing: .04em;
+      text-transform: uppercase
+    }
+
+    .ach-val {
+      font: 500 clamp(2.7rem, 4.4vw, 4.4rem)/.96 var(--d);
+      letter-spacing: -.05em;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      white-space: nowrap;
+      padding-right: .04em;
+      margin: 6px 0 4px;
+      transition: color .3s
+    }
+
+    .ach-row:hover .ach-val {
+      color: var(--ac)
+    }
+
+    .ach-val em {
+      font-style: normal;
+      color: var(--ac2);
+      font-size: .56em;
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ach-row:hover .ach-val em {
+      transform: translateX(3px)
+    }
+
+    .ach-body h3 {
+      font: 500 clamp(1.15rem, 1.55vw, 1.42rem)/1.15 var(--d);
+      letter-spacing: -.03em;
+      margin-bottom: 6px;
+      transition: color .3s
+    }
+
+    .ach-row:hover .ach-body h3 {
+      color: var(--ac)
+    }
+
+    .ach-body p {
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.45
+    }
+
+    .studio-strip {
+      margin-top: clamp(24px, 3.6vh, 38px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px
+    }
+
+    .studio-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--mute)
+    }
+
+    .studio-clock strong {
+      color: var(--fg);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums
+    }
+
+    .rates {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .rates a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 13px;
+      background: #fff;
+      transition: border-color .25s, transform .25s
+    }
+
+    .rates a:hover {
+      border-color: var(--fg);
+      transform: translateY(-2px)
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 2px;
+      color: var(--ac2)
+    }
+
+    .stars svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      stroke: currentColor
+    }
+
+    @media(max-width:980px) {
+      .ach-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:760px) {
+      .stats-head {
+        flex-direction: column;
+        align-items: flex-start
+      }
+    }
+
+    @media(max-width:560px) {
+      .ach-ledger {
+        grid-template-columns: 1fr
+      }
+
+      .ach-row {
+        gap: 14px;
+        padding: 20px 4px
+      }
+
+      .ach-val {
+        font-size: clamp(2.5rem, 11vw, 3.4rem)
+      }
+    }
+
+    /* Marquees (Same as Home Page) */
+    .mq {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      padding: 22px 0;
+      white-space: nowrap;
+      background: var(--bg)
+    }
+
+    .mq div {
+      display: inline-flex;
+      gap: 56px;
+      padding-right: 56px;
+      will-change: transform
+    }
+
+    .mq span {
+      font-size: clamp(2rem, 5vw, 4.4rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      color: #bdbdb6
+    }
+
+    .mq span.f {
+      color: var(--fg)
+    }
+
+    .mq.sm {
+      border: 0;
+      background: transparent
+    }
+
+    .mq.sm span {
+      font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+      color: var(--mute);
+      letter-spacing: -.03em;
+      transition: color .25s
+    }
+
+    .mq.sm span:hover {
+      color: var(--fg)
+    }
+
+    .mq.mq-dark {
+      background: var(--fg);
+      border-block: 1px solid rgba(255, 255, 255, .12);
+      padding: 22px 0 calc(24px + var(--sheet-r))
+    }
+
+    .mq.mq-dark span {
+      color: rgba(255, 255, 255, .42)
+    }
+
+    .mq.mq-dark span.f {
+      color: #fff
+    }
+
+    /* Contact CTA Canvas */
+    .cta-big {
+      background: var(--fg);
+      color: var(--bg);
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+      padding: clamp(92px, 14vh, 144px) 5vw clamp(70px, 10vh, 104px);
+      text-align: center
+    }
+
+    .cta-big h2 {
+      font-size: clamp(2.2rem, 6vw, 5.9rem);
+      max-width: 13.5em;
+      margin: 0 auto 5vh
+    }
+
+    .cta-big .cta {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg)
+    }
+
+    .cta-big .cta .btn-ico {
+      background: var(--fg);
+      color: #fff
+    }
+
+    .cta-big .cta:hover {
+      background: var(--ac);
+      color: #fff
+    }
+
+    .cta-big>canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .cta-big>h2,
+    .cta-big>a {
+      position: relative;
+      z-index: 1
+    }
+
+    /* Footer */
+    footer {
+      padding: clamp(64px, 8.5vh, 104px) 5vw 36px;
+      border-top: 1px solid var(--line);
+      border-radius: clamp(28px, 3.6vw, 48px) clamp(28px, 3.6vw, 48px) 0 0;
+      margin-top: calc(-1 * var(--sheet-r));
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 -22px 54px rgba(20, 20, 20, .18);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(40px, 6vh, 68px);
+      background: var(--bg)
+    }
+
+    .ft-top {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(28px, 5vw, 70px);
+      align-items: start;
+      padding-bottom: clamp(32px, 5vh, 52px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ft-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start
+    }
+
+    .ft-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border: 1px dashed rgba(20, 20, 20, .24);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      min-width: 240px;
+      transition: border-color .3s
+    }
+
+    .ft-logo-slot:hover {
+      border-color: var(--ac)
+    }
+
+    .ft-logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--fg);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -.04em;
+      flex: none
+    }
+
+    .ft-logo-slot strong {
+      display: block;
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: -.04em;
+      line-height: 1.1
+    }
+
+    .ft-logo-slot strong sup {
+      color: var(--ac2)
+    }
+
+    .ft-logo-slot small {
+      display: block;
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 2px
+    }
+
+    .ft-tagline {
+      color: var(--mute);
+      font-size: 15px;
+      max-width: 34ch
+    }
+
+    .ft-cta-col h3 {
+      font: 500 clamp(1.6rem, 2.8vw, 2.6rem)/1.08 var(--d);
+      letter-spacing: -.04em;
+      max-width: 16em;
+      margin-bottom: 12px
+    }
+
+    .ft-cta-col p {
+      color: var(--mute);
+      max-width: 40ch;
+      margin-bottom: 20px
+    }
+
+    .ft-cta-col .cta {
+      margin: 0
+    }
+
+    .ft-cols {
+      display: grid;
+      gap: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr))
+    }
+
+    footer h4 {
+      color: var(--mute);
+      font-weight: 400;
+      font-size: 14px;
+      margin-bottom: 14px
+    }
+
+    footer li {
+      list-style: none;
+      margin-bottom: 7px;
+      font-size: 15px
+    }
+
+    footer li a {
+      position: relative;
+      display: inline-block
+    }
+
+    footer li a:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      height: 1px;
+      width: 100%;
+      background: var(--ac);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s
+    }
+
+    footer li a:hover {
+      color: var(--ac)
+    }
+
+    footer li a:hover:after {
+      transform: scaleX(1);
+      transform-origin: left
+    }
+
+    .ft-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .ft-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .ft-legal a:hover {
+      color: var(--fg)
+    }
+
+    .ft-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color .25s, background .25s, color .25s
+    }
+
+    .ft-top-btn .ico svg {
+      width: 13px;
+      height: 13px
+    }
+
+    .ft-top-btn:hover {
+      border-color: var(--fg);
+      background: var(--fg);
+      color: #fff
+    }
+
+    @media(max-width:820px) {
+      .ft-top {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      #noise:after,
+      .meta i {
+        animation: none !important
+      }
+
+      .co-story .w,
+      .mask>span {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      .ck-an-big__piste,
+      .ck-an-star,
+      .ck-frise:after,
+      .ck-frise-beacon,
+      .ck-an__body {
+        transition: none !important
+      }
+
+      .co-story .w-hi {
+        color: var(--ac);
+        background-size: 100% 2px
+      }
+
+      .cta,
+      .cta .btn-ico,
+      .ap-item,
+      .vm-pole,
+      .pil-card,
+      .way-step {
+        transition: color .2s, background-color .2s, border-color .2s
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="noise" aria-hidden="true"></div>
+
+  <aside class="scroll-indicator" id="rail" aria-label="Section progress">
+    <div class="rail-readout" id="rail-readout" aria-hidden="true"><span id="rail-idx">01</span><b
+        id="rail-lbl">Company</b></div>
+    <div class="scroll-indicator-track" id="rail-track"></div>
+  </aside>
+
+  <nav class="nav" id="main-nav" aria-label="Primary" data-nav>
+    <div class="nav-bar">
+      <a class="logo" href="index.html">CoderKube<sup>/</sup></a>
+      <div class="nav-right">
+        <ul>
+          <li><a href="company.html" aria-current="page">Company</a></li>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#stack">Tech Stack</a></li>
+          <li><a href="index.html#process">Process</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="cta nav-cta" href="index.html#quote">Get a quote<span class="btn-ico"><i
+              data-lucide="arrow-right"></i></span></a>
+        <button class="nav-burger" id="bg" type="button" aria-expanded="false" aria-controls="menu"
+          aria-label="Toggle menu"><span>Menu</span><span class="burger-ico" aria-hidden="true"><i data-lucide="menu"
+              class="ico-menu"></i><i data-lucide="x" class="ico-close"></i></span></button>
+      </div>
+    </div>
+  </nav>
+  <div id="bar" aria-hidden="true"></div>
+  <div id="menu" aria-hidden="true">
+    <a href="company.html">Company</a><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a
+      href="index.html#stack">Tech Stack</a><a href="index.html#process">How we work</a><a
+      href="index.html#reviews">Reviews</a><a href="index.html#quote">Get a quote</a>
+  </div>
+
+  <!-- 01 · FULL-VIEWPORT KINETIC POSTER HERO -->
+  <header class="co-hero" id="top">
+    <div class="co-hero-top">
+      <p class="meta"><i></i><span>Adajan, Surat HQ · <span data-tz="Asia/Kolkata">--:-- IST</span> · Working
+          Globally</span></p>
+      <div class="co-quick-nav">
+        <div class="co-crumb"><a href="index.html">Home</a><span>/</span><strong>About Us</strong></div>
+      </div>
+    </div>
+
+    <div class="co-poster">
+      <div class="co-poster-kicker">
+        <div class="lbl"><em>01</em> · CoderKube Technologies</div>
+        <p class="co-poster-sub">Headquartered in Surat, Gujarat — 75+ engineers, designers &amp; strategists crafting
+          high-performing digital products since 2015.</p>
+      </div>
+
+      <h1 class="poster-title" id="poster-title">
+        <span class="poster-line"><span>We engineer</span> <button type="button" class="poster-pill is-soft"
+            id="poster-craft-btn"><i data-lucide="code-2"></i><span>Web · Mobile · Cloud</span></button></span>
+        <span class="poster-line"><span>digital excellence</span> <a class="poster-pill is-blue" href="#vision">Since
+            2015 <i data-lucide="arrow-down"></i></a></span>
+        <span class="poster-line"><span>from Surat to</span> <span class="poster-city"
+            id="poster-city">London</span><span style="color:var(--ac2)">/</span></span>
+      </h1>
+
+      <div class="poster-cta-row">
+        <div class="poster-actions">
+          <a class="cta" href="index.html#quote">Start a project with us <span class="btn-ico"><i
+                data-lucide="arrow-right"></i></span></a>
+          <a class="pill-link" href="#vision">Explore Vision &amp; Mission <i data-lucide="arrow-down"></i></a>
+        </div>
+        <span style="font-size:13.5px;color:var(--mute)">Hover or tap any craft aperture below ↓</span>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Craft Aperture Strip (No Hero Numbers!) -->
+    <div class="ap-strip" id="ap-strip" aria-label="Core studio disciplines">
+      <button type="button" class="ap-item on" data-ap="0">
+        <div class="ap-top"><span class="ap-no">01</span><span class="ap-ico"><i data-lucide="globe"></i></span></div>
+        <div class="ap-body">
+          <h3>Custom Web &amp; Commerce</h3>
+          <p class="ap-detail">Tailored web design, WordPress systems, React/Laravel engineering &amp; Shopify stores.
+          </p>
+        </div>
+      </button>
+      <button type="button" class="ap-item" data-ap="1">
+        <div class="ap-top"><span class="ap-no">02</span><span class="ap-ico"><i data-lucide="smartphone"></i></span>
+        </div>
+        <div class="ap-body">
+          <h3>iOS &amp; Android Mobile</h3>
+          <p class="ap-detail">Native iPhone/Android apps and cross-platform Flutter &amp; React Native builds.</p>
+        </div>
+      </button>
+      <button type="button" class="ap-item" data-ap="2">
+        <div class="ap-top"><span class="ap-no">03</span><span class="ap-ico"><i data-lucide="shield-check"></i></span>
+        </div>
+        <div class="ap-body">
+          <h3>Cloud Ops &amp; 24/7 Care</h3>
+          <p class="ap-detail">Resilient cloud deployment, thorough QA audits &amp; proactive ongoing maintenance.</p>
+        </div>
+      </button>
+      <button type="button" class="ap-item" data-ap="3">
+        <div class="ap-top"><span class="ap-no">04</span><span class="ap-ico"><i data-lucide="trending-up"></i></span>
+        </div>
+        <div class="ap-body">
+          <h3>SEO &amp; Growth Strategy</h3>
+          <p class="ap-detail">Data-driven search optimization, PPC &amp; conversion funnels engineered for ROI.</p>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <div class="mq sm" data-sp="1">
+    <div>
+      <span>Shahbandr</span><span>Alder</span><span>Alto</span><span>Autohelp</span><span>Connectfully</span><span>Diamond
+        Emporium</span><span>Doran Estates</span><span>Fortress</span><span>Girl
+        Environment</span><span>Lindelli</span><span>Memo</span><span>Peeq</span>
+    </div>
+  </div>
+
+  <!-- 02 · MANIFESTO (Typographic Rhythm Only — Zero Redundant Boxes) -->
+  <section class="co-story" id="story">
+    <div class="lbl"><em>02</em> · Who we are</div>
+    <div class="story-wrap">
+      <h2 class="manifesto" id="split">We collaborate closely with every client to gain deep clarity on their
+        requirements, crafting custom web design, web development, Android &amp; iPhone apps, cloud services, SEO, QA,
+        and ongoing support that consistently exceed expectations.</h2>
+      <aside class="story-aside">
+        <p>Our commitment to excellence, clear communication, and proactive maintenance ensures your websites and
+          digital platforms remain fast, secure, and operating at full potential years after launch.</p>
+        <div class="story-commits">
+          <div><span>Headquarters</span><strong>Adajan, Surat · India</strong></div>
+          <div><span>Global Reach</span><strong>US · UK · Europe · Australia</strong></div>
+          <div><span>Core Standard</span><strong>Custom Engineering, Zero Templates</strong></div>
+        </div>
+        <a class="pill-link" href="https://coderkube.com/about-us/" target="_blank" rel="noopener"
+          style="width:fit-content">View agency brochure <i data-lucide="arrow-up-right"></i></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 · DARK SHEET: DUAL-POLARITY VISION <-> MISSION STAGE -->
+  <section class="co-vm sheet-dark" id="vision" data-nav-theme="dark">
+    <div class="lbl"><em>03</em> · Purpose &amp; Direction</div>
+    <div class="vm-switch-bar">
+      <h2 class="big">Two forces driving every line of code</h2>
+      <div class="vm-pills" role="tablist" aria-label="Highlight Vision or Mission">
+        <button type="button" class="on" role="tab" aria-selected="true" data-vm="vision">01 · Our Vision</button>
+        <button type="button" role="tab" aria-selected="false" data-vm="mission">02 · Our Mission</button>
+      </div>
+    </div>
+
+    <div class="vm-arena" id="vm-arena">
+      <article class="vm-pole on" data-vm-pole="vision" tabindex="0">
+        <div class="vm-pole-head">
+          <span class="vm-pole-kicker"><i></i>01 · Where we are going · Vision</span>
+          <span class="vm-pole-orb" aria-hidden="true"><i data-lucide="compass"></i></span>
+        </div>
+        <blockquote class="vm-quote">“To be a globally recognized leader in IT services, renowned for delivering
+          innovative and high-quality solutions that drive business success in a rapidly evolving digital world.”
+        </blockquote>
+        <div class="vm-signals">
+          <span>Global Leadership</span><span>Future-Ready Innovation</span><span>Measurable Business Growth</span>
+        </div>
+      </article>
+
+      <article class="vm-pole" data-vm-pole="mission" tabindex="0">
+        <div class="vm-pole-head">
+          <span class="vm-pole-kicker"><i></i>02 · How we get there · Mission</span>
+          <span class="vm-pole-orb" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        </div>
+        <blockquote class="vm-quote">“To provide best-in-class IT services by utilizing advanced technologies, working
+          closely with clients to develop tailored solutions, and offering exceptional support for continuous
+          performance.”</blockquote>
+        <div class="vm-signals">
+          <span>Advanced Stacks</span><span>Close Co-Creation</span><span>Continuous Asset Optimization</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 · LIGHT SHEET: WHY CHOOSE CODERKUBE (9 PILLARS) -->
+  <section class="co-pillars sheet-light" id="pillars">
+    <div class="lbl"><em>04</em> · Why Choose CoderKube</div>
+    <div class="pil-head">
+      <h2 class="big">Nine reasons global brands stay with us</h2>
+      <div class="tabs" id="pil-tabs" role="tablist" aria-label="Filter company strengths">
+        <button type="button" class="on" data-cat="all" aria-selected="true">All (9)</button>
+        <button type="button" data-cat="approach" aria-selected="false">Partnership</button>
+        <button type="button" data-cat="engineering" aria-selected="false">Engineering</button>
+        <button type="button" data-cat="growth" aria-selected="false">Growth &amp; Care</button>
+      </div>
+    </div>
+    <div class="pil-grid" id="pil-grid"></div>
+  </section>
+
+  <a class="bridge" href="#way">
+    <p>Great software is built when discipline meets creativity.</p><em>Next: The Way We Work</em><svg
+      class="bridge-svg" viewBox="0 0 84 26" aria-hidden="true">
+      <path d="M4 15 Q42 5 78 14.5 M72.6 7.3 L78 14.5 L69.7 18" />
+    </svg>
+  </a>
+
+  <!-- 05 · BITWIP-INSPIRED STUDIO & DECADE STORY ("CODERKUBE THROUGH THE YEARS") -->
+  <section class="co-studio" id="studio">
+    <div class="lbl"><em>05</em> · Studio &amp; Decade Story</div>
+    <div class="studio-top">
+      <h2 class="big">CoderKube through the <em>years</em></h2>
+    </div>
+
+    <div class="ck-histoire">
+      <div class="ck-histoire-side">
+        <div class="ck-histoire-txt">
+          <p class="lead">We believe in long-term digital engineering.</p>
+          <p>Headquartered in Adajan, Surat with over 75 integrated developers, designers, QA engineers, and digital
+            strategists working across India, the UK, US, Europe, and Australia.</p>
+          <p>Curious, reliable, and deeply committed to craft — we take pride in shipping custom digital products and
+            standing behind their performance long after launch.</p>
+        </div>
+        <p class="ck-an-big" aria-hidden="true" data-an-big>
+          <span class="ck-an-big__fen">
+            <span class="ck-an-big__piste" id="ck-year-piste"></span>
+          </span>
+          <svg class="ck-an-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+          </svg>
+        </p>
+      </div>
+
+      <div class="ck-frise" data-frise id="ck-frise">
+        <svg class="ck-frise-beacon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" />
+        </svg>
+        <ol class="ck-frise-list" id="ck-frise-list"></ol>
+      </div>
+
+      <div class="ck-studio-foot">
+        <h3>Inside our 75+ maker studio in Surat</h3>
+        <div class="studio-badges">
+          <span><i></i>Web Systems &amp; E-Commerce (36%)</span>
+          <span><i></i>Mobile Engineering (22%)</span>
+          <span><i></i>UI/UX Product Design (16%)</span>
+          <span><i></i>Cloud &amp; QA Assurance (14%)</span>
+          <span><i></i>SEO &amp; Growth (12%)</span>
+          <span><i></i>Scrum &amp; PMP Certified</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · THE WAY WE WORK (INTERACTIVE ACCORDION + ANIMATED SVG BLUEPRINT THEATER) -->
+  <section class="co-way" id="way">
+    <div class="lbl"><em>06</em> · The Way We Work</div>
+    <div class="way-head">
+      <h2 class="big">Five principles inside every sprint</h2>
+      <div class="way-head-ctrl">
+        <span class="way-count" id="way-count">01 / 05</span>
+        <button type="button" class="way-arrow" id="way-prev" aria-label="Previous principle"><i
+            data-lucide="arrow-left"></i></button>
+        <button type="button" class="way-arrow" id="way-next" aria-label="Next principle"><i
+            data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="way-theater">
+      <div class="way-accordion" id="way-accordion"></div>
+      <div class="way-canvas" id="way-canvas">
+        <div class="way-canvas-top">
+          <span class="way-canvas-pill"><i></i><em id="way-cv-pill" style="font-style:normal">Principle 01 ·
+              Client-First</em></span>
+          <span style="font-size:12.5px;color:rgba(255,255,255,.6)" id="way-cv-phase">Discovery to Launch</span>
+        </div>
+        <div class="way-svg-stage" id="way-svg-stage" aria-hidden="true"></div>
+        <div class="way-canvas-foot">
+          <small>Client outcome</small>
+          <strong id="way-cv-outcome">Tailored roadmap &amp; dedicated decision-making</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · COMPACT 4-COLUMN COMPANY NUMBERS -->
+  <section class="stats" id="numbers">
+    <div class="stats-head">
+      <div>
+        <div class="lbl"><em>07</em> · Track Record</div>
+        <h2 class="big">Numbers built on real partnerships</h2>
+      </div>
+      <div class="stats-aside">
+        <span class="award-pill"><i></i>Clutch Top Developer Award · 2019</span>
+        <p>Reputed web and mobile application development studio headquartered in Adajan, Surat, India.</p>
+      </div>
+    </div>
+    <div class="ach-ledger" id="ach-ledger"></div>
+    <div class="studio-strip">
+      <div class="studio-clock">
+        <span>Adajan, Surat HQ</span><span>·</span><strong data-tz="Asia/Kolkata">--:-- IST</strong><span>·</span>
+        <a href="https://coderkube.com/australia/" target="_blank" rel="noopener">Australia Desk <i
+            data-lucide="arrow-up-right" style="display:inline-block;width:13px;height:13px"></i></a>
+      </div>
+      <div class="rates">
+        <a href="https://clutch.co/profile/coderkube-technologies#reviews" target="_blank" rel="noopener"><span
+            class="stars" data-stars="5" aria-hidden="true"></span><span>Clutch</span></a>
+        <a href="https://www.upwork.com/agencies/coderkube/" target="_blank" rel="noopener"><span class="stars"
+            data-stars="5" aria-hidden="true"></span><span>Upwork</span></a>
+        <a href="https://www.peopleperhour.com/freelancer/technology-programming/coderkube_technologies-technologies-uk-s-no-1-wordpress-magento-php-zxqynn"
+          target="_blank" rel="noopener"><span class="stars" data-stars="5"
+            aria-hidden="true"></span><span>PeoplePerHour</span></a>
+        <a href="https://selectedfirms.co/agency/coderkube-technologies" target="_blank" rel="noopener"><span
+            class="stars" data-stars="5" aria-hidden="true"></span><span>SelectedFirms</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Closing CTA Canvas -->
+  <section class="cta-big" id="contact" data-nav-theme="dark"><canvas id="dots" aria-hidden="true"></canvas>
+    <h2 class="big">Your website is your 24/7 salesperson. Don’t just settle for an ordinary one. Go beyond with
+      CoderKube</h2>
+    <a class="cta" href="https://coderkube.com/contact-us/" target="_blank" rel="noopener">Contact Us <span
+        class="btn-ico"><i data-lucide="arrow-right"></i></span></a>
+  </section>
+
+  <!-- Pre-Footer Marquee (Identical to Home Page) -->
+  <div class="mq mq-dark" data-sp="-1" data-nav-theme="dark">
+    <div><span class="f">Success. Transforming Ideas into Digital Success.</span><span>Collaborate with
+        us.</span><span class="f">Reliable Partners in Your Digital Journey.</span><span>Collaborate with
+        us.</span><span class="f">Success. Transforming Ideas into Digital Success.</span><span>Collaborate with
+        us.</span></div>
+  </div>
+
+  <footer>
+    <div class="ft-top">
+      <div class="ft-brand-col">
+        <div class="ft-logo-slot" aria-label="Company logo space">
+          <span class="ft-logo-badge">CK</span>
+          <div><strong>CoderKube<sup>/</sup></strong><small>Reserved space for company logo</small></div>
+        </div>
+        <p class="ft-tagline">Trusted IT Experts &amp; Consultants Since 2015 · Adajan, Surat · Working Globally.</p>
+      </div>
+      <div class="ft-cta-col">
+        <h3>We would love to hear from you.</h3>
+        <p>Feel free to reach out if you want to collaborate with us, or simply have a chat about your next product.</p>
+        <a class="cta" href="index.html#quote">Become a Client <span class="btn-ico"><i
+              data-lucide="arrow-right"></i></span></a>
+      </div>
+    </div>
+    <div class="ft-cols">
+      <div>
+        <h4>Office</h4>
+        <p style="font-size:15px">CoderKube Technologies<br>404, Green Atria, Above United Green Hospital, Anand Mahal
+          Road, Adajan, Surat, Gujarat 395009</p>
+        <ul style="margin-top:12px">
+          <li><a href="https://maps.app.goo.gl/8RHWN5LhinXGBLXw9" target="_blank" rel="noopener">Get Directions</a></li>
+          <li><a href="https://coderkube.com/australia/" target="_blank" rel="noopener">CoderKube in Australia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="company.html">About Us</a></li>
+          <li><a href="index.html#work">Portfolio</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#stack">Tech Stack</a></li>
+          <li><a href="index.html#process">How we work</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Products</h4>
+        <ul>
+          <li><a href="https://themeforest.net/user/thunderthemes/portfolio" target="_blank"
+              rel="noopener">WordPress</a></li>
+          <li><a href="https://www.behance.net/info5930cbe5" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://dribbble.com/CoderKube_Technologies" target="_blank" rel="noopener">Dribbble</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Social links</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/CoderKube" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/coderkubetechnologies/" target="_blank" rel="noopener">Instagram</a>
+          </li>
+          <li><a href="https://www.linkedin.com/company/coderkube-technologies/" target="_blank"
+              rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/coderkube" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://wa.me/918951645105" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 CoderKube Technologies · All rights reserved</span>
+      <div class="ft-legal"><a href="https://coderkube.com/sitemap/" target="_blank" rel="noopener">Sitemap</a> · <a
+          href="https://coderkube.com/terms-and-conditions/" target="_blank" rel="noopener">Terms and Conditions</a> ·
+        <a href="https://coderkube.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></div>
+      <button type="button" class="ft-top-btn" id="ft-top-btn">Back to top <span class="ico"><i
+            data-lucide="arrow-up"></i></span></button>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+      const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const HOVER = matchMedia('(hover:hover)').matches;
+
+      /* Structured Content from coderkube.com/about-us/ */
+      const pillars = [
+        { cat: 'approach', icon: 'users', title: 'Client-Centric Approach', desc: 'Your vision is our priority. We take time to understand your business, goals, and audience — maintaining transparent communication throughout every sprint.' },
+        { cat: 'engineering', icon: 'layers', title: 'Comprehensive In-House Expertise', desc: 'A true end-to-end team handling concept, UI/UX design, web and mobile engineering, cloud deployment, and digital marketing under one roof.' },
+        { cat: 'engineering', icon: 'sparkles', title: 'Commitment to Quality & Innovation', desc: 'Robust, scalable, and secure software engineered with current frameworks, architectural best practices, and future-ready technologies.' },
+        { cat: 'approach', icon: 'clock', title: 'Reliability & Timely Delivery', desc: 'Structured project management methodologies designed for efficiency — consistently delivering milestones on time and within budget.' },
+        { cat: 'approach', icon: 'heart', title: 'Passionate & Skilled Team', desc: 'Over 75 creative thinkers, engineers, designers, and strategists genuinely invested in seeing your business succeed.' },
+        { cat: 'growth', icon: 'trending-up', title: 'Results-Driven Digital Marketing', desc: 'Data-driven SEO, PPC, content, and social campaigns crafted to increase qualified traffic, visibility, and conversions.' },
+        { cat: 'engineering', icon: 'award', title: 'Proven Track Record & Experience', desc: 'Over 4,000+ completed projects and 10+ years of experience across diverse sectors backed by Clutch Top Developer recognition.' },
+        { cat: 'growth', icon: 'wallet', title: 'Affordable & Cost-Effective Solutions', desc: 'Top-tier engineering and thoughtful product design priced for measurable return on your digital investment.' },
+        { cat: 'growth', icon: 'shield-check', title: 'Dedicated Support & Maintenance', desc: 'Long-term proactive updates, performance tuning, and security monitoring so your digital assets keep performing at peak.' }
+      ];
+
+      const milestones = [
+        { yr: '2015', title: 'Founded in Adajan, Surat', desc: 'Started as trusted IT experts and web consultants focused on custom craftsmanship and client clarity.' },
+        { yr: '2017', title: 'Custom Web & WordPress Scale', desc: 'Expanded into bespoke WordPress architectures, PHP/Laravel systems, and early ThemeForest products.' },
+        { yr: '2019', title: 'Clutch Top Developer Award', desc: 'Awarded Top Developer by Clutch while scaling full-stack commerce and responsive digital builds.' },
+        { yr: '2020', title: 'Mobile Engineering Guild Launched', desc: 'Established dedicated iOS Swift, Android Kotlin, Flutter, and React Native application teams.' },
+        { yr: '2022', title: '2,500+ Global Clients Reached', desc: 'Expanded cross-border delivery across the US, UK, Europe, and Australia with timezone-aligned sprints.' },
+        { yr: '2024', title: 'Cloud Ops, QA & Support Division', desc: 'Formalized AWS/cloud deployments, multi-round QA assurance, and 24/7 digital asset stewardship.' },
+        { yr: '2025', title: '75+ Integrated Specialists', desc: 'Bringing together UI/UX designers, full-stack engineers, Scrum/PMP leads, and SEO growth strategists.' },
+        { yr: '2026', title: '4,000+ Projects — What comes next, we engineer with you.', desc: 'Continuing over a decade of dependable partnerships, clean software, and measurable client growth.', accent: true }
+      ];
+
+      const wayPrinciples = [
+        {
+          idx: '01', short: 'Client-First', tag: 'Discovery to Launch',
+          outcome: 'Tailored roadmap & dedicated decision-making',
+          title: 'Client-First Approach',
+          desc: 'From the first interaction to final delivery, our clients sit at the center of every decision — whether you are an emerging startup or an established enterprise.',
+          svg: `<svg viewBox="0 0 320 220" fill="none">
+            <circle cx="160" cy="110" r="82" stroke="rgba(255,255,255,.16)" stroke-dasharray="4 6"/>
+            <circle cx="160" cy="110" r="54" stroke="#8b97ff" stroke-width="1.5"/>
+            <circle cx="160" cy="110" r="26" fill="#2438ff"/>
+            <circle cx="160" cy="110" r="7" fill="#fff"/>
+            <circle cx="214" cy="110" r="5" fill="#ff5a1f"/>
+            <path d="M160 18V40M160 180V202M68 110H90M230 110H252" stroke="rgba(255,255,255,.28)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          idx: '02', short: 'Agile Process', tag: 'Weekly Demos',
+          outcome: 'Predictable sprints with zero blind spots',
+          title: 'Agile & Collaborative Process',
+          desc: 'Iterative development paired with continuous feedback keeps timelines predictable and ensures you are informed and involved at every milestone.',
+          svg: `<svg viewBox="0 0 320 220" fill="none">
+            <path d="M60 110C60 72 95 48 135 48H185C225 48 260 72 260 110C260 148 225 172 185 172H135C95 172 60 148 60 110Z" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+            <path d="M105 48H205" stroke="#2438ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M115 172H205" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="105" cy="48" r="8" fill="#fff"/><circle cx="215" cy="110" r="9" fill="#2438ff"/><circle cx="115" cy="172" r="8" fill="#ff5a1f"/>
+            <text x="160" y="115" text-anchor="middle" fill="#8b97ff" font-size="13" font-family="Inter Tight, sans-serif">ITERATE · DEMO · SHIP</text>
+          </svg>`
+        },
+        {
+          idx: '03', short: 'Smart Tech', tag: 'Modern Stack',
+          outcome: 'Fast, secure & scalable architecture',
+          title: 'Tech-Driven Innovation',
+          desc: 'We solve complex problems with fast, secure, and scalable web, mobile, cloud, and UI/UX stacks built to evolve alongside your business.',
+          svg: `<svg viewBox="0 0 320 220" fill="none">
+            <rect x="64" y="38" width="84" height="62" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)"/>
+            <rect x="172" y="38" width="84" height="62" rx="12" fill="#2438ff"/>
+            <rect x="64" y="120" width="84" height="62" rx="12" fill="rgba(255,255,255,.12)"/>
+            <rect x="172" y="120" width="84" height="62" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)"/>
+            <circle cx="160" cy="110" r="14" fill="#ff5a1f" stroke="#141414" stroke-width="4"/>
+            <path d="M90 69h32M198 69h32M90 151h32M198 151h32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          idx: '04', short: 'Strict QA', tag: 'Multi-Stage Audits',
+          outcome: 'Clean code reviews & stress-tested releases',
+          title: 'Quality Without Compromise',
+          desc: 'Every build undergoes rigorous quality assurance, usability checks, and structured code reviews — excellence is our baseline, never an optional extra.',
+          svg: `<svg viewBox="0 0 320 220" fill="none">
+            <rect x="74" y="34" width="172" height="152" rx="22" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+            <path d="M126 112l22 22 48-48" stroke="#8b97ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="246" cy="48" r="16" fill="#ff5a1f"/>
+            <path d="M102 158h116" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          idx: '05', short: 'Partnerships', tag: 'Post-Launch Growth',
+          outcome: 'Continuous optimization & proactive uptime',
+          title: 'Long-Term Partnerships',
+          desc: 'Our collaboration continues well beyond launch day through proactive maintenance, ongoing feature releases, and dedicated technical guidance.',
+          svg: `<svg viewBox="0 0 320 220" fill="none">
+            <path d="M46 154 C96 154, 120 118, 160 112 C200 106, 224 64, 274 62" stroke="#8b97ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46 172 C108 172, 134 142, 180 138 C222 134, 248 104, 274 98" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="274" cy="62" r="9" fill="#ff5a1f"/>
+            <circle cx="160" cy="112" r="6" fill="#fff"/>
+          </svg>`
+        }
+      ];
+
+      const companyNums = [
+        { n: 4000, suf: '+', tag: 'Since 2015', title: 'Completed Projects', desc: 'Websites, custom applications, e-commerce stores & cloud deployments delivered worldwide.' },
+        { n: 2500, suf: '+', tag: 'Global Clientele', title: 'Satisfied Clients', desc: 'Trusted digital partners across the US, UK, Europe, Australia, Middle East & India.' },
+        { n: 75, suf: '+', tag: 'Surat Studio', title: 'Skilled Professionals', desc: 'Developers, UI/UX designers, QA specialists, project managers & digital marketers.' },
+        { n: 10, suf: '+ Yrs', tag: 'Clutch Awarded', title: 'Proven Expertise', desc: 'Over a decade of consistent delivery, technical consulting & ongoing support.' }
+      ];
+
+      /* Populate Word Split, Marquees, Pillars, Era, Guilds, Way, Numbers */
+      const hiWords = new Set(['design,', 'development,', 'apps,', 'cloud', 'services,', 'seo,', 'ongoing', 'support', 'custom']);
+      const splitEl = $('#split');
+      if (splitEl) {
+        splitEl.innerHTML = splitEl.textContent.trim().split(/\s+/).map(w => {
+          const clean = w.toLowerCase();
+          return `<span class="w${hiWords.has(clean) ? ' w-hi' : ''}">${w}</span>`;
+        }).join(' ');
+      }
+      $$('.mq>div').forEach(d => d.innerHTML += d.innerHTML);
+      $$('.stars[data-stars]').forEach(el => {
+        const n = +el.dataset.stars || 5;
+        el.innerHTML = Array.from({ length: n }, () => '<i data-lucide="star"></i>').join('');
+      });
+
+      const pilGrid = $('#pil-grid');
+      if (pilGrid) {
+        pilGrid.innerHTML = pillars.map((p, i) => `
+          <article class="pil-card" data-cat="${p.cat}">
+            <div class="pil-top">
+              <span class="pil-no">0${i + 1}</span>
+              <span class="pil-ico" aria-hidden="true"><i data-lucide="${p.icon}"></i></span>
+            </div>
+            <div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const yearPiste = $('#ck-year-piste'), friseList = $('#ck-frise-list');
+      if (yearPiste && friseList) {
+        yearPiste.innerHTML = milestones.map(m => `<span>${m.yr}</span>`).join('');
+        friseList.innerHTML = milestones.map((m, i) => `
+          <li class="ck-an${m.accent ? ' ck-an--accent' : ''}" data-ms="${i}">
+            <time class="ck-an__yr" datetime="${m.yr}">${m.yr}</time>
+            <div class="ck-an__body">
+              <h3 class="ck-an__t">${m.title}</h3>
+              <p class="ck-an__d">${m.desc}</p>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      const wayAcc = $('#way-accordion');
+      if (wayAcc) {
+        wayAcc.innerHTML = wayPrinciples.map((w, i) => `
+          <button type="button" class="way-step${i === 0 ? ' on' : ''}" data-w="${i}" aria-expanded="${i === 0 ? 'true' : 'false'}">
+            <div class="way-step-top">
+              <div class="way-step-l"><span class="way-step-no">${w.idx}</span><h3>${w.title}</h3></div>
+              <span class="way-step-tag">${w.tag}</span>
+            </div>
+            <div class="way-step-body"><div class="way-step-inner"><p>${w.desc}</p></div></div>
+          </button>
+        `).join('');
+      }
+
+      const ledger = $('#ach-ledger');
+      if (ledger) {
+        ledger.innerHTML = companyNums.map((m, i) => `
+          <div class="ach-row">
+            <div class="ach-meta"><span class="ach-no">0${i + 1}</span><span class="ach-tag">${m.tag}</span></div>
+            <div class="ach-val"><span class="ach-n" data-to="${m.n}">${RM ? m.n.toLocaleString() : 0}</span><em>${m.suf}</em></div>
+            <div class="ach-body"><h3>${m.title}</h3><p>${m.desc}</p></div>
+          </div>
+        `).join('');
+      }
+
+      const refreshIcons = () => { if (window.lucide) window.lucide.createIcons({ attrs: { 'stroke-width': 1.65 } }) };
+      refreshIcons();
+
+      /* Surat Clock */
+      const tzEl = $('[data-tz="Asia/Kolkata"]');
+      function updateClock() {
+        if (!tzEl) return;
+        tzEl.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' IST';
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      /* GSAP + Lenis Setup */
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.defaults({ ease: 'power3.out' });
+      ScrollTrigger.config({ ignoreMobileResize: true });
+      let lenis = null;
+      if (window.Lenis && !RM) {
+        lenis = new Lenis({ lerp: .09 });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(t => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (a && a.hash.length > 1) {
+          const t = document.querySelector(a.hash);
+          if (t) {
+            e.preventDefault();
+            if (lenis && !RM) lenis.scrollTo(t, { offset: -60, duration: 1.25 });
+            else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+          }
+        }
+      });
+
+      /* Pill-Morph Header + Burger + Hero Spotlight */
+      gsap.to('#bar', { scaleX: 1, ease: 'none', scrollTrigger: { scrub: .3, start: 0, end: 'max' } });
+      (() => {
+        const nav = $('#main-nav'), bar = $('.nav-bar', nav), logo = $('.logo', nav), right = $('.nav-right', nav);
+        if (!nav || !bar || !logo || !right) return;
+        const darkZones = $$('[data-nav-theme="dark"], .cta-big');
+        function measureNav() {
+          if (innerWidth <= 900) return;
+          const prev = nav.classList.contains('is-pill');
+          if (prev) nav.classList.remove('is-pill');
+          const bw = bar.getBoundingClientRect().width, lw = logo.getBoundingClientRect().width, rw = right.getBoundingClientRect().width;
+          const pillW = Math.min(bw, Math.round(lw + rw + 68));
+          bar.style.setProperty('--pill-w', pillW + 'px');
+          bar.style.setProperty('--pill-dl', Math.round((bw - pillW) / 2 + 22) + 'px');
+          bar.style.setProperty('--pill-dr', (-Math.round((bw - pillW) / 2 + 8)) + 'px');
+          if (prev) nav.classList.add('is-pill');
+        }
+        function syncNav() {
+          const pill = innerWidth > 900 && scrollY > 60;
+          nav.classList.toggle('is-pill', pill);
+          let onDark = false;
+          if (pill) darkZones.forEach(z => { const r = z.getBoundingClientRect(); if (r.top < 44 && r.bottom > 44) onDark = true });
+          nav.classList.toggle('on-dark', onDark);
+        }
+        measureNav(); syncNav();
+        document.fonts && document.fonts.ready.then(() => { measureNav(); syncNav() });
+        addEventListener('resize', () => { measureNav(); syncNav() });
+        addEventListener('scroll', syncNav, { passive: true });
+      })();
+
+      const mn = $('#menu'), bg = $('#bg'), bgTxt = $('span', bg); let mo = false;
+      function menu(o) {
+        mo = o; if (bgTxt) bgTxt.textContent = o ? 'Close' : 'Menu'; bg.setAttribute('aria-expanded', o); mn.setAttribute('aria-hidden', !o);
+        if (o) { if (lenis) lenis.stop(); document.body.style.overflow = 'hidden'; gsap.set(mn, { visibility: 'visible' }) }
+        else { if (lenis) lenis.start(); document.body.style.overflow = '' }
+        if (RM) { mn.style.clipPath = o ? 'circle(150% at calc(100% - 60px) 40px)' : 'circle(0% at calc(100% - 60px) 40px)'; if (!o) mn.style.visibility = 'hidden'; return }
+        gsap.to(mn, { clipPath: o ? 'circle(150% at calc(100% - 60px) 40px)' : 'circle(0% at calc(100% - 60px) 40px)', duration: .75, ease: 'power4.inOut', onComplete: () => { if (!o) gsap.set(mn, { visibility: 'hidden' }) } });
+      }
+      bg.onclick = () => menu(!mo); $$('#menu a').forEach(a => a.onclick = () => menu(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && mo) { menu(false); bg.focus() } });
+      if (HOVER) $('#top').addEventListener('mousemove', e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', (e.clientX - r.left) + 'px'); e.currentTarget.style.setProperty('--my', (e.clientY - r.top) + 'px') });
+
+      /* Hero Interactive City Ticker + Discipline Aperture Strip */
+      (() => {
+        const cities = ['London', 'New York', 'Sydney', 'Dubai', 'Europe'];
+        const cEl = $('#poster-city'), craftBtn = $('#poster-craft-btn');
+        let cIdx = 0;
+        if (cEl && !RM) {
+          setInterval(() => {
+            cEl.classList.add('is-swap');
+            setTimeout(() => { cIdx = (cIdx + 1) % cities.length; cEl.textContent = cities[cIdx]; cEl.classList.remove('is-swap') }, 220);
+          }, 2600);
+        }
+        const aps = $$('.ap-item', $('#ap-strip'));
+        function setAp(i) { aps.forEach((b, idx) => b.classList.toggle('on', idx === i)) }
+        aps.forEach(b => {
+          b.addEventListener('click', () => setAp(+b.dataset.ap));
+          if (HOVER) b.addEventListener('mouseenter', () => setAp(+b.dataset.ap));
+        });
+        if (craftBtn) craftBtn.addEventListener('click', () => {
+          const cur = aps.findIndex(b => b.classList.contains('on'));
+          setAp((cur + 1) % aps.length);
+        });
+      })();
+
+      /* Dual-Polarity Vision <-> Mission Interactive Switcher */
+      (() => {
+        const btns = $$('[data-vm]'), poles = $$('[data-vm-pole]');
+        function setMode(mode) {
+          btns.forEach(b => { const on = b.dataset.vm === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false') });
+          poles.forEach(p => p.classList.toggle('on', p.dataset.vmPole === mode));
+        }
+        btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.vm)));
+        poles.forEach(p => {
+          p.addEventListener('click', () => setMode(p.dataset.vmPole));
+          p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMode(p.dataset.vmPole) } });
+        });
+      })();
+
+      /* Why Choose Filters + Cursor Sheen */
+      (() => {
+        const tabs = $('#pil-tabs'), cards = $$('.pil-card', pilGrid);
+        if (HOVER) cards.forEach(c => c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px') }));
+        if (!tabs) return;
+        tabs.addEventListener('click', e => {
+          const b = e.target.closest('button[data-cat]'); if (!b) return;
+          const cat = b.dataset.cat;
+          $$('button', tabs).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false') });
+          cards.forEach(c => c.classList.toggle('is-hidden', cat !== 'all' && c.dataset.cat !== cat));
+          ScrollTrigger.refresh();
+          if (!RM) gsap.fromTo('.pil-card:not(.is-hidden)', { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: .04, duration: .45, clearProps: 'transform,opacity' });
+        });
+      })();
+
+      /* Bitwip-Inspired "CoderKube Through the Years" Scroll Odometer + Beacon Timeline */
+      (() => {
+        const frise = $('#ck-frise'), big = $('[data-an-big]'), lines = $$('.ck-an', frise);
+        if (!frise || !lines.length) return;
+        let centres = [], H = 1, cur = -2;
+        function setIdx(k) {
+          if (k === cur) return;
+          cur = k;
+          lines.forEach((l, i) => { l.classList.toggle('is-lu', i <= k); l.classList.toggle('is-cur', i === k) });
+          const y = k < 0 ? 0 : centres[k];
+          frise.style.setProperty('--y', y.toFixed(1) + 'px');
+          frise.style.setProperty('--p', (y / H).toFixed(4));
+          frise.style.setProperty('--k', Math.max(0, k));
+          frise.classList.toggle('is-parti', k >= 0);
+          if (big) big.style.setProperty('--k', Math.max(0, k));
+        }
+        function updateOnScroll() {
+          if (RM) return;
+          const marker = innerHeight * 0.58 - frise.getBoundingClientRect().top;
+          let k = -1;
+          centres.forEach((c, i) => { if (c <= marker) k = i });
+          setIdx(k);
+        }
+        function measureFrise() {
+          frise.classList.toggle('is-vivant', !RM);
+          centres = lines.map(l => l.offsetTop + l.offsetHeight / 2);
+          H = Math.max(1, frise.offsetHeight);
+          cur = -2;
+          if (RM) setIdx(lines.length - 1);
+          else updateOnScroll();
+        }
+        lines.forEach((l, i) => l.addEventListener('click', () => {
+          const targetY = l.getBoundingClientRect().top + scrollY - innerHeight * 0.5 + l.offsetHeight / 2;
+          if (lenis && !RM) lenis.scrollTo(targetY, { duration: .85 });
+          else scrollTo({ top: targetY, behavior: RM ? 'auto' : 'smooth' });
+          setIdx(i);
+        }));
+        let rafPending = false;
+        addEventListener('scroll', () => {
+          if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; updateOnScroll() }) }
+        }, { passive: true });
+        addEventListener('resize', measureFrise);
+        addEventListener('load', measureFrise);
+        document.fonts && document.fonts.ready.then(measureFrise);
+        measureFrise();
+      })();
+
+      /* The Way We Work Interactive Blueprint Theater */
+      (() => {
+        const steps = $$('.way-step', wayAcc), svgStage = $('#way-svg-stage');
+        const pill = $('#way-cv-pill'), phase = $('#way-cv-phase'), out = $('#way-cv-outcome'), cnt = $('#way-count');
+        let activeWay = 0;
+        function setWay(idx, animate = true) {
+          const n = wayPrinciples.length;
+          activeWay = ((idx % n) + n) % n;
+          const w = wayPrinciples[activeWay];
+          steps.forEach((s, i) => { const on = i === activeWay; s.classList.toggle('on', on); s.setAttribute('aria-expanded', on ? 'true' : 'false') });
+          if (pill) pill.textContent = `Principle ${w.idx} · ${w.short}`;
+          if (phase) phase.textContent = w.tag;
+          if (out) out.textContent = w.outcome;
+          if (cnt) cnt.textContent = `${w.idx} / 05`;
+          if (svgStage) svgStage.innerHTML = w.svg;
+          if (animate && !RM) gsap.fromTo(svgStage, { opacity: .2, scale: .94 }, { opacity: 1, scale: 1, duration: .42, ease: 'power2.out', overwrite: 'auto' });
+        }
+        steps.forEach(s => s.addEventListener('click', () => setWay(+s.dataset.w)));
+        if ($('#way-prev')) $('#way-prev').addEventListener('click', () => setWay(activeWay - 1));
+        if ($('#way-next')) $('#way-next').addEventListener('click', () => setWay(activeWay + 1));
+        setWay(0, false);
+      })();
+
+      /* Marquees (Identical to Home Page) */
+      $$('.mq').forEach(m => {
+        if (RM) return;
+        const d = m.firstElementChild, dir = +m.dataset.sp;
+        const t = gsap.to(d, { xPercent: dir < 0 ? -50 : 0, startAt: { xPercent: dir < 0 ? 0 : -50 }, duration: 30, ease: 'none', repeat: -1 });
+        m.addEventListener('pointerenter', () => gsap.to(t, { timeScale: .12, duration: .35, overwrite: true }));
+        m.addEventListener('pointerleave', () => gsap.to(t, { timeScale: 1, duration: .45, overwrite: true }));
+        ScrollTrigger.create({ trigger: m, onUpdate: s => { if (!m.matches(':hover')) gsap.to(t, { timeScale: 1 + Math.min(6, Math.abs(s.getVelocity()) / 300), duration: .2, overwrite: true, onComplete: () => gsap.to(t, { timeScale: 1, duration: 1 }) }) } });
+      });
+
+      /* Word Split */
+      if (RM) { gsap.set('.co-story .w', { opacity: 1 }); $$('.co-story .w-hi').forEach(el => el.classList.add('lit')) }
+      else {
+        gsap.to('.co-story .w', { opacity: 1, stagger: .08, ease: 'none', scrollTrigger: { trigger: '#split', start: 'top 84%', end: 'bottom 58%', scrub: true } });
+        ScrollTrigger.create({ trigger: '#split', start: 'top 60%', once: true, onEnter: () => $$('.co-story .w-hi').forEach((el, i) => setTimeout(() => el.classList.add('lit'), i * 65)) });
+      }
+
+      /* Bridges SVG Draw */
+      $$('.bridge').forEach(b => {
+        const p = $('.bridge-svg path', b); if (!p) return;
+        const len = Math.ceil(p.getTotalLength());
+        p.style.strokeDasharray = len;
+        if (RM) { p.style.strokeDashoffset = 0; return }
+        p.style.strokeDashoffset = len;
+        gsap.to(p, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: b, start: 'top 88%', end: 'top 35%', scrub: true } });
+      });
+
+      /* Microdose Right-Side Tick Indicator */
+      const secs = [['top', 'Company'], ['story', 'Story'], ['vision', 'Vision'], ['pillars', 'Why Us'], ['studio', 'Studio'], ['way', 'Work Way'], ['numbers', 'Numbers'], ['contact', 'Contact']];
+      (() => {
+        const container = $('#rail'), track = $('#rail-track'), rIdx = $('#rail-idx'), rLbl = $('#rail-lbl');
+        if (!container || !track) return;
+        const TICK_COUNT = 35, MAJOR_EVERY = 5, TICK_SPACING = 8, MINOR_MIN_W = 22, MINOR_MAX_W = 48, MAJOR_MIN_W = 38, MAJOR_MAX_W = 48, BASE_RADIUS = 2, MAX_RADIUS = 8, LERP = 0.12, VEL_SCALE = 0.3, VEL_DECAY = 0.92;
+        const ticks = [], isMajor = [], tickW = [];
+        for (let i = 0; i < TICK_COUNT; i++) { const tick = document.createElement('div'), major = (i % MAJOR_EVERY === 0); tick.className = major ? 'scroll-tick-major' : 'scroll-tick'; track.appendChild(tick); ticks.push(tick); isMajor.push(major); tickW.push(major ? MAJOR_MIN_W : MINOR_MIN_W) }
+        container.style.height = ((TICK_COUNT - 1) * TICK_SPACING) + 'px';
+        const darkSecs = $$('[data-nav-theme="dark"]'), secEls = secs.map(s => document.getElementById(s[0]));
+        let lastY = scrollY, lastT = performance.now(), smoothVel = 0, curRad = BASE_RADIUS, curProg = 0, scrollHideT = 0, dragging = false, rafOn = false;
+        const getProg = () => { const sh = document.documentElement.scrollHeight - innerHeight; return sh > 0 ? Math.min(1, Math.max(0, scrollY / sh)) : 0 };
+        const lerp = (a, b, t) => a + (b - a) * t;
+        function syncMeta() {
+          const rect = container.getBoundingClientRect(), midY = rect.top + rect.height / 2; let onDark = false;
+          darkSecs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < midY && r.bottom > midY) onDark = true });
+          container.classList.toggle('on-dark', onDark);
+          let activeIdx = 0; const viewMid = innerHeight * 0.45;
+          secEls.forEach((el, idx) => { if (el && el.getBoundingClientRect().top <= viewMid) activeIdx = idx });
+          rIdx.textContent = activeIdx < 9 ? '0' + (activeIdx + 1) : String(activeIdx + 1); rLbl.textContent = secs[activeIdx][1]; return onDark;
+        }
+        function renderFrame(instant = false) {
+          const now = performance.now(), dt = Math.max(1, now - lastT), vel = Math.abs(scrollY - lastY) / dt;
+          smoothVel = smoothVel * VEL_DECAY + vel * (1 - VEL_DECAY);
+          const prog = getProg(); curProg = instant ? prog : lerp(curProg, prog, LERP);
+          const activeIdx = curProg * (TICK_COUNT - 1), targetRad = Math.min(MAX_RADIUS, Math.max(BASE_RADIUS, BASE_RADIUS + smoothVel * VEL_SCALE * 100 * 0.08));
+          curRad = instant ? BASE_RADIUS : lerp(curRad, targetRad, LERP);
+          const onDark = syncMeta(); let maxDelta = 0;
+          for (let i = 0; i < TICK_COUNT; i++) {
+            const dist = Math.abs(i - activeIdx), minW = isMajor[i] ? MAJOR_MIN_W : MINOR_MIN_W, maxW = isMajor[i] ? MAJOR_MAX_W : MINOR_MAX_W;
+            let inf = 0, targetW = minW;
+            if (dist <= curRad) { inf = 1 - dist / curRad; inf = inf * inf * (3 - 2 * inf); targetW = minW + (maxW - minW) * inf }
+            const nextW = instant ? targetW : lerp(tickW[i], targetW, LERP); maxDelta = Math.max(maxDelta, Math.abs(nextW - tickW[i])); tickW[i] = nextW;
+            ticks[i].style.width = tickW[i].toFixed(1) + 'px';
+            if (inf > 0.72) ticks[i].style.background = onDark ? '#8b97ff' : '#2438ff';
+            else if (inf > 0.06) { const a = (onDark ? (0.3 + 0.7 * inf) : (0.22 + 0.78 * inf)).toFixed(2); ticks[i].style.background = onDark ? `rgba(255,255,255,${a})` : `rgba(20,20,20,${a})` }
+            else ticks[i].style.background = onDark ? (isMajor[i] ? 'rgba(255,255,255,.38)' : 'rgba(255,255,255,.2)') : '';
+          }
+          lastY = scrollY; lastT = now;
+          const settled = Math.abs(curProg - prog) < 0.0003 && smoothVel < 0.002 && Math.abs(curRad - BASE_RADIUS) < 0.02 && maxDelta < 0.05;
+          if (!RM && !instant && !settled) requestAnimationFrame(() => renderFrame(false)); else rafOn = false;
+        }
+        function kick() { if (RM) { renderFrame(true); return } if (!rafOn) { rafOn = true; lastT = performance.now(); requestAnimationFrame(() => renderFrame(false)) } }
+        function scrubToPointer(clientY) {
+          const r = container.getBoundingClientRect(), ratio = Math.min(1, Math.max(0, (clientY - r.top) / r.height)), targetY = ratio * (document.documentElement.scrollHeight - innerHeight);
+          if (lenis && !RM) lenis.scrollTo(targetY, { immediate: false, duration: 0.9 }); else scrollTo({ top: targetY, behavior: RM ? 'auto' : 'smooth' }); kick();
+        }
+        container.addEventListener('pointerdown', e => { dragging = true; container.setPointerCapture(e.pointerId); scrubToPointer(e.clientY) });
+        container.addEventListener('pointermove', e => { if (dragging) scrubToPointer(e.clientY) });
+        container.addEventListener('pointerup', () => { dragging = false });
+        addEventListener('scroll', () => { container.classList.add('is-scrolling'); clearTimeout(scrollHideT); scrollHideT = setTimeout(() => container.classList.remove('is-scrolling'), 850); kick() }, { passive: true });
+        renderFrame(true);
+      })();
+
+      /* Footer Back-to-top + Dot Canvas */
+      $('#ft-top-btn').addEventListener('click', () => { if (lenis && !RM) lenis.scrollTo(0, { duration: 1.4 }); else scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) });
+
+      (() => {
+        const c = $('#dots'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2);
+        let W = 0, H = 0, lastW = 0, lastH = 0, pts = [], m = { x: -999, y: -999 }, active = false, rafId = 0;
+        function build() { const r = c.parentNode.getBoundingClientRect(), nw = Math.round(r.width * d), nh = Math.round(r.height * d); if (nw === lastW && nh === lastH) return; lastW = W = c.width = nw; lastH = H = c.height = nh; pts = []; const g = 38 * d; for (let i = g / 2; i < W; i += g)for (let j = g / 2; j < H; j += g)pts.push({ hx: i, hy: j, x: i, y: j }); if (RM) drawOnce() }
+        function drawOnce() { x.clearRect(0, 0, W, H); const R = 180 * d; for (const p of pts) { const dx = p.x - m.x, dy = p.y - m.y, dist = Math.hypot(dx, dy) || 1; let tx = p.hx, ty = p.hy, r = 1.6 * d, hot = !RM && dist < R; if (hot) { const f = 1 - dist / R; tx += dx / dist * f * 70 * d; ty += dy / dist * f * 70 * d; r += f * 4 * d } p.x += (tx - p.x) * .12; p.y += (ty - p.y) * .12; x.fillStyle = hot ? '#8b97ff' : 'rgba(245,245,244,.25)'; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.283); x.fill() } }
+        function loop() { if (!active || RM) { rafId = 0; return } drawOnce(); rafId = requestAnimationFrame(loop) }
+        build(); addEventListener('resize', build);
+        const sec = c.parentNode;
+        if (HOVER && !RM) { sec.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); m.x = (e.clientX - r.left) * d; m.y = (e.clientY - r.top) * d }); sec.addEventListener('mouseleave', () => m.x = -999) }
+        new IntersectionObserver(entries => { active = entries[0].isIntersecting; if (active && !RM && !rafId) loop() }, { threshold: 0 }).observe(sec);
+      })();
+
+      /* GSAP Scroll Reveals + Count-Up */
+      if (!RM) {
+        gsap.from('.poster-line', { y: 42, opacity: 0, stagger: .09, duration: .9, ease: 'power4.out', clearProps: 'transform,opacity' });
+        gsap.from('.ap-item', { y: 24, opacity: 0, stagger: .06, duration: .65, delay: .2, clearProps: 'transform,opacity' });
+        $$('h2.big').forEach(h => {
+          h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="mask"><span>${w}</span></span>`).join(' ');
+          gsap.from($$('.mask>span', h), { yPercent: 115, duration: .95, stagger: .045, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+        });
+        $$('.lbl').forEach(l => gsap.from(l, { x: -20, opacity: 0, duration: .65, clearProps: 'transform,opacity', scrollTrigger: { trigger: l, start: 'top 92%', once: true } }));
+        gsap.from('.vm-pole', { y: 32, opacity: 0, stagger: .1, duration: .75, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.vm-arena', start: 'top 86%', once: true } });
+        gsap.from('.pil-card', { y: 28, opacity: 0, stagger: .045, duration: .65, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#pil-grid', start: 'top 86%', once: true } });
+        gsap.from('.ck-an', { y: 26, opacity: 0, stagger: .05, duration: .65, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#ck-frise', start: 'top 86%', once: true } });
+        gsap.from('.way-theater', { y: 28, opacity: 0, duration: .75, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.way-theater', start: 'top 86%', once: true } });
+        if (ledger) {
+          ScrollTrigger.create({
+            trigger: ledger,
+            start: 'top 86%',
+            once: true,
+            onEnter: () => {
+              gsap.from($$('.ach-row', ledger), { y: 24, opacity: 0, stagger: .06, duration: .65, clearProps: 'transform,opacity' });
+              $$('.ach-n', ledger).forEach((numEl, idx) => {
+                const target = +numEl.dataset.to, obj = { v: 0 };
+                gsap.to(obj, { v: target, duration: 1.15, delay: idx * .05, ease: 'power2.out', onUpdate: () => { numEl.textContent = Math.round(obj.v).toLocaleString() } });
+              });
+            }
+          });
+        }
+        $$('.sheet-dark,.sheet-light').forEach(sh => {
+          gsap.to(sh, { borderTopLeftRadius: 0, borderTopRightRadius: 0, ease: 'none', scrollTrigger: { trigger: sh, start: 'top 80%', end: 'top top', scrub: true } });
+        });
+        gsap.from('.cta-big .cta', { scale: .75, opacity: 0, duration: .8, ease: 'back.out(1.6)', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.cta-big', start: 'top 84%', once: true } });
+      }
+
+      if (HOVER && !RM) {
+        $$('.cta,.pill-link,.poster-pill').forEach(el => {
+          el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .16, y: (e.clientY - r.top - r.height / 2) * .24, duration: .35 }) });
+          el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, duration: .55, ease: 'elastic.out(1,.4)' }));
+        });
+      }
+
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+      addEventListener('load', () => ScrollTrigger.refresh());
+      addEventListener('pageshow', () => ScrollTrigger.refresh());
+      document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+    })();
+  </script>
+</body>
+
+</html>
