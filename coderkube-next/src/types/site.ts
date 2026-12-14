@@ -1,0 +1,83 @@
+export type PageRouteKey =
+  | "home"
+  | "company"
+  | "portfolio"
+  | "case-studies"
+  | "services"
+  | "career"
+  | "blogs"
+  | "contact-us";
+
+export type LucideIconName =
+  | "arrow-right"
+  | "arrow-left"
+  | "arrow-down"
+  | "arrow-up"
+  | "arrow-up-right"
+  | "menu"
+  | "x"
+  | "star"
+  | "plus"
+  | "check"
+  | "copy"
+  | "award"
+  | "globe"
+  | "server"
+  | "code-2"
+  | "smartphone"
+  | "layout-template"
+  | "shopping-bag"
+  | "pen-tool"
+  | "briefcase"
+  | "layers"
+  | "compass"
+  | "shield-check"
+  | "rocket"
+  | "users"
+  | "sparkles"
+  | "clock"
+  | "heart"
+  | "trending-up"
+  | "wallet";
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+  routeKey?: PageRouteKey;
+}
+
+export interface RatingPlatform {
+  name: string;
+  href: string;
+  stars: number;
+}
+
+export interface TimezoneCity {
+  cityLabel: string;
+  timezone: string;
+  isPrimary?: boolean;
+}
+
+export interface RailSectionTarget {
+  id: string;
+  label: string;
+}
+
+export interface AchievementMetric {
+  value: number;
+  suffix: string;
+  tag: string;
+  title: string;
+  description: string;
+}
+
+export interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: FooterLink[];
+}

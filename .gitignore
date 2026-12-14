@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Backup archive folder
+BKP/
+
+# Next.js build outputs & caches
+.next/
+**/.next/
+.next-audit/
+**/.next-audit/
+.next-prod/
+**/.next-prod/
+out/
+build/
+*.tsbuildinfo
+**/*.tsbuildinfo
+next-env.d.ts
+
+# Local dev logs & OS files
+dev_err.*
+dev_out.*
+*.log
+.DS_Store
+Thumbs.db
