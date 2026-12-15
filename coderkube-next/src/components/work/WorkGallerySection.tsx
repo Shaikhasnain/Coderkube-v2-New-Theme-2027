@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WORK_FILTERS, WORK_PROJECTS } from "@/data/work";
 import type { WorkFilterKey } from "@/types/work";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { usePagination } from "@/hooks/usePagination";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { FilterBar, type FilterBarOption } from "@/components/ui/FilterBar";
+import { Pagination } from "@/components/ui/Pagination";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { WorkPageProjectArt } from "@/components/sections/ProjectMockup";
@@ -32,9 +35,29 @@ export function WorkGallerySection() {
   const { reducedMotion, canHover } = useSmoothScroll();
   const [filter, setFilter] = useState<WorkFilterKey>("all");
 
-  const visibleCount = WORK_PROJECTS.filter(
-    (p) => filter === "all" || p.categories.includes(filter)
-  ).length;
+  const filteredProjects = useMemo(
+    () =>
+      WORK_PROJECTS.filter(
+        (p) => filter === "all" || p.categories.includes(filter)
+      ),
+    [filter]
+  );
+
+  const {
+    currentPage,
+    totalPages,
+    totalItems,
+    startItem,
+    endItem,
+    paginatedItems,
+    goToPage,
+    resetPage,
+  } = usePagination(filteredProjects, {
+    pageSize: 2,
+    scrollTarget: "#work",
+  });
+
+  const visibleCount = filteredProjects.length;
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -61,7 +84,7 @@ export function WorkGallerySection() {
     if (!grid || reducedMotion) return;
 
     gsap.fromTo(
-      grid.querySelectorAll(".project:not(.is-hidden)"),
+      grid.querySelectorAll(".project"),
       { y: 20, opacity: 0 },
       {
         y: 0,
@@ -71,7 +94,7 @@ export function WorkGallerySection() {
         clearProps: "transform,opacity",
       }
     );
-  }, [filter, reducedMotion]);
+  }, [filter, currentPage, reducedMotion]);
 
   return (
     <section
@@ -88,6 +111,7 @@ export function WorkGallerySection() {
           onSelect={(next) => {
             hasInteractedRef.current = true;
             setFilter(next);
+            resetPage();
           }}
           ariaLabel="Filter projects"
           variant="pills-dark"
@@ -105,28 +129,20 @@ export function WorkGallerySection() {
         className="projects grid grid-cols-2 gap-x-[clamp(20px,2.6vw,32px)] gap-y-[clamp(46px,6vw,76px)] max-[860px]:grid-cols-1 max-[860px]:gap-12"
         id="projects"
       >
-        {WORK_PROJECTS.map((project) => {
-          const isHidden =
-            filter !== "all" && !project.categories.includes(filter);
-          return (
-            <article
-              key={project.id}
-              id={project.domId}
-              className={cn(
-                "project group min-w-0 transition-[opacity,transform] duration-450",
-                isHidden && "is-hidden"
-              )}
-              data-cats={project.categories.join(" ")}
-            >
-              <a
+        {paginatedItems.map((project) => (
+          <article
+            key={project.id}
+            id={project.domId}
+            className="project group min-w-0 transition-[opacity,transform] duration-450"
+            data-cats={project.categories.join(" ")}
+          >
+              <Link
                 className={cn(
                   "project-art has-sheen relative isolate grid h-[clamp(310px,38vw,560px)] place-items-center overflow-hidden rounded-[24px] text-ink transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 [--sheen-r:340px] [--sheen-c:rgba(255,255,255,0.58)] max-[860px]:h-[clamp(290px,92vw,460px)]",
                   project.artClass,
                   ART_TINTS[project.artClass]
                 )}
                 href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 onPointerMove={canHover ? (e) => setPointerVars(e) : undefined}
               >
                 <span className="sr-only">{project.ariaLabel}</span>
@@ -145,21 +161,19 @@ export function WorkGallerySection() {
                 <div aria-hidden="true" className="contents">
                   <WorkPageProjectArt variant={project.variant} />
                 </div>
-              </a>
+              </Link>
 
               <div className="flex items-center justify-between gap-[14px] px-[2px] pt-5">
                 <h3 className="text-[clamp(1.55rem,2.4vw,2.25rem)] font-medium tracking-[-0.04em] text-white">
                   {project.title}
                 </h3>
-                <a
+                <Link
                   className="grid h-[34px] w-[34px] place-items-center rounded-full border border-white/22 text-white transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   aria-label={`Open ${project.title} case study`}
                 >
                   <LucideIcon name="arrow-up-right" size={15} />
-                </a>
+                </Link>
               </div>
 
               <div className="mt-[3px] text-[13.5px] text-white/56">
@@ -181,9 +195,23 @@ export function WorkGallerySection() {
                 ))}
               </div>
             </article>
-          );
-        })}
+        ))}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={totalItems}
+        startItem={startItem}
+        endItem={endItem}
+        itemLabel="projects"
+        onPageChange={(nextPage) => {
+          hasInteractedRef.current = true;
+          goToPage(nextPage);
+        }}
+        variant="dark"
+        ariaLabel="Work projects pagination"
+      />
 
       <div className="mt-[clamp(72px,11vh,128px)] flex flex-wrap items-center justify-between gap-6 border-y border-white/18 py-9">
         <b className="font-display text-[clamp(3.6rem,9vw,8.2rem)] font-medium leading-[0.9] tracking-[-0.06em] text-white">

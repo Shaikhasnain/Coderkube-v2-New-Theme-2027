@@ -19,6 +19,7 @@ interface PageShellProps {
   pageClassName:
     | "page-home"
     | "page-company"
+    | "page-australia"
     | "page-portfolio"
     | "page-case-studies"
     | "page-services"

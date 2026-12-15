@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICE_OFFERINGS } from "@/data/services";
@@ -35,6 +36,11 @@ export function ServicesShowcaseStage({
 
   const [domain, setDomain] = useState<ServiceDomainCategory>("all");
   const [mobOpenId, setMobOpenId] = useState<string | null>(selectedId);
+
+  useEffect(() => {
+    setMobOpenId(selectedId);
+    setDomain("all");
+  }, [selectedId]);
 
   const visibleServices = useMemo(
     () =>
@@ -219,6 +225,13 @@ export function ServicesShowcaseStage({
                         </span>
                       ))}
                     </div>
+                    <Link
+                      href={`/services/${svc.id}`}
+                      className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#94a5ff] hover:text-white"
+                    >
+                      <span>View {svc.title} details</span>
+                      <LucideIcon name="arrow-right" size={13} />
+                    </Link>
                   </div>
                 ) : null}
               </div>
@@ -303,9 +316,13 @@ export function ServicesShowcaseStage({
               label={`Scope ${activeService.title.split(" ")[0]} project`}
               variant="light"
             />
-            <span className="text-[13px] text-white/55">
-              Adajan HQ · Global Delivery
-            </span>
+            <Link
+              href={`/services/${activeService.id}`}
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#94a5ff] transition-colors hover:text-white"
+            >
+              <span>View full service page</span>
+              <LucideIcon name="arrow-right" size={14} />
+            </Link>
           </div>
         </div>
       </div>

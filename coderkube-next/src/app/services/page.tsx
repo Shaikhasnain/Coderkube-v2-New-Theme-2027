@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ServicesPageClient } from "@/components/services/ServicesPageClient";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesPageClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+      <ServicesPageClient />
+    </Suspense>
+  );
 }

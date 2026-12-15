@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight, Caveat } from "next/font/google";
 import { SmoothScrollProvider } from "@/hooks/useSmoothScroll";
+import { RouteTransitionLoader } from "@/components/chrome/RouteTransitionLoader";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -57,7 +58,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          <RouteTransitionLoader />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

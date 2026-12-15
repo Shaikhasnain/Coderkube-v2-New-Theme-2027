@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CLIENT_NAMES } from "@/data/site";
 import {
   COMPANY_ACHIEVEMENTS,
@@ -34,14 +35,12 @@ function CompanyStudioStrip() {
           {times["Asia/Kolkata"] ?? "--:-- IST"}
         </strong>
         <span>·</span>
-        <a
-          href="https://coderkube.com/australia/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/australia"
           className="inline-flex items-center gap-1 transition-colors hover:text-accent"
         >
           Australia Desk <LucideIcon name="arrow-up-right" size={13} />
-        </a>
+        </Link>
       </div>
       <RatingBadges pillLayout />
     </div>

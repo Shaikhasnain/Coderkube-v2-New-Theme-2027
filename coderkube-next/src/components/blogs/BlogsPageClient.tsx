@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { HOME_TOP_MARQUEE } from "@/data/site";
 import { BLOG_ARTICLES, type BlogTopicKey } from "@/data/blogs";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { usePagination } from "@/hooks/usePagination";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
@@ -12,6 +14,7 @@ import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { FilterBar, type FilterBarOption } from "@/components/ui/FilterBar";
+import { Pagination } from "@/components/ui/Pagination";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
@@ -35,6 +38,20 @@ export function BlogsPageClient() {
       ),
     [topic]
   );
+
+  const {
+    currentPage,
+    totalPages,
+    totalItems,
+    startItem,
+    endItem,
+    paginatedItems,
+    goToPage,
+    resetPage,
+  } = usePagination(visibleArticles, {
+    pageSize: 3,
+    scrollTarget: "#topics",
+  });
 
   const featured =
     visibleArticles.find((a) => a.id === selectedId) ?? visibleArticles[0];
@@ -93,6 +110,7 @@ export function BlogsPageClient() {
               activeKey={topic}
               onSelect={(next) => {
                 setTopic(next);
+                resetPage();
                 const first = BLOG_ARTICLES.find(
                   (a) => next === "all" || a.topic === next
                 );
@@ -124,7 +142,6 @@ export function BlogsPageClient() {
                     href={featured.href}
                     label="Read full article"
                     variant="light"
-                    external
                   />
                 </div>
               </div>
@@ -156,7 +173,7 @@ export function BlogsPageClient() {
             id="topics"
             className="grid grid-cols-3 gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1"
           >
-            {visibleArticles.map((article) => {
+            {paginatedItems.map((article) => {
               const selected = featured?.id === article.id;
               return (
                 <article
@@ -191,20 +208,30 @@ export function BlogsPageClient() {
                     >
                       {selected ? "Selected above" : "Preview takeaways"}
                     </button>
-                    <a
+                    <Link
                       href={article.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-accent-soft hover:text-white"
                     >
-                      <span>Open</span>
-                      <LucideIcon name="arrow-up-right" size={14} />
-                    </a>
+                      <span>Read article</span>
+                      <LucideIcon name="arrow-right" size={14} />
+                    </Link>
                   </div>
                 </article>
               );
             })}
           </div>
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            startItem={startItem}
+            endItem={endItem}
+            itemLabel="articles"
+            onPageChange={goToPage}
+            variant="dark"
+            ariaLabel="Blog articles pagination"
+          />
         </section>
 
         <BridgeLink

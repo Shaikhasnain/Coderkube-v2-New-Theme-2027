@@ -42,9 +42,8 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     icon: "rocket",
     label: "Australia Desk",
     value: "CoderKube Australia",
-    hint: "Dedicated collaboration window for ANZ startups & agencies",
-    href: "https://coderkube.com/australia/",
-    external: true,
+    hint: "Dedicated executive advisor & ANZ SaaS / AI delivery partnership",
+    href: "/australia",
   },
 ];
 

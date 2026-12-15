@@ -1,6 +1,7 @@
 export type PageRouteKey =
   | "home"
   | "company"
+  | "australia"
   | "portfolio"
   | "case-studies"
   | "services"
@@ -14,6 +15,12 @@ export type LucideIconName =
   | "arrow-down"
   | "arrow-up"
   | "arrow-up-right"
+  | "chevron-down"
+  | "calendar"
+  | "mail"
+  | "phone"
+  | "cpu"
+  | "linkedin"
   | "menu"
   | "x"
   | "star"
@@ -40,10 +47,19 @@ export type LucideIconName =
   | "trending-up"
   | "wallet";
 
+export interface NavSubItem {
+  number: string;
+  label: string;
+  description: string;
+  href: string;
+  icon: LucideIconName;
+}
+
 export interface NavLinkItem {
   label: string;
   href: string;
   routeKey?: PageRouteKey;
+  subItems?: NavSubItem[];
 }
 
 export interface RatingPlatform {

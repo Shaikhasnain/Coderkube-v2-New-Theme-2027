@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { HOME_TOP_MARQUEE } from "@/data/site";
-import { SERVICES_ACHIEVEMENTS } from "@/data/services";
+import { SERVICE_OFFERINGS, SERVICES_ACHIEVEMENTS } from "@/data/services";
 import { PageShell } from "@/components/chrome/PageShell";
 import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
@@ -11,8 +12,23 @@ import { ServicesHero } from "./ServicesHero";
 import { ServicesShowcaseStage } from "./ServicesShowcaseStage";
 import { ServicesAssuranceSection } from "./ServicesAssuranceSection";
 
+const VALID_SERVICE_IDS = new Set(SERVICE_OFFERINGS.map((s) => s.id));
+
 export function ServicesPageClient() {
-  const [selectedServiceId, setSelectedServiceId] = useState("web-development");
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get("service");
+  const initialId =
+    serviceParam && VALID_SERVICE_IDS.has(serviceParam)
+      ? serviceParam
+      : "web-development";
+
+  const [selectedServiceId, setSelectedServiceId] = useState(initialId);
+
+  useEffect(() => {
+    if (serviceParam && VALID_SERVICE_IDS.has(serviceParam)) {
+      setSelectedServiceId(serviceParam);
+    }
+  }, [serviceParam]);
 
   return (
     <PageShell route="services" pageClassName="page-services">

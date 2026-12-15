@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { HOME_TOP_MARQUEE } from "@/data/site";
 import {
   CASE_STUDIES,
@@ -8,6 +9,7 @@ import {
   type CaseStudyCategory,
 } from "@/data/caseStudies";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { usePagination } from "@/hooks/usePagination";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
@@ -18,6 +20,7 @@ import { WorkPageProjectArt } from "@/components/sections/ProjectMockup";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { FilterBar, type FilterBarOption } from "@/components/ui/FilterBar";
+import { Pagination } from "@/components/ui/Pagination";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -46,6 +49,20 @@ export function CaseStudiesClient() {
       ),
     [filter]
   );
+
+  const {
+    currentPage,
+    totalPages,
+    totalItems,
+    startItem,
+    endItem,
+    paginatedItems,
+    goToPage,
+    resetPage,
+  } = usePagination(visibleCases, {
+    pageSize: 2,
+    scrollTarget: "#cases",
+  });
 
   return (
     <PageShell route="case-studies" pageClassName="page-case-studies">
@@ -99,22 +116,23 @@ export function CaseStudiesClient() {
             <FilterBar
               options={CASE_FILTERS}
               activeKey={filter}
-              onSelect={setFilter}
+              onSelect={(next) => {
+                setFilter(next);
+                resetPage();
+              }}
               ariaLabel="Filter case studies"
               variant="pills-dark"
             />
           </div>
 
           <div className="grid gap-[clamp(28px,4vw,48px)]">
-            {visibleCases.map((study) => (
+            {paginatedItems.map((study) => (
               <article
                 key={study.id}
                 className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-stretch overflow-hidden rounded-[26px] border border-white/14 bg-white/[0.035] max-[940px]:grid-cols-1"
               >
-                <a
+                <Link
                   href={study.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onPointerMove={canHover ? (e) => setPointerVars(e) : undefined}
                   className={cn(
                     "project-art has-sheen relative grid min-h-[340px] place-items-center overflow-hidden p-6 text-ink transition-transform duration-300 [--sheen-r:320px] [--sheen-c:rgba(255,255,255,0.55)]",
@@ -134,7 +152,7 @@ export function CaseStudiesClient() {
                     </span>
                     <WorkPageProjectArt variant={study.variant} />
                   </div>
-                </a>
+                </Link>
 
                 <div className="flex flex-col justify-between gap-6 p-[clamp(24px,3.4vw,42px)]">
                   <div>
@@ -189,13 +207,24 @@ export function CaseStudiesClient() {
                       label="Read full story"
                       variant="light"
                       compact
-                      external
                     />
                   </div>
                 </div>
               </article>
             ))}
           </div>
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            startItem={startItem}
+            endItem={endItem}
+            itemLabel="case studies"
+            onPageChange={goToPage}
+            variant="dark"
+            ariaLabel="Case studies pagination"
+          />
         </section>
 
         <AchievementsGrid

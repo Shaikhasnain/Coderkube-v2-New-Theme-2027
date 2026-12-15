@@ -6,13 +6,27 @@ import type {
   RatingPlatform,
   TimezoneCity,
 } from "@/types/site";
+import { SERVICE_OFFERINGS } from "@/data/services";
+
+export const SERVICES_NAV_SUBITEMS = SERVICE_OFFERINGS.map((service) => ({
+  number: service.number,
+  label: service.title,
+  description: service.eyebrow,
+  href: `/services/${service.id}`,
+  icon: service.icon,
+}));
 
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/", routeKey: "home" },
   { label: "Company", href: "/company", routeKey: "company" },
   { label: "Portfolio", href: "/portfolio", routeKey: "portfolio" },
   { label: "Case Studies", href: "/case-studies", routeKey: "case-studies" },
-  { label: "Services", href: "/services", routeKey: "services" },
+  {
+    label: "Services",
+    href: "/services",
+    routeKey: "services",
+    subItems: SERVICES_NAV_SUBITEMS,
+  },
   { label: "Career", href: "/career", routeKey: "career" },
   { label: "Blogs", href: "/blogs", routeKey: "blogs" },
   { label: "Contact Us", href: "/contact-us", routeKey: "contact-us" },
@@ -111,6 +125,15 @@ export const RAIL_SECTIONS: Record<PageRouteKey, RailSectionTarget[]> = {
     { id: "numbers", label: "Numbers" },
     { id: "contact", label: "Contact" },
   ],
+  australia: [
+    { id: "top", label: "Australia" },
+    { id: "advisor", label: "Advisor" },
+    { id: "workflow", label: "Process" },
+    { id: "capabilities", label: "Capabilities" },
+    { id: "numbers", label: "Numbers" },
+    { id: "discovery-call", label: "Schedule" },
+    { id: "contact", label: "Contact" },
+  ],
   portfolio: [
     { id: "top", label: "Portfolio" },
     { id: "work", label: "Projects" },
@@ -158,6 +181,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/company" },
+      { label: "Australia Partner", href: "/australia" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "Services", href: "/services" },
@@ -223,7 +247,7 @@ export const OFFICE_ADDRESS = {
   street:
     "404, Green Atria, Above United Green Hospital, Anand Mahal Road, Adajan, Surat, Gujarat 395009",
   directionsHref: "https://maps.app.goo.gl/8RHWN5LhinXGBLXw9",
-  australiaHref: "https://coderkube.com/australia/",
+  australiaHref: "/australia",
 };
 
 export const LEGAL_LINKS = [

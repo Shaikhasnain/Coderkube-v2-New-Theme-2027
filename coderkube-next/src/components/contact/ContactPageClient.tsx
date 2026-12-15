@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HOME_TOP_MARQUEE } from "@/data/site";
 import {
   CONTACT_CHANNELS,
@@ -89,33 +90,47 @@ export function ContactPageClient() {
               </p>
 
               <div className="grid gap-3 border-t border-white/12 pt-6">
-                {CONTACT_CHANNELS.map((item) => (
-                  <a
-                    key={item.number}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    className="group flex items-center justify-between gap-4 rounded-[18px] border border-white/12 bg-white/[0.035] px-5 py-4 transition-colors duration-300 hover:border-accent-soft hover:bg-white/[0.07]"
-                  >
-                    <div className="min-w-0">
-                      <span className="block text-[12px] font-medium uppercase tracking-[0.05em] text-[#8b9eff]">
-                        {item.label}
+                {CONTACT_CHANNELS.map((item) => {
+                  const channelBody = (
+                    <>
+                      <div className="min-w-0">
+                        <span className="block text-[12px] font-medium uppercase tracking-[0.05em] text-[#8b9eff]">
+                          {item.label}
+                        </span>
+                        <strong className="mt-0.5 block truncate text-[16px] font-medium text-white">
+                          {item.value}
+                        </strong>
+                        <span className="mt-0.5 block text-[13px] text-white/60">
+                          {item.hint}
+                        </span>
+                      </div>
+                      <span
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 text-white transition-colors group-hover:border-accent group-hover:bg-accent"
+                        aria-hidden="true"
+                      >
+                        <LucideIcon name={item.icon} size={15} />
                       </span>
-                      <strong className="mt-0.5 block truncate text-[16px] font-medium text-white">
-                        {item.value}
-                      </strong>
-                      <span className="mt-0.5 block text-[13px] text-white/60">
-                        {item.hint}
-                      </span>
-                    </div>
-                    <span
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 text-white transition-colors group-hover:border-accent group-hover:bg-accent"
-                      aria-hidden="true"
+                    </>
+                  );
+                  const cls =
+                    "group flex items-center justify-between gap-4 rounded-[18px] border border-white/12 bg-white/[0.035] px-5 py-4 transition-colors duration-300 hover:border-accent-soft hover:bg-white/[0.07]";
+
+                  return !item.external && item.href.startsWith("/") ? (
+                    <Link key={item.number} href={item.href} className={cls}>
+                      {channelBody}
+                    </Link>
+                  ) : (
+                    <a
+                      key={item.number}
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      className={cls}
                     >
-                      <LucideIcon name={item.icon} size={15} />
-                    </span>
-                  </a>
-                ))}
+                      {channelBody}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

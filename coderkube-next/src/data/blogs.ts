@@ -27,7 +27,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Time-zone overlap workflows keep daily standups and QA predictable",
       "Lower fixed overhead lets founders invest directly in product iteration",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/offshore-js-development",
   },
   {
     id: "prototyping-design-systems",
@@ -43,7 +43,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Pair reusable Figma variants 1:1 with Tailwind UI primitives",
       "Validate real user flows early instead of polishing isolated mockups",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/prototyping-design-systems",
   },
   {
     id: "secure-saas-auth-roles",
@@ -59,7 +59,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Design explicit role-permission matrices instead of ad-hoc user flags",
       "Audit token lifecycles, rate limits, and third-party webhook signatures",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/secure-saas-auth-roles",
   },
   {
     id: "australian-startups-stack-2026",
@@ -75,7 +75,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Use Flutter or React Native when shipping iOS & Android simultaneously",
       "Automate CI/CD checks early so small engineering teams ship confidently",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/australian-startups-stack-2026",
   },
   {
     id: "software-development-bottlenecks",
@@ -91,7 +91,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Embed QA engineers alongside developers instead of testing only pre-launch",
       "Eliminate manual deployments with automated staging environments",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/software-development-bottlenecks",
   },
   {
     id: "ecommerce-high-traffic-architecture",
@@ -107,7 +107,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Optimize catalog queries, image responsive formats, and edge cache rules",
       "Run load validation ahead of seasonal campaigns and flash sales",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/ecommerce-high-traffic-architecture",
   },
   {
     id: "saas-multi-tenant-scale",
@@ -123,7 +123,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Instrument tenant-level latency and background queue health cleanly",
       "Design zero-downtime schema migrations for active enterprise customers",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/saas-multi-tenant-scale",
   },
   {
     id: "third-party-api-integration",
@@ -139,7 +139,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Use idempotency keys and webhook queues for payment and CRM sync",
       "Implement strict timeouts and circuit breakers to protect core flows",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/third-party-api-integration",
   },
   {
     id: "ux-mistakes-startup-conversions",
@@ -155,6 +155,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Reduce multi-step form friction and show progressive progress cues",
       "Ensure mobile touch targets, readable contrast, and fast interaction feedback",
     ],
-    href: "https://coderkube.com/blogs/",
+    href: "/blogs/ux-mistakes-startup-conversions",
   },
 ];

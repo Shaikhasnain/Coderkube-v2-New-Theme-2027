@@ -25,6 +25,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/australia.html",
+        destination: "/australia",
+        permanent: true,
+      },
+      {
+        source: "/australia-partner",
+        destination: "/australia",
+        permanent: true,
+      },
+      {
+        source: "/au",
+        destination: "/australia",
+        permanent: true,
+      },
+      {
         source: "/work.html",
         destination: "/work",
         permanent: true,

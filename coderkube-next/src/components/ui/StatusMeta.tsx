@@ -21,14 +21,30 @@ export function StatusMeta({
   );
 }
 
-export function BreadcrumbPill({ currentLabel }: { currentLabel: string }) {
+export function BreadcrumbPill({
+  currentLabel,
+  parent,
+}: {
+  currentLabel: string;
+  parent?: { label: string; href: string };
+}) {
   return (
-    <div className="inline-flex items-center gap-2 text-[13px] text-mute border border-line rounded-full px-[14px] py-[6px] bg-white/85">
+    <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-line bg-white/85 px-[14px] py-[6px] text-[13px] text-mute">
       <Link href="/" className="transition-colors hover:text-accent">
         Home
       </Link>
+      {parent ? (
+        <>
+          <span>/</span>
+          <Link href={parent.href} className="transition-colors hover:text-accent">
+            {parent.label}
+          </Link>
+        </>
+      ) : null}
       <span>/</span>
-      <strong className="font-medium text-ink">{currentLabel}</strong>
+      <strong className="truncate max-w-[26ch] font-medium text-ink">
+        {currentLabel}
+      </strong>
     </div>
   );
 }

@@ -72,14 +72,12 @@ export function Footer() {
               </a>
             </li>
             <li className="mb-[7px] text-[15px]">
-              <a
+              <Link
                 href={OFFICE_ADDRESS.australiaHref}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="relative inline-block"
               >
                 CoderKube in Australia
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

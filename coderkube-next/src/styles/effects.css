@@ -228,7 +228,7 @@
   .nav.is-pill .nav-right {
     transform: translateX(var(--pill-dr, 0px));
   }
-  .nav ul a:after {
+  .nav ul a.nav-top-link:after {
     content: "";
     position: absolute;
     left: 0;
@@ -240,13 +240,86 @@
     transform-origin: left;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .nav ul a:hover:after,
-  .nav ul a[aria-current="page"]:after {
+  .nav ul a.nav-top-link:hover:after,
+  .nav ul a.nav-top-link[aria-current="page"]:after {
     transform: scaleX(1);
   }
-  .nav ul a[aria-current="page"] {
+  .nav ul a.nav-top-link[aria-current="page"] {
     color: var(--ac);
     font-weight: 500;
+  }
+
+  /* Services Dropdown Popover */
+  .nav-dropdown-trigger {
+    anchor-name: --services-trigger;
+  }
+
+  .nav-popover {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #ffffff;
+    color: var(--fg);
+    box-shadow: 0 24px 60px rgba(20, 20, 20, 0.16);
+    overflow: visible;
+    transform-origin: top center;
+  }
+
+  .nav-popover.is-dark {
+    background: #18181a;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  }
+
+  .nav-popover::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 16px;
+  }
+
+  @supports (position-area: block-end) {
+    .nav-popover {
+      position: fixed;
+      position-anchor: --services-trigger;
+      position-area: block-end center;
+      position-try-fallbacks: flip-inline, flip-block;
+      inset: auto;
+      height: auto;
+      margin-block-start: 14px;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .nav-popover:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .nav-popover:is(:popover-open, .\:popover-open) {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-popover {
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        display 0.28s,
+        overlay 0.28s;
+      transition-behavior: allow-discrete;
+    }
+    @starting-style {
+      .nav-popover:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+      }
+    }
   }
   .nav.is-pill.on-dark {
     color: #fff;
@@ -254,13 +327,13 @@
   .nav.is-pill.on-dark .logo {
     color: #fff;
   }
-  .nav.is-pill.on-dark ul a {
+  .nav.is-pill.on-dark ul a.nav-top-link {
     color: rgba(255, 255, 255, 0.76);
   }
-  .nav.is-pill.on-dark ul a:hover {
+  .nav.is-pill.on-dark ul a.nav-top-link:hover {
     color: #fff;
   }
-  .nav.is-pill.on-dark ul a[aria-current="page"] {
+  .nav.is-pill.on-dark ul a.nav-top-link[aria-current="page"] {
     color: #8b97ff;
   }
   .nav.is-pill.on-dark .nav-bar:before {

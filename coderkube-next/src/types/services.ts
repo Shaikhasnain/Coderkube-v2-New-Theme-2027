@@ -37,3 +37,9 @@ export interface DeliveryAssurancePillar {
   description: string;
   checklist: string[];
 }
+
+export interface ServiceDetailSupplement {
+  idealFor: string[];
+  process: Array<{ title: string; detail: string }>;
+  faqs: Array<{ question: string; answer: string }>;
+}
