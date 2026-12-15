@@ -97,3 +97,18 @@ export interface FooterColumn {
   heading: string;
   links: FooterLink[];
 }
+
+export type ClientMarkShape =
+  | "cube"
+  | "ring"
+  | "prism"
+  | "spark"
+  | "hex"
+  | "grid";
+
+export interface ClientLogoItem {
+  id: string;
+  name: string;
+  sector: string;
+  shape: ClientMarkShape;
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight, Caveat } from "next/font/google";
 import { SmoothScrollProvider } from "@/hooks/useSmoothScroll";
+import { CustomCursor } from "@/components/chrome/CustomCursor";
 import { RouteTransitionLoader } from "@/components/chrome/RouteTransitionLoader";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({
     >
       <body>
         <SmoothScrollProvider>
+          <CustomCursor />
           <RouteTransitionLoader />
           {children}
         </SmoothScrollProvider>

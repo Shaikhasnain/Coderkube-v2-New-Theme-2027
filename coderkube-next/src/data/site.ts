@@ -1,4 +1,5 @@
 import type {
+  ClientLogoItem,
   FooterColumn,
   NavLinkItem,
   PageRouteKey,
@@ -84,6 +85,27 @@ export const CLIENT_NAMES: string[] = [
   "Lindelli",
   "Memo",
   "Peeq",
+];
+
+export const CLIENT_LOGOS: ClientLogoItem[] = [
+  { id: "shahbandr", name: "Shahbandr", sector: "E-Commerce", shape: "cube" },
+  { id: "alder", name: "Alder", sector: "PropTech", shape: "prism" },
+  { id: "alto", name: "Alto", sector: "SaaS Suite", shape: "ring" },
+  { id: "autohelp", name: "Autohelp", sector: "Mobility", shape: "hex" },
+  { id: "connectfully", name: "Connectfully", sector: "Cloud Voice", shape: "grid" },
+  { id: "diamond-emporium", name: "Diamond Emporium", sector: "Luxury Retail", shape: "spark" },
+  { id: "doran-estates", name: "Doran Estates", sector: "Real Estate", shape: "prism" },
+  { id: "fortress", name: "Fortress", sector: "FinTech", shape: "hex" },
+  { id: "girl-environment", name: "Girl Environment", sector: "CleanTech", shape: "ring" },
+  { id: "lindelli", name: "Lindelli", sector: "Architecture", shape: "grid" },
+  { id: "memo", name: "Memo", sector: "Workspace", shape: "cube" },
+  { id: "peeq", name: "Peeq", sector: "EdTech", shape: "spark" },
+  { id: "lynk", name: "Lynk", sector: "Social Mobile", shape: "ring" },
+  { id: "heu", name: "Heu", sector: "Geo Wallet", shape: "cube" },
+  { id: "acai-amsterdam", name: "Acai Amsterdam", sector: "Hospitality", shape: "spark" },
+  { id: "cleveredge", name: "CleverEdge", sector: "Digital Agency", shape: "prism" },
+  { id: "masedigital", name: "MASEDigital", sector: "Growth Tech", shape: "grid" },
+  { id: "workroom", name: "Workroom", sector: "Enterprise", shape: "hex" },
 ];
 
 export const HOME_TOP_MARQUEE = [

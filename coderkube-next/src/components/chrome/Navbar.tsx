@@ -40,6 +40,7 @@ export function Navbar({
   const hoverPreviewRef = useRef(false);
   const closeTimerRef = useRef<number | null>(null);
 
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isPill, setIsPill] = useState(false);
   const [onDark, setOnDark] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -179,13 +180,10 @@ export function Navbar({
     };
 
     const syncNav = () => {
+      const scrolled = window.scrollY > 16;
       const pill = window.innerWidth > 1040 && window.scrollY > 60;
+      setIsScrolled(scrolled);
       setIsPill(pill);
-
-      if (!pill) {
-        setOnDark(false);
-        return;
-      }
 
       let dark = heroDark;
       const darkZones = document.querySelectorAll<HTMLElement>(
@@ -231,6 +229,7 @@ export function Navbar({
       data-nav
       className={cn(
         "nav fixed top-[env(safe-area-inset-top,0px)] left-0 right-0 z-50 pointer-events-none transition-colors duration-350",
+        isScrolled && "is-scrolled",
         isPill && "is-pill",
         onDark && "on-dark"
       )}
