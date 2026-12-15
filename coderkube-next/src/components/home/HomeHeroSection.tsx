@@ -10,6 +10,7 @@ import { useStudioClock } from "@/hooks/useStudioClock";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { RatingBadges } from "@/components/ui/RatingBadges";
 import { StatusMeta } from "@/components/ui/StatusMeta";
@@ -714,10 +715,14 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
                         <span
                           className={cn(
                             "inline-block",
-                            ch === "/" && "ml-[0.04em] text-ember"
+                            ch === "/" && "ml-[0.08em]"
                           )}
                         >
-                          {ch}
+                          {ch === "/" ? (
+                            <BrandCube className="inline-block h-[0.52em] w-[0.52em] -mt-[0.16em] text-ember align-middle" />
+                          ) : (
+                            ch
+                          )}
                         </span>
                       </span>
                     ))}

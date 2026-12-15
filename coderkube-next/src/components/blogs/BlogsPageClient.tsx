@@ -12,6 +12,7 @@ import { PageShell } from "@/components/chrome/PageShell";
 import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { FilterBar, type FilterBarOption } from "@/components/ui/FilterBar";
 import { Pagination } from "@/components/ui/Pagination";
@@ -75,7 +76,7 @@ export function BlogsPageClient() {
             <SectionLabel index="01" title="Blogs & Insights" className="mb-3" />
             <h1 className="big max-w-[14ch] text-[clamp(2.5rem,5.8vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.045em]">
               Notes on software architecture, UX &amp; scale
-              <span className="text-ember">/</span>
+              <BrandCube variant="headline" />
             </h1>
           </div>
           <div className="flex max-w-[38ch] flex-col items-start gap-4">

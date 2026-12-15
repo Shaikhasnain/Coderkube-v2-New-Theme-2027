@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { BrandCube } from "@/components/ui/BrandCube";
 
 interface SectionLabelProps {
   index?: string;
@@ -16,11 +17,12 @@ export function SectionLabel({
   return (
     <div
       className={cn(
-        "lbl mb-5 flex items-center gap-[10px] text-[14px] font-medium uppercase tracking-[0.04em] before:content-[''] before:w-2 before:h-2 before:rounded-full before:bg-ember before:shrink-0",
+        "lbl mb-5 flex items-center gap-[10px] text-[14px] font-medium uppercase tracking-[0.04em]",
         theme === "dark" ? "text-white/55" : "text-mute",
         className
       )}
     >
+      <BrandCube variant="label" />
       {index ? (
         <>
           <em

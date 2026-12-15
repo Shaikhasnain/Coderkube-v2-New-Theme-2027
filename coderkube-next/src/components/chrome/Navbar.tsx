@@ -6,6 +6,7 @@ import type { PageRouteKey } from "@/types/site";
 import { getNavLinks } from "@/data/site";
 import { cn } from "@/utils/cn";
 import { LucideIcon } from "@/components/ui/LucideIcon";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
 
 interface NavbarProps {
@@ -241,18 +242,20 @@ export function Navbar({
         {route === "home" ? (
           <a
             ref={logoRef}
-            className="logo relative z-1 flex-none whitespace-nowrap text-[20px] font-semibold tracking-[-0.04em]"
+            className="logo relative z-1 inline-flex flex-none items-center whitespace-nowrap text-[20px] font-semibold tracking-[-0.04em]"
             href={homeLogoHref}
           >
-            CoderKube<sup className="ml-[2px] text-[1em] font-semibold text-ember">/</sup>
+            CoderKube
+            <BrandCube variant="wordmark" />
           </a>
         ) : (
           <Link
             ref={logoRef}
-            className="logo relative z-1 flex-none whitespace-nowrap text-[20px] font-semibold tracking-[-0.04em]"
+            className="logo relative z-1 inline-flex flex-none items-center whitespace-nowrap text-[20px] font-semibold tracking-[-0.04em]"
             href={homeLogoHref}
           >
-            CoderKube<sup className="ml-[2px] text-[1em] font-semibold text-ember">/</sup>
+            CoderKube
+            <BrandCube variant="wordmark" />
           </Link>
         )}
 
@@ -358,7 +361,7 @@ export function Navbar({
                         )}
                       >
                         <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
+                          <BrandCube className="h-[10px] w-[10px] shrink-0 text-ember" />
                           <span className={onDark ? "text-white/75" : "text-mute"}>
                             Core Services · 08 Disciplines
                           </span>

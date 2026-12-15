@@ -8,6 +8,7 @@ import { useStudioClock } from "@/hooks/useStudioClock";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
@@ -143,7 +144,7 @@ export function CareerHero({ onSelectTrack }: CareerHeroProps) {
           <span className="car-hero-line flex flex-wrap items-center gap-[0.2em]">
             <span>&amp; grow with</span>{" "}
             <span className="text-accent">CoderKube</span>
-            <span className="text-ember">/</span>
+            <BrandCube variant="headline" />
           </span>
         </h1>
 

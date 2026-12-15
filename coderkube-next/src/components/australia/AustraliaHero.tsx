@@ -10,6 +10,7 @@ import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -106,7 +107,7 @@ export function AustraliaHero() {
             <span>&amp; build across</span>{" "}
             <span className="inline-flex items-baseline whitespace-nowrap">
               <span className="text-accent">Australia</span>
-              <span className="text-ember">/</span>
+              <BrandCube variant="headline" />
             </span>
           </span>
         </h1>

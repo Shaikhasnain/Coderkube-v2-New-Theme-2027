@@ -5,8 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { BrandCube } from "@/components/ui/BrandCube";
 
 const BLADE_COUNT = 5;
+
+type CkWindow = Window & {
+  __ckSpaNav?: boolean;
+};
 
 export function RouteTransitionLoader() {
   const pathname = usePathname();
@@ -52,6 +57,9 @@ export function RouteTransitionLoader() {
     activeTlRef.current?.kill();
 
     const tl = gsap.timeline({
+      onStart: () => {
+        window.dispatchEvent(new CustomEvent("ck:shutter-peel"));
+      },
       onComplete: () => {
         phaseRef.current = "idle";
         setVisible(false);
@@ -92,6 +100,7 @@ export function RouteTransitionLoader() {
       }
 
       clearFailsafe();
+      (window as CkWindow).__ckSpaNav = true;
       phaseRef.current = "entering";
       setVisible(true);
       router.prefetch(targetUrl);
@@ -226,6 +235,7 @@ export function RouteTransitionLoader() {
     }
 
     // Handles browser Back/Forward (popstate) cleanly with an instant-closed -> peel reveal
+    (window as CkWindow).__ckSpaNav = true;
     setVisible(true);
     requestAnimationFrame(() => {
       const blades = bladesRef.current.filter(Boolean) as HTMLDivElement[];
@@ -283,9 +293,9 @@ export function RouteTransitionLoader() {
           </span>
           <span
             ref={slashRef}
-            className="inline-block font-display text-[clamp(2.2rem,4.8vw,3.7rem)] font-semibold leading-none text-ember"
+            className="ml-1 inline-flex items-center text-ember"
           >
-            /
+            <BrandCube className="h-[clamp(1.7rem,3.6vw,2.75rem)] w-[clamp(1.7rem,3.6vw,2.75rem)] -mt-[0.18em]" />
           </span>
         </div>
       </div>

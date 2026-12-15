@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { setPointerVars } from "@/utils/pointer";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -55,7 +56,7 @@ export function WorkIntroHeader() {
           <SectionLabel index="01" title="Selected Work" className="mb-3" />
           <h1 className="big max-w-[14ch] text-[clamp(2.4rem,5.4vw,5.1rem)] font-medium leading-[1.01] tracking-[-0.045em]">
             A few things we’ve put into the world
-            <span className="text-ember">/</span>
+            <BrandCube variant="headline" />
           </h1>
         </div>
         <div className="work-intro-aside flex max-w-[36ch] flex-col items-start gap-4">

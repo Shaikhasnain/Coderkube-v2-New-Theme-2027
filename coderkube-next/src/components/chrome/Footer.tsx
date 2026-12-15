@@ -5,6 +5,7 @@ import { FOOTER_COLUMNS, LEGAL_LINKS, OFFICE_ADDRESS } from "@/data/site";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
+import { BrandCube } from "@/components/ui/BrandCube";
 
 export function Footer() {
   const { scrollToTarget } = useSmoothScroll();
@@ -17,12 +18,13 @@ export function Footer() {
             className="inline-flex min-w-[240px] items-center gap-[14px] rounded-[18px] border border-dashed border-ink/24 bg-white/72 px-[18px] py-3 transition-colors duration-300 hover:border-accent"
             aria-label="Company logo space"
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-ink text-[15px] font-semibold tracking-[-0.04em] text-white">
-              CK
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-ink text-white">
+              <BrandCube className="h-[22px] w-[22px] text-white" />
             </span>
             <div>
-              <strong className="block text-[19px] font-semibold leading-[1.1] tracking-[-0.04em]">
-                CoderKube<sup className="text-ember">/</sup>
+              <strong className="inline-flex items-center text-[19px] font-semibold leading-[1.1] tracking-[-0.04em]">
+                CoderKube
+                <BrandCube variant="wordmark" />
               </strong>
               <small className="mt-0.5 block text-[12px] text-mute">
                 Reserved space for company logo

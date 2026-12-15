@@ -14,6 +14,7 @@ import { PageShell } from "@/components/chrome/PageShell";
 import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
@@ -58,7 +59,7 @@ export function ServiceDetailClient({
             />
             <h1 className="big max-w-[14ch] text-[clamp(2.5rem,6vw,5.6rem)] font-medium leading-[1] tracking-[-0.045em]">
               {service.title}
-              <span className="text-ember">/</span>
+              <BrandCube variant="headline" />
             </h1>
             <p className="mt-5 max-w-[46ch] text-[18px] leading-[1.52] text-ink">
               {service.tagline}

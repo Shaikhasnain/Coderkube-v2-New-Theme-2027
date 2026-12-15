@@ -6,6 +6,7 @@ import { DECADE_MILESTONES, STUDIO_GUILD_BADGES } from "@/data/company";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { cn } from "@/utils/cn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 
 export function DecadeTimeline() {
@@ -160,17 +161,7 @@ export function DecadeTimeline() {
                 ))}
               </span>
             </span>
-            <svg
-              className="ck-an-star ml-[0.08em] mt-[0.1em] h-[0.22em] w-[0.22em] flex-none text-ember"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-            </svg>
+            <BrandCube className="ck-an-star ml-[0.1em] mt-[0.1em] h-[0.26em] w-[0.26em] flex-none text-ember" />
           </p>
         </div>
 
@@ -180,14 +171,7 @@ export function DecadeTimeline() {
           data-frise
           id="ck-frise"
         >
-          <svg
-            className="ck-frise-beacon pointer-events-none absolute top-0 left-0 z-2 h-5 w-5 text-ember opacity-0"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" />
-          </svg>
+          <BrandCube className="ck-frise-beacon pointer-events-none absolute top-0 left-0 z-2 h-5 w-5 text-ember opacity-0" />
 
           <ol className="list-none border-t border-line" id="ck-frise-list">
             {DECADE_MILESTONES.map((m, idx) => (

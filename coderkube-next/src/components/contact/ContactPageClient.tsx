@@ -16,6 +16,7 @@ import { PageShell } from "@/components/chrome/PageShell";
 import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
@@ -58,7 +59,7 @@ export function ContactPageClient() {
             <SectionLabel index="01" title="Contact Us" className="mb-3" />
             <h1 className="big max-w-[14ch] text-[clamp(2.5rem,5.8vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.045em]">
               You didn’t come this far for no reason. Let’s talk
-              <span className="text-ember">/</span>
+              <BrandCube variant="headline" />
             </h1>
           </div>
           <p className="max-w-[38ch] text-[16px] leading-[1.55] text-mute">

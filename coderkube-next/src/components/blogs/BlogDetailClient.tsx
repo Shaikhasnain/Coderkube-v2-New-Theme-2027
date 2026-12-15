@@ -10,6 +10,7 @@ import { PageShell } from "@/components/chrome/PageShell";
 import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
@@ -54,7 +55,7 @@ export function BlogDetailClient({
           />
           <h1 className="big max-w-[18ch] text-[clamp(2.3rem,5.4vw,4.85rem)] font-medium leading-[1.03] tracking-[-0.045em]">
             {article.title}
-            <span className="text-ember">/</span>
+            <BrandCube variant="headline" />
           </h1>
           <p className="max-w-[58ch] text-[18.5px] leading-[1.56] text-mute">
             {article.excerpt}
