@@ -179,18 +179,26 @@ export function ReviewsStage() {
               id="rev-prev"
               aria-label="Previous review"
               onClick={() => goToPos(safePos - 1)}
-              className="grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-full border border-line text-ink transition-all duration-250 hover:border-ink hover:bg-ink hover:text-white"
+              className="pill-interactive group grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-full border border-line text-ink hover:border-ink hover:bg-ink hover:text-white"
             >
-              <LucideIcon name="arrow-left" size={14} />
+              <LucideIcon
+                name="arrow-left"
+                size={14}
+                className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+              />
             </button>
             <button
               type="button"
               id="rev-next"
               aria-label="Next review"
               onClick={() => goToPos(safePos + 1)}
-              className="grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-full border border-line text-ink transition-all duration-250 hover:border-ink hover:bg-ink hover:text-white"
+              className="pill-interactive group grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-full border border-line text-ink hover:border-ink hover:bg-ink hover:text-white"
             >
-              <LucideIcon name="arrow-right" size={14} />
+              <LucideIcon
+                name="arrow-right"
+                size={14}
+                className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5"
+              />
             </button>
           </div>
 

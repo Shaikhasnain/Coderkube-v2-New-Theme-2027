@@ -137,7 +137,7 @@ export function ContactCtaCanvas() {
   return (
     <section
       ref={sectionRef}
-      className="cta-big relative overflow-hidden rounded-t-[var(--sheet-r)] bg-ink px-[5vw] pt-[clamp(100px,16vh,160px)] pb-[clamp(80px,12vh,120px)] text-center text-paper"
+      className="cta-big relative overflow-hidden rounded-t-[var(--sheet-r)] bg-ink px-[5vw] pt-[clamp(100px,16vh,160px)] pb-[calc(clamp(80px,12vh,120px)+2px)] text-center text-paper"
       id="contact"
       data-nav-theme="dark"
     >

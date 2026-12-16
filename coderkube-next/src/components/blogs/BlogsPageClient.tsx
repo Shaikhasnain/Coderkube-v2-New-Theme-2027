@@ -2,14 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { HOME_TOP_MARQUEE } from "@/data/site";
 import { BLOG_ARTICLES, type BlogTopicKey } from "@/data/blogs";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { usePagination } from "@/hooks/usePagination";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
@@ -115,13 +113,13 @@ export function BlogsPageClient() {
         </div>
       </header>
 
-      <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} />
+      {/* <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} /> */}
 
       <main>
         <section
           id="articles"
           data-nav-theme="dark"
-          className="sheet-dark px-[5vw] pt-[clamp(62px,9vh,104px)] pb-[calc(clamp(82px,11vh,126px)+var(--sheet-r))]"
+          className="sheet-dark px-[5vw] pt-[clamp(74px,11vh,120px)] pb-[calc(clamp(82px,11vh,126px)+var(--sheet-r))]"
         >
           <div className="mb-[clamp(28px,4.4vh,46px)] flex flex-wrap items-center justify-between gap-4 border-b border-white/14 pb-6">
             <div className="flex flex-wrap items-center gap-4">
@@ -174,7 +172,7 @@ export function BlogsPageClient() {
                   className={cn(
                     "group min-w-0",
                     viewMode === "mosaic" &&
-                      getMosaicSpan(idx, paginatedItems.length)
+                    getMosaicSpan(idx, paginatedItems.length)
                   )}
                 >
                   <Link href={article.href} className="block">

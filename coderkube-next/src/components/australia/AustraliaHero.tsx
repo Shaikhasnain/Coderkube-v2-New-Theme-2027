@@ -87,7 +87,7 @@ export function AustraliaHero() {
             <span>Partner with</span>{" "}
             <a
               href="#advisor"
-              className="poster-pill inline-flex items-center gap-[10px] rounded-full border border-accent/24 bg-tint-blue py-[0.12em] pr-[0.44em] pl-[0.16em] text-[clamp(15px,1.55vw,22px)] font-medium leading-[1.2] tracking-[-0.015em] text-ink transition-transform duration-350 hover:-translate-y-0.5 hover:scale-[1.03]"
+              className="poster-pill pill-interactive inline-flex items-center gap-[10px] rounded-full border border-accent/24 bg-tint-blue py-[0.12em] pr-[0.44em] pl-[0.16em] text-[clamp(15px,1.55vw,22px)] font-medium leading-[1.2] tracking-[-0.015em] text-ink hover:border-accent/55 hover:shadow-[0_10px_24px_rgba(23,139,204,0.14)]"
             >
               <span className="h-[1.6em] w-[1.6em] shrink-0 overflow-hidden rounded-full border border-accent/25 bg-paper">
                 <Image

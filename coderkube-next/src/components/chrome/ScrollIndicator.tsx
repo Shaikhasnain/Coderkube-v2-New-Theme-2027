@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { PageRouteKey } from "@/types/site";
 import { RAIL_SECTIONS } from "@/data/site";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { cn } from "@/utils/cn";
 
 const TICK_COUNT = 35;
 const MAJOR_EVERY = 5;
@@ -35,7 +34,6 @@ export function ScrollIndicator({
   heroDarkRef.current = heroDark;
 
   const { reducedMotion, scrollToTarget } = useSmoothScroll();
-  const [isScrolling, setIsScrolling] = useState(false);
 
   const renderInstantRef = useRef<(() => void) | null>(null);
 
@@ -61,6 +59,13 @@ export function ScrollIndicator({
     let rafOn = false;
     let rafId = 0;
 
+    let darkZones = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
+    );
+    let sectionEls = sections.map((sec) => document.getElementById(sec.id));
+    let lastMetaY = -9999;
+    let lastOnDark = heroDarkRef.current;
+
     const getProg = () => {
       const sh = document.documentElement.scrollHeight - window.innerHeight;
       return sh > 0 ? Math.min(1, Math.max(0, window.scrollY / sh)) : 0;
@@ -68,35 +73,57 @@ export function ScrollIndicator({
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-    const syncMeta = () => {
+    const syncMeta = (force = false) => {
+      const sy = window.scrollY;
+      if (!force && Math.abs(sy - lastMetaY) < 8) {
+        return lastOnDark;
+      }
+      lastMetaY = sy;
+
+      if (!darkZones.length) {
+        darkZones = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
+        );
+      }
+      if (sectionEls.every((el) => !el)) {
+        sectionEls = sections.map((sec) => document.getElementById(sec.id));
+      }
+
       const rect = container.getBoundingClientRect();
       const midY = rect.top + rect.height / 2;
       let onDark = heroDarkRef.current;
 
-      document
-        .querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
-        .forEach((sec) => {
-          const r = sec.getBoundingClientRect();
-          if (r.top < midY && r.bottom > midY) onDark = true;
-        });
-
+      for (let i = 0; i < darkZones.length; i++) {
+        const r = darkZones[i].getBoundingClientRect();
+        if (r.top < midY && r.bottom > midY) {
+          onDark = true;
+          break;
+        }
+      }
+      lastOnDark = onDark;
       container.classList.toggle("on-dark", onDark);
 
       let activeIdx = 0;
       const viewMid = window.innerHeight * 0.45;
-      sections.forEach((sec, idx) => {
-        const el = document.getElementById(sec.id);
+      for (let i = 0; i < sectionEls.length; i++) {
+        const el = sectionEls[i];
         if (el && el.getBoundingClientRect().top <= viewMid) {
-          activeIdx = idx;
+          activeIdx = i;
         }
-      });
+      }
 
       if (idxRef.current) {
-        idxRef.current.textContent =
+        const nextIdxText =
           activeIdx < 9 ? `0${activeIdx + 1}` : String(activeIdx + 1);
+        if (idxRef.current.textContent !== nextIdxText) {
+          idxRef.current.textContent = nextIdxText;
+        }
       }
       if (lblRef.current && sections[activeIdx]) {
-        lblRef.current.textContent = sections[activeIdx].label;
+        const nextLabel = sections[activeIdx].label;
+        if (lblRef.current.textContent !== nextLabel) {
+          lblRef.current.textContent = nextLabel;
+        }
       }
       return onDark;
     };
@@ -116,7 +143,7 @@ export function ScrollIndicator({
       );
       curRad = instant ? BASE_RADIUS : lerp(curRad, targetRad, LERP);
 
-      const onDark = syncMeta();
+      const onDark = syncMeta(instant);
       let maxDelta = 0;
 
       for (let i = 0; i < TICK_COUNT; i++) {
@@ -209,9 +236,13 @@ export function ScrollIndicator({
       dragging = false;
     };
     const onScroll = () => {
-      setIsScrolling(true);
+      if (!container.classList.contains("is-scrolling")) {
+        container.classList.add("is-scrolling");
+      }
       window.clearTimeout(scrollHideT);
-      scrollHideT = window.setTimeout(() => setIsScrolling(false), 850);
+      scrollHideT = window.setTimeout(() => {
+        container.classList.remove("is-scrolling");
+      }, 850);
       kick();
     };
 
@@ -235,10 +266,7 @@ export function ScrollIndicator({
     <aside
       ref={containerRef}
       id="rail"
-      className={cn(
-        "scroll-indicator fixed right-6 top-1/2 -translate-y-1/2 z-[45] flex items-center cursor-pointer select-none touch-none max-[1040px]:hidden",
-        isScrolling && "is-scrolling"
-      )}
+      className="scroll-indicator fixed right-6 top-1/2 -translate-y-1/2 z-[45] flex items-center cursor-pointer select-none touch-none max-[1040px]:hidden"
       style={{ height: `${(TICK_COUNT - 1) * TICK_SPACING}px` }}
       aria-label="Section progress"
     >

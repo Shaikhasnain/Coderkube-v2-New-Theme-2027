@@ -1,11 +1,17 @@
+"use client";
+
+import { useId } from "react";
 import type { HeroExpertiseItem } from "@/types/home";
 import type { WayPrinciple } from "@/types/company";
 
 export function HeroMiniOrbSvg() {
+  const uid = useId().replace(/:/g, "");
+  const gradId = `miniOrb-${uid}`;
+
   return (
     <svg viewBox="0 0 80 60" fill="none" aria-hidden="true">
       <defs>
-        <radialGradient id="miniOrb" cx="35%" cy="30%" r="68%">
+        <radialGradient id={gradId} cx="35%" cy="30%" r="68%">
           <stop offset="0%" stopColor="#5cb2e1" />
           <stop offset="55%" stopColor="#178bcc" />
           <stop offset="100%" stopColor="#231e56" />
@@ -14,7 +20,7 @@ export function HeroMiniOrbSvg() {
       <polygon points="40,34 54,42 40,50 26,42" fill="#d8edf9" />
       <polygon points="26,42 40,50 40,56 26,48" fill="#bedef2" />
       <polygon points="54,42 40,50 40,56 54,48" fill="#e6f4fc" />
-      <circle cx="40" cy="24" r="14" fill="url(#miniOrb)" />
+      <circle cx="40" cy="24" r="14" fill={`url(#${gradId})`} />
     </svg>
   );
 }
@@ -31,22 +37,30 @@ const ISO_TILES: Array<[number, number]> = [
 ];
 
 export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
+  const uid = useId().replace(/:/g, "");
+  const orb1 = `htOrb1-${uid}`;
+  const shad1 = `htShad1-${uid}`;
+  const orb2 = `htOrb2-${uid}`;
+  const shad2 = `htShad2-${uid}`;
+  const orb3 = `htOrb3-${uid}`;
+  const orb4 = `htOrb4-${uid}`;
+
   switch (id) {
     case "web":
       return (
         <svg viewBox="0 0 360 280" fill="none" aria-hidden="true">
           <defs>
-            <radialGradient id="htOrb1" cx="34%" cy="28%" r="68%">
+            <radialGradient id={orb1} cx="34%" cy="28%" r="68%">
               <stop offset="0%" stopColor="#8ed0f4" />
               <stop offset="48%" stopColor="#178bcc" />
               <stop offset="100%" stopColor="#231e56" />
             </radialGradient>
-            <radialGradient id="htShad1" cx="50%" cy="50%" r="50%">
+            <radialGradient id={shad1} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="rgba(23,139,204,.22)" />
               <stop offset="100%" stopColor="rgba(23,139,204,0)" />
             </radialGradient>
           </defs>
-          <ellipse cx="180" cy="238" rx="110" ry="26" fill="url(#htShad1)" />
+          <ellipse cx="180" cy="238" rx="110" ry="26" fill={`url(#${shad1})`} />
           <g>
             {ISO_TILES.map(([x, y], i) => (
               <g key={i} transform={`translate(${x},${y})`}>
@@ -62,7 +76,7 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
             ))}
           </g>
           <ellipse cx="180" cy="144" rx="46" ry="14" fill="rgba(35,30,86,.22)" />
-          <circle cx="180" cy="98" r="56" fill="url(#htOrb1)" />
+          <circle cx="180" cy="98" r="56" fill={`url(#${orb1})`} />
           <ellipse
             cx="160"
             cy="76"
@@ -77,17 +91,17 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
       return (
         <svg viewBox="0 0 360 280" fill="none" aria-hidden="true">
           <defs>
-            <radialGradient id="htOrb2" cx="35%" cy="30%" r="65%">
+            <radialGradient id={orb2} cx="35%" cy="30%" r="65%">
               <stop offset="0%" stopColor="#8ed0f4" />
               <stop offset="52%" stopColor="#5cb2e1" />
               <stop offset="100%" stopColor="#178bcc" />
             </radialGradient>
-            <radialGradient id="htShad2" cx="50%" cy="50%" r="50%">
+            <radialGradient id={shad2} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="rgba(20,20,20,.16)" />
               <stop offset="100%" stopColor="rgba(20,20,20,0)" />
             </radialGradient>
           </defs>
-          <ellipse cx="180" cy="242" rx="116" ry="22" fill="url(#htShad2)" />
+          <ellipse cx="180" cy="242" rx="116" ry="22" fill={`url(#${shad2})`} />
           <polygon points="180,148 292,202 180,256 68,202" fill="#e2f1fa" />
           <polygon points="68,202 180,256 180,266 68,212" fill="#cae4f5" />
           <polygon points="292,202 180,256 180,266 292,212" fill="#eff8fd" />
@@ -125,7 +139,7 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
             rx="6"
             fill="rgba(255,255,255,.08)"
           />
-          <circle cx="242" cy="96" r="34" fill="url(#htOrb2)" />
+          <circle cx="242" cy="96" r="34" fill={`url(#${orb2})`} />
           <ellipse
             cx="230"
             cy="83"
@@ -140,7 +154,7 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
       return (
         <svg viewBox="0 0 360 280" fill="none" aria-hidden="true">
           <defs>
-            <radialGradient id="htOrb3" cx="35%" cy="30%" r="68%">
+            <radialGradient id={orb3} cx="35%" cy="30%" r="68%">
               <stop offset="0%" stopColor="#8ed0f4" />
               <stop offset="55%" stopColor="#178bcc" />
               <stop offset="100%" stopColor="#231e56" />
@@ -191,14 +205,14 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
             strokeLinecap="round"
           />
           <circle cx="274" cy="134" r="7" fill="#178bcc" />
-          <circle cx="268" cy="72" r="28" fill="url(#htOrb3)" />
+          <circle cx="268" cy="72" r="28" fill={`url(#${orb3})`} />
         </svg>
       );
     case "design":
       return (
         <svg viewBox="0 0 360 280" fill="none" aria-hidden="true">
           <defs>
-            <radialGradient id="htOrb4" cx="35%" cy="30%" r="68%">
+            <radialGradient id={orb4} cx="35%" cy="30%" r="68%">
               <stop offset="0%" stopColor="#8ed0f4" />
               <stop offset="52%" stopColor="#178bcc" />
               <stop offset="100%" stopColor="#231e56" />
@@ -240,7 +254,7 @@ export function HeroExpertiseSvg({ id }: { id: HeroExpertiseItem["id"] }) {
             strokeWidth="3"
             strokeLinecap="round"
           />
-          <circle cx="262" cy="116" r="32" fill="url(#htOrb4)" />
+          <circle cx="262" cy="116" r="32" fill={`url(#${orb4})`} />
           <circle cx="104" cy="96" r="14" fill="#231e56" />
         </svg>
       );

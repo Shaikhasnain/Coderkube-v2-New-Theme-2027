@@ -186,7 +186,11 @@ export function CareerOpeningsStage({
                     )}
                     aria-hidden="true"
                   >
-                    <LucideIcon name="arrow-up-right" size={15} />
+                    <LucideIcon
+                      name="arrow-up-right"
+                      size={15}
+                      className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </button>
 

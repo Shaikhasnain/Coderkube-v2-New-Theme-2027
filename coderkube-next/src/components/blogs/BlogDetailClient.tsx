@@ -12,6 +12,7 @@ import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { RollText } from "@/components/ui/RollText";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -69,10 +70,14 @@ export function BlogDetailClient({
             </div>
             <Link
               href="/blogs"
-              className="inline-flex h-[42px] items-center gap-2 rounded-full border border-line bg-paper px-4 text-[13.5px] font-medium text-ink transition-colors hover:border-ink hover:text-accent"
+              className="pill-interactive group inline-flex h-[42px] items-center gap-2 rounded-full border border-line bg-paper px-4 text-[13.5px] font-medium text-ink hover:border-ink hover:text-accent"
             >
-              <LucideIcon name="arrow-left" size={14} />
-              <span>All insights</span>
+              <LucideIcon
+                name="arrow-left"
+                size={14}
+                className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+              />
+              <RollText label="All insights" />
             </Link>
           </div>
         </div>

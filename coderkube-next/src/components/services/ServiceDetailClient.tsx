@@ -15,6 +15,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { RollText } from "@/components/ui/RollText";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -69,10 +70,14 @@ export function ServiceDetailClient({
               />
               <Link
                 href="/services"
-                className="inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink transition-colors hover:border-ink hover:text-accent"
+                className="pill-interactive group inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink hover:border-ink hover:text-accent"
               >
-                <LucideIcon name="arrow-left" size={14} />
-                <span>All 08 services</span>
+                <LucideIcon
+                  name="arrow-left"
+                  size={14}
+                  className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+                />
+                <RollText label="All 08 services" />
               </Link>
             </div>
           </div>
@@ -237,7 +242,7 @@ export function ServiceDetailClient({
                     key={item.id}
                     href={`/services/${item.id}`}
                     className={cn(
-                      "rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
+                      "pill-interactive rounded-full border px-3 py-1.5 text-[12.5px] font-medium",
                       item.id === service.id
                         ? "border-ink bg-ink text-white"
                         : "border-line bg-surface-soft text-mute hover:border-ink hover:text-ink"
@@ -255,9 +260,9 @@ export function ServiceDetailClient({
                   key={faq.question}
                   className="group border-b border-line py-5"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-medium tracking-[-0.02em] text-ink">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-medium tracking-[-0.02em] text-ink transition-colors duration-250 hover:text-accent [&::-webkit-details-marker]:hidden">
                     <span>{faq.question}</span>
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink transition-transform duration-300 group-open:rotate-45">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink transition-all duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white group-open:rotate-45">
                       <LucideIcon name="plus" size={14} />
                     </span>
                   </summary>

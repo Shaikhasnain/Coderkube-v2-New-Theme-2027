@@ -109,9 +109,8 @@ export function ServicesShowcaseStage({
             <article
               key={svc.id}
               id={`svc-${svc.id}`}
-              onMouseEnter={() => onSelectId(svc.id)}
               className={cn(
-                "grid grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-center gap-[clamp(28px,5vw,72px)] py-[clamp(42px,6.2vh,76px)] first:pt-4 max-[960px]:grid-cols-1",
+                "grid grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-center gap-[clamp(28px,5vw,72px)] py-[clamp(42px,6.2vh,76px)] [contain:layout_style] first:pt-4 max-[960px]:grid-cols-1",
                 isHighlighted && "scroll-mt-24"
               )}
             >

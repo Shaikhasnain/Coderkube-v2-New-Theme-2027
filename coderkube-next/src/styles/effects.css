@@ -426,7 +426,6 @@
   /* Below-the-fold heavy rendering deferment (non-pinned bottom blocks) */
   section#faq,
   section#quote,
-  section#contact,
   footer {
     content-visibility: auto;
     contain-intrinsic-size: auto 680px;
@@ -463,7 +462,6 @@
     display: block;
     white-space: nowrap;
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
   }
   .roll-text-main {
     transform: translateY(0%);
@@ -520,6 +518,8 @@
     .nav-mob-link:focus-visible .roll-text-main,
     .cta:hover .roll-text-main,
     .cta:focus-visible .roll-text-main,
+    .pill-interactive:hover .roll-text-main,
+    .pill-interactive:focus-visible .roll-text-main,
     .footer-roll-link:hover .roll-text-main,
     .footer-roll-link:focus-visible .roll-text-main,
     #ft-top-btn:hover .roll-text-main,
@@ -534,6 +534,8 @@
     .nav-mob-link:focus-visible .roll-text-clone,
     .cta:hover .roll-text-clone,
     .cta:focus-visible .roll-text-clone,
+    .pill-interactive:hover .roll-text-clone,
+    .pill-interactive:focus-visible .roll-text-clone,
     .footer-roll-link:hover .roll-text-clone,
     .footer-roll-link:focus-visible .roll-text-clone,
     #ft-top-btn:hover .roll-text-clone,

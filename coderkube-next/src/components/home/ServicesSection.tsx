@@ -77,13 +77,26 @@ export function ServicesSection({
     );
   }, [activeIndex, reducedMotion]);
 
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 961px)");
+    const onDesktopEnter = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobOpenIndex((prev) => (prev === null ? activeIndex : prev));
+      }
+    };
+    mql.addEventListener("change", onDesktopEnter);
+    return () => mql.removeEventListener("change", onDesktopEnter);
+  }, [activeIndex]);
+
   const handleRowClick = (index: number) => {
     const isMob = window.matchMedia("(max-width: 960px)").matches;
+    setActiveIndex(index);
     if (isMob) {
       setMobOpenIndex((prev) => (prev === index ? null : index));
       window.setTimeout(() => ScrollTrigger.refresh(), 460);
+    } else {
+      setMobOpenIndex(index);
     }
-    setActiveIndex(index);
   };
 
   return (
@@ -110,9 +123,7 @@ export function ServicesSection({
       <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-start gap-[clamp(28px,4vw,64px)] max-[960px]:grid-cols-1">
         <div className="border-b border-line" id="rows">
           {SERVICES.map((svc, idx) => {
-            const isActiveDesktop = idx === activeIndex;
-            const isOpenMobile = mobOpenIndex === idx;
-            const active = isActiveDesktop || isOpenMobile;
+            const active = mobOpenIndex === idx;
 
             return (
               <div

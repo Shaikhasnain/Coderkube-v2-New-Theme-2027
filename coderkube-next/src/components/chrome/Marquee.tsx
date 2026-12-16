@@ -89,7 +89,7 @@ export function Marquee({
     variant === "default" && "border-y border-line bg-paper py-[22px]",
     variant === "small" && "sm border-0 bg-transparent py-[22px]",
     variant === "dark" &&
-      "mq-dark relative z-[2] bg-ink pt-[22px] pb-[calc(24px+var(--sheet-r))]",
+      "mq-dark relative z-[2] -mt-[2px] border-0 bg-ink pt-[24px] pb-[calc(24px+var(--sheet-r))]",
     className
   );
 

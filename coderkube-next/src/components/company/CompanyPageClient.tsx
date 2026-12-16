@@ -22,6 +22,7 @@ import { VisionMissionStage } from "./VisionMissionStage";
 import { PillarsGrid } from "./PillarsGrid";
 import { DecadeTimeline } from "./DecadeTimeline";
 import { WayWeWorkTheater } from "./WayWeWorkTheater";
+import { ClientsMarqueeSection } from "../home/ClientsMarqueeSection";
 
 function CompanyStudioStrip() {
   const times = useStudioClock(["Asia/Kolkata"], " IST");
@@ -52,7 +53,9 @@ export function CompanyPageClient() {
     <PageShell route="company" pageClassName="page-company">
       <CompanyHero />
 
-      <Marquee items={CLIENT_NAMES} speedDirection={1} variant="small" />
+      {/* <Marquee items={CLIENT_NAMES} speedDirection={1} variant="small" /> */}
+
+      <ClientsMarqueeSection />
 
       <main>
         <section

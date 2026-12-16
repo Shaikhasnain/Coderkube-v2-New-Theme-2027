@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { HOME_TOP_MARQUEE } from "@/data/site";
 import {
   CASE_STUDIES,
   CASE_STUDY_METRICS,
@@ -13,7 +12,6 @@ import { usePagination } from "@/hooks/usePagination";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { AchievementsGrid } from "@/components/sections/AchievementsGrid";
 import { WorkPageProjectArt } from "@/components/sections/ProjectMockup";
@@ -70,7 +68,7 @@ export function CaseStudiesClient() {
       <header
         id="top"
         onMouseMove={canHover ? (e) => setPointerVars(e, "m") : undefined}
-        className="co-hero relative flex flex-col gap-[clamp(24px,3.8vh,42px)] overflow-hidden px-[5vw] pt-[calc(74px+clamp(38px,5.8vh,66px))] pb-[clamp(48px,7vh,84px)]"
+        className="co-hero relative flex flex-col gap-[clamp(24px,3.8vh,40px)] overflow-hidden px-[5vw] pt-[calc(74px+clamp(38px,5.8vh,66px))] pb-[clamp(48px,7vh,80px)]"
       >
         <div className="relative z-2 flex flex-wrap items-center justify-between gap-[14px]">
           <StatusMeta>
@@ -82,7 +80,7 @@ export function CaseStudiesClient() {
         <div className="relative z-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div>
             <SectionLabel index="01" title="Case Studies" className="mb-3" />
-            <h1 className="big max-w-[14ch] text-[clamp(2.5rem,5.8vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.045em]">
+            <h1 className="big max-w-[14ch] text-[clamp(2.8rem,6.4vw,6.2rem)] font-medium leading-[1] tracking-[-0.048em]">
               Take a look at how our builds solve real problems
               <BrandCube variant="headline" />
             </h1>
@@ -96,8 +94,6 @@ export function CaseStudiesClient() {
           </div>
         </div>
       </header>
-
-      <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} />
 
       <main>
         <section

@@ -140,7 +140,7 @@ export function TechStackSection() {
         {current.items.map((tech, idx) => (
           <div
             key={tech.name}
-            className="stk-card has-sheen group flex min-h-[126px] flex-col justify-between gap-5 rounded-[18px] border border-line bg-paper px-5 py-[18px] transition-all duration-400 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-accent [--sheen-r:240px] [--sheen-c:rgba(23,139,204,0.08)]"
+            className="stk-card has-sheen card-interactive group flex min-h-[126px] flex-col justify-between gap-5 rounded-[18px] border border-line bg-paper px-5 py-[18px] hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.06)] [--sheen-r:240px] [--sheen-c:rgba(23,139,204,0.08)]"
             onMouseMove={canHover ? (e) => setPointerVars(e) : undefined}
           >
             <div className="relative z-1 flex items-center justify-between">

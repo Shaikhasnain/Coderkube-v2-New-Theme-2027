@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { CASE_STUDIES, type CaseStudyItem } from "@/data/caseStudies";
-import { HOME_TOP_MARQUEE } from "@/data/site";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { WorkPageProjectArt } from "@/components/sections/ProjectMockup";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { RollText } from "@/components/ui/RollText";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -65,10 +64,14 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
               <CtaButton href="/contact-us" label="Start a similar build" />
               <Link
                 href="/case-studies"
-                className="inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink transition-colors hover:border-ink hover:text-accent"
+                className="pill-interactive group inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink hover:border-ink hover:text-accent"
               >
-                <LucideIcon name="arrow-left" size={14} />
-                <span>All case studies</span>
+                <LucideIcon
+                  name="arrow-left"
+                  size={14}
+                  className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+                />
+                <RollText label="All case studies" />
               </Link>
             </div>
           </div>
@@ -122,8 +125,6 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
           </div>
         </div>
       </header>
-
-      <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} />
 
       <main>
         <section
@@ -182,7 +183,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
               {study.features.map((feat, idx) => (
                 <article
                   key={feat.title}
-                  className="flex flex-col justify-between gap-4 bg-ink p-[clamp(22px,3vw,34px)] transition-colors duration-300 hover:bg-[#1a1c26]"
+                  className="flex flex-col justify-between gap-4 bg-ink p-[clamp(22px,3vw,34px)] transition-colors duration-300 hover:bg-white/[0.04]"
                 >
                   <span className="text-[12.5px] font-medium tabular-nums text-accent-soft">
                     0{idx + 1}
@@ -246,7 +247,10 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
           <SectionLabel index="03" title="Delivered Results" />
           <div className="grid grid-cols-3 gap-px border border-line bg-line max-[760px]:grid-cols-1">
             {study.impactStats.map((stat, idx) => (
-              <div key={stat.label} className="bg-paper p-[clamp(24px,3.2vw,38px)]">
+              <div
+                key={stat.label}
+                className="bg-paper p-[clamp(24px,3.2vw,38px)] transition-colors duration-300 hover:bg-tint-blue-soft/45"
+              >
                 <span className="text-[12px] font-medium tabular-nums text-accent">
                   0{idx + 1}
                 </span>

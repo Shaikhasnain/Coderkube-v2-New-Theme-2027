@@ -80,13 +80,12 @@ export function ServicesAssuranceSection() {
               key={step.number}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              onMouseEnter={() => setActiveIdx(idx)}
               aria-expanded={on}
               className={cn(
                 "group grid w-full cursor-pointer grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-start gap-[clamp(20px,5vw,64px)] border-b border-line border-l-[3px] px-[clamp(20px,2.8vw,36px)] py-[clamp(26px,4vh,40px)] text-left transition-colors duration-250 last:border-b-0 max-[820px]:grid-cols-1",
                 on
-                  ? "border-l-accent bg-[#f3faff]"
-                  : "border-l-transparent bg-paper hover:bg-surface-soft"
+                  ? "border-l-accent bg-tint-blue-soft"
+                  : "border-l-transparent bg-paper hover:border-l-accent/45 hover:bg-surface-soft"
               )}
             >
               <div className="flex items-center gap-4">

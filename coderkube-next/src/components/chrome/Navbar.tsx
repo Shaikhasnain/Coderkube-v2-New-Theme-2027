@@ -180,47 +180,78 @@ export function Navbar({
       if (hadPill) nav.classList.add("is-pill");
     };
 
+    let darkZones = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"], .cta-big')
+    );
+    let prevScrolled = false;
+    let prevPill = false;
+    let prevDark = heroDark;
+    let scrollRaf = 0;
+
     const syncNav = () => {
-      const scrolled = window.scrollY > 16;
-      const pill = window.innerWidth > 1040 && window.scrollY > 60;
-      setIsScrolled(scrolled);
-      setIsPill(pill);
+      const sy = window.scrollY;
+      const scrolled = sy > 16;
+      const pill = window.innerWidth > 1040 && sy > 60;
+      if (scrolled !== prevScrolled) {
+        prevScrolled = scrolled;
+        setIsScrolled(scrolled);
+      }
+      if (pill !== prevPill) {
+        prevPill = pill;
+        setIsPill(pill);
+      }
 
       let dark = heroDark;
-      const darkZones = document.querySelectorAll<HTMLElement>(
-        '[data-nav-theme="dark"], .cta-big'
-      );
       const midY = 44;
-      darkZones.forEach((zone) => {
-        const rect = zone.getBoundingClientRect();
+      for (let i = 0; i < darkZones.length; i++) {
+        const rect = darkZones[i].getBoundingClientRect();
         if (rect.top < midY && rect.bottom > midY) {
           dark = true;
+          break;
         }
+      }
+      if (dark !== prevDark) {
+        prevDark = dark;
+        setOnDark(dark);
+      }
+    };
+
+    const scheduleSyncNav = () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        syncNav();
       });
-      setOnDark(dark);
     };
 
     measureNav();
     syncNav();
 
     const onResize = () => {
+      darkZones = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"], .cta-big')
+      );
       measureNav();
       syncNav();
     };
 
     window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("scroll", scheduleSyncNav, { passive: true });
     document.fonts?.ready.then(() => {
+      darkZones = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"], .cta-big')
+      );
       measureNav();
       syncNav();
     });
 
     return () => {
+      window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", syncNav);
+      window.removeEventListener("scroll", scheduleSyncNav);
       clearCloseTimer();
     };
-  }, [heroDark, clearCloseTimer]);
+  }, [heroDark, route, clearCloseTimer]);
 
   return (
     <nav
