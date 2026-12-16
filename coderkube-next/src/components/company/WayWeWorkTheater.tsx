@@ -161,7 +161,7 @@ export function WayWeWorkTheater() {
         >
           <div className="relative z-1 flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/6 px-3 py-[6px] text-[12px] uppercase tracking-[0.05em]">
-              <i className="block h-[7px] w-[7px] rounded-full bg-ember" />
+              <i className="block h-[7px] w-[7px] rounded-full bg-accent-soft" />
               <em id="way-cv-pill" className="not-italic">
                 Principle {current.index} · {current.shortLabel}
               </em>

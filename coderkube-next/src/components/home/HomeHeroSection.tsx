@@ -408,7 +408,7 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
       slotRefs.current.forEach((el, i) => {
         if (!el) return;
         const d = Math.abs(seg - i);
-        const op = d >= 0.7 ? 0 : easeOut(1 - d / 0.7);
+        const op = d >= 0.44 ? 0 : easeOut(1 - d / 0.44);
         el.style.opacity = op.toFixed(3);
         el.classList.toggle("on", i === activeIdx);
       });
@@ -416,7 +416,7 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
       artRefs.current.forEach((el, i) => {
         if (!el) return;
         const d = Math.abs(seg - i);
-        const op = d >= 0.7 ? 0 : easeOut(1 - d / 0.7);
+        const op = d >= 0.44 ? 0 : easeOut(1 - d / 0.44);
         el.style.opacity = op.toFixed(3);
       });
 
@@ -719,7 +719,7 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
                           )}
                         >
                           {ch === "/" ? (
-                            <BrandCube className="inline-block h-[0.52em] w-[0.52em] -mt-[0.16em] text-ember align-middle" />
+                            <BrandCube className="inline-block h-[0.52em] w-[0.52em] -mt-[0.16em] align-middle" />
                           ) : (
                             ch
                           )}
@@ -825,7 +825,7 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
                 <div className="flex h-full max-h-[460px] flex-col justify-between gap-[clamp(18px,3vh,34px)] max-[900px]:max-h-none max-[900px]:gap-3">
                   <div className="flex flex-col gap-3">
                     <span className="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.01em] text-white/72">
-                      <i className="h-[7px] w-[7px] rounded-full bg-[#4f64ff] shadow-[0_0_12px_rgba(79,100,255,0.8)]" />
+                      <i className="h-[7px] w-[7px] rounded-full bg-accent-soft shadow-[0_0_12px_rgba(92,178,225,0.85)]" />
                       Our expertise
                     </span>
                     <h2 className="max-w-[11ch] font-display text-[clamp(1.85rem,3.6vw,3.3rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-white max-[900px]:max-w-[14ch] max-[900px]:text-[clamp(1.5rem,6.4vw,2.15rem)]">
@@ -879,7 +879,7 @@ export function HomeHeroSection({ readyToken }: HomeHeroSectionProps) {
                 </div>
 
                 <div
-                  className="relative grid aspect-[4/3] max-h-[min(450px,calc(100%-8px))] w-full place-items-center overflow-hidden rounded-[clamp(18px,1.8vw,24px)] border border-white/12 bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#eceffb_62%,#dde2f7_100%)] shadow-[0_26px_70px_rgba(0,0,0,0.38)] max-[900px]:aspect-[16/9] max-[900px]:max-h-[185px] max-[900px]:rounded-2xl"
+                  className="relative grid aspect-[4/3] max-h-[min(450px,calc(100%-8px))] w-full place-items-center overflow-hidden rounded-[clamp(18px,1.8vw,24px)] border border-white/12 bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#eff8fd_62%,#d8edf9_100%)] shadow-[0_26px_70px_rgba(0,0,0,0.38)] max-[900px]:aspect-[16/9] max-[900px]:max-h-[185px] max-[900px]:rounded-2xl"
                   id="ht-visual"
                 >
                   {HERO_EXPERTISE.map((item, idx) => (

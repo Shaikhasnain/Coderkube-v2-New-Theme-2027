@@ -15,6 +15,7 @@ function ClientEmblem({ shape }: { shape: ClientMarkShape }) {
     case "cube":
       return (
         <BrandCube
+          monochrome
           className="h-[18px] w-[18px] text-ink transition-colors duration-300 group-hover:text-accent"
           size={18}
         />

@@ -129,7 +129,7 @@ export function HomePreloader({ onRevealReady }: HomePreloaderProps) {
       </div>
 
       <div className="flex flex-col items-end gap-3 text-right">
-        <BrandCube className="h-6 w-6 text-ember" />
+        <BrandCube className="h-6 w-6" />
         <span className="max-w-[22ch] text-[15px] text-mute">
           10+ years of excellence in design, development &amp; digital innovation.
         </span>

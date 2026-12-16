@@ -153,7 +153,7 @@ export function AustraliaHero() {
               className={cn(
                 "ap-item flex min-h-[146px] cursor-pointer flex-col justify-between gap-[14px] overflow-hidden rounded-[20px] border p-[18px_20px] text-left max-[900px]:min-h-0 max-[900px]:p-4",
                 on
-                  ? "on border-accent/25 bg-[#f3f4ff] shadow-[0_18px_40px_rgba(36,56,255,0.08)]"
+                  ? "on border-accent/25 bg-[#eff8fd] shadow-[0_18px_40px_rgba(23,139,204,0.09)]"
                   : "border-line bg-surface-soft hover:border-ink/25 hover:bg-paper"
               )}
             >

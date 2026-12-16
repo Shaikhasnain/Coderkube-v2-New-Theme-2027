@@ -95,7 +95,7 @@ export function AustraliaWorkflowSection() {
           >
             <div>
               <div className="mb-6 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.06em] text-[#94a5ff] tabular-nums">
+                <span className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.06em] text-accent-soft tabular-nums">
                   <span>{step.number}</span>
                   <span>·</span>
                   <span className="text-white/62">{step.phase}</span>
@@ -116,7 +116,7 @@ export function AustraliaWorkflowSection() {
               </p>
             </div>
 
-            <div className="border-t border-white/10 pt-4 text-[12.5px] font-medium text-[#94a5ff]">
+            <div className="border-t border-white/10 pt-4 text-[12.5px] font-medium text-accent-soft">
               + {step.outcome}
             </div>
           </article>

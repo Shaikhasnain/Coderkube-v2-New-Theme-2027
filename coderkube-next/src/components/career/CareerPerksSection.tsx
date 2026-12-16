@@ -56,7 +56,7 @@ export function CareerPerksSection() {
           <article
             key={perk.number}
             onPointerMove={canHover ? (e) => setPointerVars(e) : undefined}
-            className="perk-cell has-sheen group flex flex-col justify-between gap-6 bg-paper p-[clamp(22px,2.5vw,32px)] transition-colors duration-300 hover:bg-[#fafaff] [--sheen-r:260px] [--sheen-c:rgba(36,56,255,0.08)]"
+            className="perk-cell has-sheen group flex flex-col justify-between gap-6 bg-paper p-[clamp(22px,2.5vw,32px)] transition-colors duration-300 hover:bg-[#f5fafd] [--sheen-r:260px] [--sheen-c:rgba(23,139,204,0.08)]"
           >
             <div className="relative z-2 flex items-center justify-between gap-2">
               <span className="text-[12.5px] font-medium tabular-nums text-ember">

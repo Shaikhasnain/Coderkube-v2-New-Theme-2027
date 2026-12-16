@@ -37,6 +37,7 @@ export type LucideIconName =
   | "pen-tool"
   | "briefcase"
   | "layers"
+  | "layout-grid"
   | "compass"
   | "shield-check"
   | "rocket"

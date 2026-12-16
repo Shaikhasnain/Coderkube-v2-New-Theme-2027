@@ -140,12 +140,12 @@ export function TechStackSection() {
         {current.items.map((tech, idx) => (
           <div
             key={tech.name}
-            className="stk-card has-sheen group flex min-h-[126px] flex-col justify-between gap-5 rounded-[18px] border border-line bg-paper px-5 py-[18px] transition-all duration-400 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-accent [--sheen-r:240px] [--sheen-c:rgba(36,56,255,0.08)]"
+            className="stk-card has-sheen group flex min-h-[126px] flex-col justify-between gap-5 rounded-[18px] border border-line bg-paper px-5 py-[18px] transition-all duration-400 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-accent [--sheen-r:240px] [--sheen-c:rgba(23,139,204,0.08)]"
             onMouseMove={canHover ? (e) => setPointerVars(e) : undefined}
           >
             <div className="relative z-1 flex items-center justify-between">
               <span
-                className="grid h-[38px] w-[38px] place-items-center rounded-[11px] bg-[#f3f4ff] text-[13px] font-semibold tracking-[-0.02em] text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
+                className="grid h-[38px] w-[38px] place-items-center rounded-[11px] bg-tint-blue-soft text-[13px] font-semibold tracking-[-0.02em] text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
                 aria-hidden="true"
               >
                 {tech.abbr}

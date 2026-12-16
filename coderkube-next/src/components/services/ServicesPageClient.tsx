@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { HOME_TOP_MARQUEE } from "@/data/site";
 import { SERVICE_OFFERINGS, SERVICES_ACHIEVEMENTS } from "@/data/services";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { AchievementsGrid } from "@/components/sections/AchievementsGrid";
 import { ServicesHero } from "./ServicesHero";
@@ -32,9 +30,9 @@ export function ServicesPageClient() {
 
   return (
     <PageShell route="services" pageClassName="page-services">
-      <ServicesHero onSelectDiscipline={setSelectedServiceId} />
+      <ServicesHero />
 
-      <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} />
+      {/* <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} /> */}
 
       <main>
         <ServicesShowcaseStage

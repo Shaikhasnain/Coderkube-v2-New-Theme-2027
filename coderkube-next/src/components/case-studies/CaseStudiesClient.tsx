@@ -130,7 +130,7 @@ export function CaseStudiesClient() {
             {paginatedItems.map((study) => (
               <article
                 key={study.id}
-                className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-stretch overflow-hidden rounded-[26px] border border-white/14 bg-white/[0.035] max-[940px]:grid-cols-1"
+                className="card-interactive group grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-stretch overflow-hidden rounded-[26px] border border-white/14 bg-white/[0.035] hover:border-white/28 hover:shadow-[0_24px_60px_rgba(0,0,0,0.35)] max-[940px]:grid-cols-1"
               >
                 <Link
                   href={study.href}

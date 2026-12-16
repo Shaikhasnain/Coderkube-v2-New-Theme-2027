@@ -8,6 +8,7 @@ import { cn } from "@/utils/cn";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { RollText } from "@/components/ui/RollText";
 
 interface NavbarProps {
   route: PageRouteKey;
@@ -262,11 +263,12 @@ export function Navbar({
           ref={rightRef}
           className="nav-right relative z-1 flex items-center gap-[clamp(12px,1.5vw,22px)]"
         >
-          <ul className="flex list-none items-center gap-[clamp(10px,1.25vw,19px)] text-[14px] max-[1040px]:hidden">
+          <ul className="flex list-none items-center gap-[clamp(11px,1.3vw,20px)] text-[14px] max-[1040px]:hidden">
             {links.map((item) => {
               const isCurrent = item.routeKey === route;
               const isHash = item.href.startsWith("#");
-              const linkCls = "nav-top-link relative py-1 whitespace-nowrap";
+              const linkCls =
+                "nav-top-link relative inline-flex items-center py-1 whitespace-nowrap";
 
               if (item.subItems?.length) {
                 return (
@@ -308,7 +310,7 @@ export function Navbar({
                       aria-current={isCurrent ? "page" : undefined}
                       className={linkCls}
                     >
-                      {item.label}
+                      <RollText label={item.label} />
                     </Link>
 
                     <button
@@ -360,7 +362,7 @@ export function Navbar({
                         )}
                       >
                         <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em]">
-                          <BrandCube className="h-[10px] w-[10px] shrink-0 text-ember" />
+                          <BrandCube className="h-[10px] w-[10px] shrink-0" />
                           <span className={onDark ? "text-white/75" : "text-mute"}>
                             Core Services · 08 Disciplines
                           </span>
@@ -369,14 +371,18 @@ export function Navbar({
                           href="/services"
                           onClick={closeServicesPopover}
                           className={cn(
-                            "inline-flex items-center gap-1.5 text-[12.5px] font-medium transition-colors",
+                            "group/all inline-flex items-center gap-1.5 text-[12.5px] font-medium transition-colors",
                             onDark
-                              ? "text-[#8b9eff] hover:text-white"
+                              ? "text-accent-soft hover:text-white"
                               : "text-accent hover:text-ink"
                           )}
                         >
-                          <span>All Services</span>
-                          <LucideIcon name="arrow-right" size={13} />
+                          <RollText label="All Services" />
+                          <LucideIcon
+                            name="arrow-right"
+                            size={13}
+                            className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover/all:translate-x-1"
+                          />
                         </Link>
                       </div>
 
@@ -390,7 +396,7 @@ export function Navbar({
                               "group flex items-start gap-3 rounded-[14px] p-3 transition-colors duration-200",
                               onDark
                                 ? "hover:bg-white/[0.08]"
-                                : "hover:bg-[#f2f3ff]"
+                                : "hover:bg-tint-blue-soft"
                             )}
                           >
                             <span
@@ -409,7 +415,7 @@ export function Navbar({
                                 <span
                                   className={cn(
                                     "text-[11px] font-medium tabular-nums",
-                                    onDark ? "text-[#8b9eff]" : "text-accent"
+                                    onDark ? "text-accent-soft" : "text-accent"
                                   )}
                                 >
                                   {sub.number}
@@ -443,7 +449,7 @@ export function Navbar({
                       aria-current={isCurrent ? "page" : undefined}
                       className={linkCls}
                     >
-                      {item.label}
+                      <RollText label={item.label} />
                     </a>
                   ) : (
                     <Link
@@ -451,7 +457,7 @@ export function Navbar({
                       aria-current={isCurrent ? "page" : undefined}
                       className={linkCls}
                     >
-                      {item.label}
+                      <RollText label={item.label} />
                     </Link>
                   )}
                 </li>

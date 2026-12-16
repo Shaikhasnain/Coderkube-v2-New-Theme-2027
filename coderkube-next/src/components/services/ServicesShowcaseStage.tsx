@@ -1,18 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICE_OFFERINGS } from "@/data/services";
 import type { ServiceDomainCategory } from "@/types/services";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { cn } from "@/utils/cn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { FilterBar, type FilterBarOption } from "@/components/ui/FilterBar";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { HeroExpertiseSvg } from "@/components/sections/ArtworkSVGs";
 
 const DOMAIN_OPTIONS: Array<FilterBarOption<ServiceDomainCategory>> = [
   { key: "all", label: "All Services (8)" },
@@ -20,6 +19,28 @@ const DOMAIN_OPTIONS: Array<FilterBarOption<ServiceDomainCategory>> = [
   { key: "design-mobile", label: "Design & Mobile" },
   { key: "growth-ops", label: "Growth & Support" },
 ];
+
+const ARTWORK_MAP: Record<string, "web" | "design" | "mobile" | "commerce"> = {
+  "web-development": "web",
+  "web-designing": "design",
+  "mobile-apps": "mobile",
+  "digital-marketing": "commerce",
+  "business-department": "web",
+  "project-management": "design",
+  "quality-assurance": "mobile",
+  "support-maintenance": "commerce",
+};
+
+const TINT_MAP: Record<string, string> = {
+  "web-development": "bg-tint-blue",
+  "web-designing": "bg-tint-peach",
+  "mobile-apps": "bg-tint-blue-soft",
+  "digital-marketing": "bg-tint-sage",
+  "business-department": "bg-surface-warm",
+  "project-management": "bg-tint-blue",
+  "quality-assurance": "bg-tint-peach",
+  "support-maintenance": "bg-tint-sage",
+};
 
 interface ServicesShowcaseStageProps {
   selectedId: string;
@@ -30,17 +51,10 @@ export function ServicesShowcaseStage({
   selectedId,
   onSelectId,
 }: ServicesShowcaseStageProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const stageCardRef = useRef<HTMLDivElement | null>(null);
-  const { reducedMotion } = useSmoothScroll();
-
   const [domain, setDomain] = useState<ServiceDomainCategory>("all");
-  const [mobOpenId, setMobOpenId] = useState<string | null>(selectedId);
-
-  useEffect(() => {
-    setMobOpenId(selectedId);
-    setDomain("all");
-  }, [selectedId]);
+  const [focusCapByService, setFocusCapByService] = useState<
+    Record<string, number>
+  >({});
 
   const visibleServices = useMemo(
     () =>
@@ -50,75 +64,13 @@ export function ServicesShowcaseStage({
     [domain]
   );
 
-  const activeService =
-    visibleServices.find((item) => item.id === selectedId) ??
-    visibleServices[0] ??
-    SERVICE_OFFERINGS[0];
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".srv-row-btn", {
-        y: 22,
-        opacity: 0,
-        stagger: 0.045,
-        duration: 0.65,
-        clearProps: "transform,opacity",
-        scrollTrigger: { trigger: section, start: "top 82%", once: true },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    const stage = stageCardRef.current;
-    if (!stage || reducedMotion) return;
-    gsap.killTweensOf(stage);
-    gsap.fromTo(
-      stage,
-      { y: 12, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.38,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      }
-    );
-  }, [activeService.id, reducedMotion]);
-
-  const handleDomainSelect = (next: ServiceDomainCategory) => {
-    setDomain(next);
-    const firstMatch = SERVICE_OFFERINGS.find(
-      (item) => next === "all" || item.category === next
-    );
-    if (firstMatch) {
-      onSelectId(firstMatch.id);
-      setMobOpenId(firstMatch.id);
-    }
-    window.setTimeout(() => ScrollTrigger.refresh(), 120);
-  };
-
-  const handleRowSelect = (id: string) => {
-    onSelectId(id);
-    const isMob = window.matchMedia("(max-width: 960px)").matches;
-    if (isMob) {
-      setMobOpenId((prev) => (prev === id ? null : id));
-      window.setTimeout(() => ScrollTrigger.refresh(), 240);
-    }
-  };
-
   return (
     <section
-      ref={sectionRef}
       id="capabilities"
       data-nav-theme="dark"
       className="sheet-dark px-[5vw] pt-[clamp(74px,11vh,120px)] pb-[calc(clamp(80px,11vh,124px)+var(--sheet-r))]"
     >
-      <div className="mb-[clamp(28px,4.5vh,48px)] flex flex-wrap items-end justify-between gap-6 border-b border-white/12 pb-[clamp(26px,4vh,40px)]">
+      <div className="mb-[clamp(30px,5vh,52px)] flex flex-wrap items-end justify-between gap-6 border-b border-white/14 pb-[clamp(26px,4vh,40px)]">
         <div>
           <SectionLabel
             index="02"
@@ -126,7 +78,7 @@ export function ServicesShowcaseStage({
             theme="dark"
           />
           <SplitHeading
-            text="Eight disciplines built to ship together"
+            text="With you from A to Z"
             className="max-w-[14ch] text-[clamp(2.3rem,6.4vw,6.2rem)] text-white"
           />
         </div>
@@ -134,197 +86,169 @@ export function ServicesShowcaseStage({
         <FilterBar
           options={DOMAIN_OPTIONS}
           activeKey={domain}
-          onSelect={handleDomainSelect}
+          onSelect={(next) => {
+            setDomain(next);
+            const firstMatch = SERVICE_OFFERINGS.find(
+              (item) => next === "all" || item.category === next
+            );
+            if (firstMatch) onSelectId(firstMatch.id);
+          }}
           ariaLabel="Filter services by discipline"
           variant="pills-dark"
         />
       </div>
 
-      <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-start gap-[clamp(26px,4vw,60px)] max-[960px]:grid-cols-1">
-        <div className="border-t border-white/12">
-          {visibleServices.map((svc) => {
-            const isActiveDesktop = svc.id === activeService.id;
-            const isOpenMob = mobOpenId === svc.id;
+      <div className="divide-y divide-white/14">
+        {visibleServices.map((svc) => {
+          const isHighlighted = svc.id === selectedId;
+          const focusIdx = focusCapByService[svc.id] ?? 0;
+          const previewCaps = svc.capabilities.slice(0, 4);
+          const highlightedCap = previewCaps[focusIdx] ?? svc.capabilities[0];
 
-            return (
-              <div key={svc.id} className="border-b border-white/12">
-                <button
-                  type="button"
-                  onClick={() => handleRowSelect(svc.id)}
-                  onMouseEnter={() => {
-                    if (window.matchMedia("(hover: hover)").matches) {
-                      onSelectId(svc.id);
-                    }
-                  }}
-                  aria-expanded={isOpenMob}
+          return (
+            <article
+              key={svc.id}
+              id={`svc-${svc.id}`}
+              onMouseEnter={() => onSelectId(svc.id)}
+              className={cn(
+                "grid grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] items-center gap-[clamp(28px,5vw,72px)] py-[clamp(42px,6.2vh,76px)] first:pt-4 max-[960px]:grid-cols-1",
+                isHighlighted && "scroll-mt-24"
+              )}
+            >
+              <div className="flex flex-col gap-4">
+                <Link
+                  href={`/services/${svc.id}`}
                   className={cn(
-                    "srv-row-btn group flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-[clamp(18px,2.4vh,26px)] text-left transition-colors duration-300",
-                    isActiveDesktop
-                      ? "bg-white/[0.07]"
-                      : "hover:bg-white/[0.035]"
+                    "card-interactive group relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-[22px] p-[clamp(16px,2vw,24px)] text-ink",
+                    TINT_MAP[svc.id] ?? "bg-tint-blue"
                   )}
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <span
-                      className={cn(
-                        "w-7 shrink-0 text-[13px] font-medium tabular-nums transition-colors",
-                        isActiveDesktop ? "text-accent-soft" : "text-white/50"
-                      )}
-                    >
-                      {svc.number}
+                  <div className="relative z-2 flex items-center justify-between gap-2">
+                    <span className="rounded-full border border-ink/12 bg-paper/92 px-3 py-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink shadow-xs">
+                      {svc.number} · {svc.eyebrow}
                     </span>
-                    <div className="min-w-0">
-                      <span className="block truncate font-display text-[clamp(1.2rem,2.1vw,1.75rem)] font-medium tracking-[-0.035em] text-white">
-                        {svc.title}
-                      </span>
-                      <span className="mt-0.5 block text-[13px] text-white/55">
-                        {svc.eyebrow}
-                      </span>
-                    </div>
+                    <span className="rounded-full bg-paper/92 px-3 py-1 text-[12px] font-semibold text-accent tabular-nums shadow-xs">
+                      {svc.outcomeStat} {svc.outcomeLabel}
+                    </span>
                   </div>
-                  <span
-                    className={cn(
-                      "grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-300",
-                      isActiveDesktop
-                        ? "border-accent bg-accent text-white"
-                        : "border-white/18 text-white/70 group-hover:border-white/40 group-hover:text-white"
-                    )}
-                    aria-hidden="true"
-                  >
-                    <LucideIcon name={svc.icon} size={15} />
-                  </span>
-                </button>
 
-                {isOpenMob ? (
-                  <div className="hidden max-[960px]:block px-4 pb-6 pt-1 text-white/80">
-                    <p className="mb-4 text-[14.5px] leading-[1.55] text-white/74">
-                      {svc.summary}
-                    </p>
-                    <ul className="mb-4 grid grid-cols-1 gap-2 text-[13.5px]">
-                      {svc.capabilities.map((cap) => (
-                        <li
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto my-auto flex max-h-[60%] w-[min(230px,68%)] items-center justify-center transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                  >
+                    <HeroExpertiseSvg id={ARTWORK_MAP[svc.id] ?? "web"} />
+                  </div>
+
+                  <div className="relative z-2 flex items-center justify-between gap-3">
+                    <span className="rounded-full border border-ink/10 bg-paper/92 px-3.5 py-1.5 text-[12.5px] font-medium text-ink shadow-xs">
+                      {highlightedCap}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper text-ink shadow-[0_8px_20px_rgba(20,20,20,0.16)] transition-all duration-300 group-hover:scale-108 group-hover:bg-accent group-hover:text-white group-hover:-rotate-45"
+                    >
+                      <LucideIcon name="arrow-right" size={16} />
+                    </span>
+                  </div>
+                </Link>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {svc.technologies.slice(0, 5).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-white/16 bg-white/[0.05] px-3 py-1 text-[12px] font-medium text-white/82"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-6">
+                <div>
+                  <div className="mb-2.5 flex items-center gap-2.5">
+                    <BrandCube className="h-[18px] w-[18px] shrink-0 [--cube-top:#5CB2E1] [--cube-side:#178BCC]" />
+                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-accent-soft tabular-nums">
+                      Service {svc.number} · {svc.eyebrow}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-[clamp(1.8rem,3.1vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.04em] text-white">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-3 max-w-[54ch] text-[16px] leading-[1.65] text-white/84">
+                    {svc.summary}
+                  </p>
+                </div>
+
+                <div>
+                  <span className="mb-3 block text-[11.5px] font-medium uppercase tracking-[0.07em] text-white/55">
+                    Key Deliverables (Select to preview)
+                  </span>
+                  <div className="grid grid-cols-2 gap-3 max-[580px]:grid-cols-1">
+                    {previewCaps.map((cap, idx) => {
+                      const isCapActive = idx === focusIdx;
+                      return (
+                        <button
                           key={cap}
-                          className="flex items-center gap-2 text-white/88"
+                          type="button"
+                          onClick={() => {
+                            onSelectId(svc.id);
+                            setFocusCapByService((prev) => ({
+                              ...prev,
+                              [svc.id]: idx,
+                            }));
+                          }}
+                          className={cn(
+                            "pill-interactive flex cursor-pointer items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-left text-[14.5px] font-medium",
+                            isCapActive
+                              ? "border-accent-soft/75 bg-white/[0.09] text-white"
+                              : "border-white/14 bg-white/[0.03] text-white/82 hover:border-white/32 hover:bg-white/[0.06] hover:text-white"
+                          )}
                         >
+                          <span className="flex items-center gap-2.5">
+                            <span
+                              className={cn(
+                                "text-[11.5px] font-semibold tabular-nums",
+                                isCapActive
+                                  ? "text-accent-soft"
+                                  : "text-white/50"
+                              )}
+                            >
+                              0{idx + 1}
+                            </span>
+                            <span>{cap}</span>
+                          </span>
                           <LucideIcon
                             name="check"
                             size={14}
-                            className="shrink-0 text-accent-soft"
+                            className={cn(
+                              "shrink-0 transition-opacity",
+                              isCapActive
+                                ? "text-accent-soft opacity-100"
+                                : "text-white/40 opacity-50"
+                            )}
                           />
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-1.5">
-                      {svc.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-white/16 px-2.5 py-1 text-[12px] text-white/72"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <Link
-                      href={`/services/${svc.id}`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#94a5ff] hover:text-white"
-                    >
-                      <span>View {svc.title} details</span>
-                      <LucideIcon name="arrow-right" size={13} />
-                    </Link>
+                        </button>
+                      );
+                    })}
                   </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
+                </div>
 
-        <div
-          ref={stageCardRef}
-          className="sticky top-[96px] flex flex-col justify-between gap-7 rounded-[28px] border border-white/14 bg-white/[0.04] p-[clamp(26px,3.6vw,44px)] max-[960px]:hidden"
-        >
-          <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-6">
-            <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-3 py-1 text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
-                <span>{activeService.number}</span>
-                <span>·</span>
-                <span>{activeService.eyebrow}</span>
-              </div>
-              <h3 className="font-display text-[clamp(1.75rem,3vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.04em] text-white">
-                {activeService.title}
-              </h3>
-            </div>
-            <div className="shrink-0 rounded-[18px] border border-white/12 bg-white/[0.05] px-4 py-3 text-right">
-              <b className="block font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-none tracking-[-0.04em] text-white tabular-nums">
-                {activeService.outcomeStat}
-              </b>
-              <span className="mt-1 block text-[11.5px] text-white/60">
-                {activeService.outcomeLabel}
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-[16px] font-medium leading-[1.48] text-white">
-              {activeService.tagline}
-            </p>
-            <p className="text-[15px] leading-[1.58] text-white/68">
-              {activeService.summary}
-            </p>
-          </div>
-
-          <div>
-            <span className="mb-3 block text-[12.5px] font-medium uppercase tracking-[0.06em] text-white/55">
-              What’s included
-            </span>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5">
-              {activeService.capabilities.map((cap) => (
-                <li
-                  key={cap}
-                  className="flex items-start gap-2 text-[14px] text-white/88"
-                >
-                  <LucideIcon
-                    name="check"
-                    size={15}
-                    className="mt-0.5 shrink-0 text-accent-soft"
+                <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/12 pt-5">
+                  <p className="max-w-[40ch] text-[14.5px] leading-[1.55] text-white/75">
+                    {svc.tagline}
+                  </p>
+                  <CtaButton
+                    href={`/services/${svc.id}`}
+                    label="Explore service"
+                    variant="light"
+                    compact
                   />
-                  <span>{cap}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border-t border-white/12 pt-5">
-            <span className="mb-2.5 block text-[12.5px] font-medium uppercase tracking-[0.06em] text-white/55">
-              Core stack &amp; tools
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {activeService.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-white/16 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/84"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5">
-            <CtaButton
-              href="/#quote"
-              label={`Scope ${activeService.title.split(" ")[0]} project`}
-              variant="light"
-            />
-            <Link
-              href={`/services/${activeService.id}`}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#94a5ff] transition-colors hover:text-white"
-            >
-              <span>View full service page</span>
-              <LucideIcon name="arrow-right" size={14} />
-            </Link>
-          </div>
-        </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

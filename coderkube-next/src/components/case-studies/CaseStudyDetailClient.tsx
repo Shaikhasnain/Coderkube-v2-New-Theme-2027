@@ -146,7 +146,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
 
             <div className="grid gap-6">
               <div>
-                <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-[#94a5ff]">
+                <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                   Project Overview
                 </strong>
                 <p className="text-[15.5px] leading-[1.6] text-white/78">
@@ -155,7 +155,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
               </div>
               <div className="grid grid-cols-2 gap-5 border-t border-white/12 pt-5 max-[580px]:grid-cols-1">
                 <div>
-                  <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-ember">
+                  <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                     Challenge
                   </strong>
                   <p className="text-[14.5px] leading-[1.58] text-white/70">
@@ -163,7 +163,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
                   </p>
                 </div>
                 <div>
-                  <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-[#94a5ff]">
+                  <strong className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                     Engineering Solution
                   </strong>
                   <p className="text-[14.5px] leading-[1.58] text-white/70">
@@ -184,7 +184,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
                   key={feat.title}
                   className="flex flex-col justify-between gap-4 bg-ink p-[clamp(22px,3vw,34px)] transition-colors duration-300 hover:bg-[#1a1c26]"
                 >
-                  <span className="text-[12.5px] font-medium tabular-nums text-[#94a5ff]">
+                  <span className="text-[12.5px] font-medium tabular-nums text-accent-soft">
                     0{idx + 1}
                   </span>
                   <div>
@@ -214,7 +214,7 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
                     <LucideIcon
                       name="check"
                       size={14}
-                      className="shrink-0 text-[#94a5ff]"
+                      className="shrink-0 text-accent-soft"
                     />
                     <span>{item}</span>
                   </li>

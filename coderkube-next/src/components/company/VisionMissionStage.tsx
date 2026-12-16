@@ -102,7 +102,7 @@ export function VisionMissionStage() {
                 <span
                   className={cn(
                     "inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.05em]",
-                    isMission ? "text-[#ff8e66]" : "text-accent-soft"
+                    isMission ? "text-[#8dd0f5]" : "text-accent-soft"
                   )}
                 >
                   <i className="block h-2 w-2 rounded-full bg-current" />
@@ -114,7 +114,7 @@ export function VisionMissionStage() {
                     "grid h-11 w-11 place-items-center rounded-full border text-white transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
                     on
                       ? isMission
-                        ? "scale-108 rotate-12 border-ember bg-ember"
+                        ? "scale-108 rotate-12 border-accent-soft bg-accent-soft text-ink"
                         : "scale-108 rotate-12 border-accent bg-accent"
                       : "border-white/20"
                   )}

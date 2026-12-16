@@ -78,7 +78,7 @@ export function ProcessSection() {
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="stp group flex flex-col bg-paper px-[22px] pt-[26px] pb-[30px] transition-[background-color,opacity] duration-350 hover:bg-[#fafaff]"
+              className="stp group flex flex-col bg-paper px-[22px] pt-[26px] pb-[30px] transition-[background-color,opacity] duration-350 hover:bg-[#f5fafd]"
             >
               <div className="flex items-center justify-between gap-[10px]">
                 <span className="text-[15px] tabular-nums text-ember">

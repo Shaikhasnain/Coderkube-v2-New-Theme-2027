@@ -105,7 +105,7 @@ export function PillarsGrid() {
               data-cat={pillar.category}
               onMouseMove={canHover ? (e) => setPointerVars(e) : undefined}
               className={cn(
-                "pil-card has-sheen group relative flex flex-col justify-between gap-[18px] overflow-hidden bg-paper px-[clamp(18px,2.2vw,28px)] py-[clamp(22px,2.8vw,32px)] transition-[background-color,opacity] duration-350 hover:bg-[#fafaff] [--sheen-r:280px] [--sheen-c:rgba(36,56,255,0.065)]",
+                "pil-card has-sheen group relative flex flex-col justify-between gap-[18px] overflow-hidden bg-paper px-[clamp(18px,2.2vw,28px)] py-[clamp(22px,2.8vw,32px)] transition-[background-color,opacity] duration-350 hover:bg-[#f5fafd] [--sheen-r:280px] [--sheen-c:rgba(23,139,204,0.07)]",
                 isHidden && "is-hidden"
               )}
             >
@@ -114,7 +114,7 @@ export function PillarsGrid() {
                   0{idx + 1}
                 </span>
                 <span
-                  className="grid h-[34px] w-[34px] place-items-center rounded-full bg-[#f3f4ff] text-accent transition-all duration-400 group-hover:scale-108 group-hover:-rotate-[6deg] group-hover:bg-accent group-hover:text-white"
+                  className="grid h-[34px] w-[34px] place-items-center rounded-full bg-tint-blue-soft text-accent transition-all duration-400 group-hover:scale-108 group-hover:-rotate-[6deg] group-hover:bg-accent group-hover:text-white"
                   aria-hidden="true"
                 >
                   <LucideIcon name={pillar.icon} size={15} />

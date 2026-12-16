@@ -108,7 +108,7 @@ export function AustraliaCapabilitiesSection() {
                   aria-expanded={isOpenMob}
                   className={cn(
                     "au-cap-row group flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-[clamp(18px,2.3vh,24px)] text-left transition-colors duration-250",
-                    isActive ? "bg-[#f3f4ff]" : "hover:bg-surface-soft"
+                    isActive ? "bg-tint-blue-soft" : "hover:bg-surface-soft"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-4">

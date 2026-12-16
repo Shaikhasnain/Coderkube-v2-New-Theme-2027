@@ -46,7 +46,7 @@ export function HiringProcessSection() {
         {HIRING_STAGES.map((stage) => (
           <article
             key={stage.number}
-            className="hire-step group flex flex-col justify-between gap-8 bg-paper px-6 py-7 transition-colors duration-300 hover:bg-[#fafaff]"
+            className="hire-step group flex flex-col justify-between gap-8 bg-paper px-6 py-7 transition-colors duration-300 hover:bg-[#f5fafd]"
           >
             <div className="flex items-center justify-between gap-3">
               <span className="text-[14px] font-medium tabular-nums text-ember">

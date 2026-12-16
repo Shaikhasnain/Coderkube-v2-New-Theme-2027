@@ -95,7 +95,7 @@ export function ContactPageClient() {
                   const channelBody = (
                     <>
                       <div className="min-w-0">
-                        <span className="block text-[12px] font-medium uppercase tracking-[0.05em] text-[#8b9eff]">
+                        <span className="block text-[12px] font-medium uppercase tracking-[0.05em] text-accent-soft">
                           {item.label}
                         </span>
                         <strong className="mt-0.5 block truncate text-[16px] font-medium text-white">
@@ -106,15 +106,19 @@ export function ContactPageClient() {
                         </span>
                       </div>
                       <span
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 text-white transition-colors group-hover:border-accent group-hover:bg-accent"
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 text-white transition-all duration-300 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent"
                         aria-hidden="true"
                       >
-                        <LucideIcon name={item.icon} size={15} />
+                        <LucideIcon
+                          name={item.icon}
+                          size={15}
+                          className="transition-transform duration-300 group-hover:rotate-[-8deg]"
+                        />
                       </span>
                     </>
                   );
                   const cls =
-                    "group flex items-center justify-between gap-4 rounded-[18px] border border-white/12 bg-white/[0.035] px-5 py-4 transition-colors duration-300 hover:border-accent-soft hover:bg-white/[0.07]";
+                    "card-interactive group flex items-center justify-between gap-4 rounded-[18px] border border-white/12 bg-white/[0.035] px-5 py-4 hover:border-accent-soft hover:bg-white/[0.07]";
 
                   return !item.external && item.href.startsWith("/") ? (
                     <Link key={item.number} href={item.href} className={cls}>
@@ -155,7 +159,7 @@ export function ContactPageClient() {
                           setSubmitted(false);
                         }}
                         className={cn(
-                          "cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors",
+                          "pill-interactive cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-medium",
                           active
                             ? "border-white bg-white text-ink"
                             : "border-white/18 text-white/80 hover:border-white/50 hover:text-white"

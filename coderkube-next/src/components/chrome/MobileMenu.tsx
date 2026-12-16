@@ -8,6 +8,7 @@ import { getMobileLinks } from "@/data/site";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { cn } from "@/utils/cn";
 import { LucideIcon } from "@/components/ui/LucideIcon";
+import { RollText } from "@/components/ui/RollText";
 
 interface MobileMenuProps {
   route: PageRouteKey;
@@ -79,7 +80,7 @@ export function MobileMenu({
   }, [open, onClose, burgerRef]);
 
   const linkCls =
-    "font-medium text-[clamp(1.85rem,7.2vw,3.1rem)] leading-[1.2] tracking-[-0.04em] transition-colors hover:text-accent";
+    "nav-mob-link inline-flex items-center font-medium text-[clamp(1.85rem,7.2vw,3.1rem)] leading-[1.2] tracking-[-0.04em] transition-colors duration-300";
 
   return (
     <div
@@ -90,12 +91,23 @@ export function MobileMenu({
       className="fixed inset-0 z-40 flex flex-col justify-center gap-[6px] overflow-y-auto bg-paper px-[8vw] py-24 [clip-path:circle(0%_at_calc(100%-60px)_40px)] invisible"
     >
       {links.map((item) => {
+        const isCurrent = item.routeKey === route;
+        const activeCls = isCurrent ? "text-accent" : "text-ink";
+        const content = (
+          <RollText label={item.label} cloneClassName="text-accent" />
+        );
+
         if (item.subItems?.length) {
           return (
             <div key={item.label} className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-4">
-                <Link href={item.href} onClick={onClose} className={linkCls}>
-                  {item.label}
+                <Link
+                  href={item.href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onClick={onClose}
+                  className={cn(linkCls, activeCls)}
+                >
+                  {content}
                 </Link>
                 <button
                   type="button"
@@ -103,7 +115,7 @@ export function MobileMenu({
                   aria-controls="mob-services-list"
                   aria-label="Toggle services submenu"
                   onClick={() => setServicesExpanded((prev) => !prev)}
-                  className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/16 bg-white/75 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                  className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/16 bg-white/75 text-ink transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white active:scale-95"
                 >
                   <LucideIcon
                     name="chevron-down"
@@ -126,7 +138,7 @@ export function MobileMenu({
                     key={sub.href}
                     href={sub.href}
                     onClick={onClose}
-                    className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-white hover:text-accent"
+                    className="flex items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-[14px] font-medium text-ink transition-all duration-200 hover:translate-x-0.5 hover:bg-white hover:text-accent"
                   >
                     <span className="text-[11px] font-semibold text-accent tabular-nums">
                       {sub.number}
@@ -140,12 +152,24 @@ export function MobileMenu({
         }
 
         return item.href.startsWith("#") ? (
-          <a key={item.label} href={item.href} onClick={onClose} className={linkCls}>
-            {item.label}
+          <a
+            key={item.label}
+            href={item.href}
+            aria-current={isCurrent ? "page" : undefined}
+            onClick={onClose}
+            className={cn(linkCls, activeCls)}
+          >
+            {content}
           </a>
         ) : (
-          <Link key={item.label} href={item.href} onClick={onClose} className={linkCls}>
-            {item.label}
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={isCurrent ? "page" : undefined}
+            onClick={onClose}
+            className={cn(linkCls, activeCls)}
+          >
+            {content}
           </Link>
         );
       })}

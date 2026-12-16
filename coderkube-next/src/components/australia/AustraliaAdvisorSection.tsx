@@ -86,12 +86,16 @@ export function AustraliaAdvisorSection() {
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
-                className="group flex items-baseline justify-between gap-3 text-[14.5px]"
+                className="group flex items-baseline justify-between gap-3 rounded-lg px-1.5 py-1 -mx-1.5 text-[14.5px] transition-colors duration-200 hover:bg-tint-blue-soft/60"
               >
                 <span className="text-mute">{item.label}</span>
-                <strong className="inline-flex items-center gap-1.5 font-medium text-ink transition-colors group-hover:text-accent">
+                <strong className="link-sweep inline-flex items-center gap-1.5 font-medium text-ink transition-colors group-hover:text-accent">
                   <span>{item.value}</span>
-                  <LucideIcon name="arrow-up-right" size={13} />
+                  <LucideIcon
+                    name="arrow-up-right"
+                    size={13}
+                    className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </strong>
               </a>
             ))}
@@ -101,10 +105,14 @@ export function AustraliaAdvisorSection() {
             href={SEAN_ADVISOR_PROFILE.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-link group inline-flex w-fit items-center gap-2 rounded-full border border-line bg-paper px-[18px] py-[10px] text-[14.5px] font-medium transition-all duration-250 hover:border-ink hover:text-accent"
+            className="pill-link pill-interactive group inline-flex w-fit items-center gap-2 rounded-full border border-line bg-paper px-[18px] py-[10px] text-[14.5px] font-medium hover:border-ink hover:text-accent hover:shadow-[0_8px_20px_rgba(20,20,20,0.06)]"
           >
             <span>Schedule 30-Min Strategy Call</span>
-            <LucideIcon name="arrow-up-right" size={14} />
+            <LucideIcon
+              name="arrow-up-right"
+              size={14}
+              className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
 
           <div className="border-t border-line pt-4">

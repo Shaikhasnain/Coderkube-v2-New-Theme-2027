@@ -161,7 +161,7 @@ export function DecadeTimeline() {
                 ))}
               </span>
             </span>
-            <BrandCube className="ck-an-star ml-[0.1em] mt-[0.1em] h-[0.26em] w-[0.26em] flex-none text-ember" />
+            <BrandCube className="ck-an-star ml-[0.1em] mt-[0.1em] h-[0.26em] w-[0.26em] flex-none" />
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export function DecadeTimeline() {
           data-frise
           id="ck-frise"
         >
-          <BrandCube className="ck-frise-beacon pointer-events-none absolute top-0 left-0 z-2 h-5 w-5 text-ember opacity-0" />
+          <BrandCube className="ck-frise-beacon pointer-events-none absolute top-0 left-0 z-2 h-5 w-5 opacity-0" />
 
           <ol className="list-none border-t border-line" id="ck-frise-list">
             {DECADE_MILESTONES.map((m, idx) => (
@@ -181,7 +181,7 @@ export function DecadeTimeline() {
                   lineRefs.current[idx] = el;
                 }}
                 className={cn(
-                  "ck-an grid cursor-pointer grid-cols-[minmax(84px,1.5fr)_5fr] items-baseline gap-[clamp(14px,2.2vw,32px)] border-b border-line py-[clamp(22px,2.8vw,36px)] pl-[clamp(28px,3.4vw,52px)] transition-colors duration-300 hover:bg-[#fafaff] max-[560px]:grid-cols-1 max-[560px]:gap-y-2 max-[560px]:pl-6",
+                  "ck-an grid cursor-pointer grid-cols-[minmax(84px,1.5fr)_5fr] items-baseline gap-[clamp(14px,2.2vw,32px)] border-b border-line py-[clamp(22px,2.8vw,36px)] pl-[clamp(28px,3.4vw,52px)] transition-colors duration-300 hover:bg-[#f5fafd] max-[560px]:grid-cols-1 max-[560px]:gap-y-2 max-[560px]:pl-6",
                   m.accent && "ck-an--accent"
                 )}
                 onClick={() => jumpToMilestone(idx)}

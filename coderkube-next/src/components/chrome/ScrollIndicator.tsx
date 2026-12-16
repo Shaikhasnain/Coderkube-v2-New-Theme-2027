@@ -141,7 +141,7 @@ export function ScrollIndicator({
         tick.style.width = `${nextW.toFixed(1)}px`;
 
         if (inf > 0.72) {
-          tick.style.background = onDark ? "#8b97ff" : "#2438ff";
+          tick.style.background = onDark ? "#5cb2e1" : "#178bcc";
         } else if (inf > 0.06) {
           const alpha = (
             onDark ? 0.3 + 0.7 * inf : 0.22 + 0.78 * inf

@@ -107,7 +107,7 @@ export function BlogDetailClient({
                   <LucideIcon
                     name="check"
                     size={16}
-                    className="mt-0.5 shrink-0 text-[#94a5ff]"
+                    className="mt-0.5 shrink-0 text-accent-soft"
                   />
                   <span>{point}</span>
                 </li>
@@ -130,9 +130,9 @@ export function BlogDetailClient({
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="group flex items-baseline gap-2.5 text-[14px] text-mute transition-colors hover:text-accent"
+                    className="link-sweep group inline-flex w-fit items-baseline gap-2.5 text-[14px] text-mute transition-colors hover:text-accent"
                   >
-                    <span className="text-[11.5px] font-medium tabular-nums text-accent">
+                    <span className="text-[11.5px] font-medium tabular-nums text-accent transition-transform duration-300 group-hover:translate-x-0.5">
                       0{idx + 1}
                     </span>
                     <span>{sec.heading}</span>

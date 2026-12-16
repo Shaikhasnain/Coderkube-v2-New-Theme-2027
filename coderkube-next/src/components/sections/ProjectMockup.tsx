@@ -15,7 +15,7 @@ export function HomeProjectDevice({
             </span>
             <span>09:41</span>
           </div>
-          <div className="flex flex-col gap-1 rounded-[12px] bg-[linear-gradient(135deg,#2438ff,#7f91ff)] p-[10px]">
+          <div className="flex flex-col gap-1 rounded-[12px] bg-[linear-gradient(135deg,#231e56,#178bcc)] p-[10px]">
             <span className="text-[9px] opacity-85">Weekly Earnings</span>
             <strong className="text-[14px] font-semibold tracking-[-0.03em]">
               $1,240.50
@@ -28,14 +28,14 @@ export function HomeProjectDevice({
             <svg
               viewBox="0 0 100 40"
               aria-hidden="true"
-              className="h-[42px] w-full fill-none stroke-ember stroke-[2]"
+              className="h-[42px] w-full fill-none stroke-accent-soft stroke-[2]"
               strokeLinecap="round"
             >
               <path d="M6 34 C30 34 32 8 62 12 C78 14 84 6 94 6" />
             </svg>
             <span className="text-[9px] text-white">Downtown → Airport T2</span>
           </div>
-          <div className="mt-auto grid h-6 place-items-center rounded-full bg-[#c83700] text-[9px] font-medium text-white">
+          <div className="mt-auto grid h-6 place-items-center rounded-full bg-accent text-[9px] font-medium text-white">
             Accept Ride
           </div>
         </div>
@@ -48,7 +48,7 @@ export function HomeProjectDevice({
             <span>Heu! Wallet</span>
             <span>12 Nearby</span>
           </div>
-          <div className="flex flex-col gap-1 rounded-[12px] bg-[linear-gradient(135deg,#ff5a1f,#ff9b6a)] p-[10px]">
+          <div className="flex flex-col gap-1 rounded-[12px] bg-[linear-gradient(135deg,#178bcc,#5cb2e1)] p-[10px]">
             <span className="text-[9px] opacity-85">Total Saved</span>
             <strong className="text-[14px] font-semibold tracking-[-0.03em]">
               $485.00
@@ -57,13 +57,13 @@ export function HomeProjectDevice({
           <div className="grid flex-1 gap-[6px]">
             <div className="flex items-center justify-between rounded-[10px] border border-white/6 bg-[#232329] p-2">
               <b className="text-[10px] font-medium text-white">Dining Perk</b>
-              <em className="rounded-full bg-[#c83700] px-[6px] py-[2px] text-[9px] not-italic text-white">
+              <em className="rounded-full bg-[#231e56] px-[6px] py-[2px] text-[9px] not-italic text-white">
                 25% OFF
               </em>
             </div>
             <div className="flex items-center justify-between rounded-[10px] border border-white/6 bg-[#232329] p-2">
               <b className="text-[10px] font-medium text-white">Card Reward</b>
-              <em className="rounded-full bg-[#c83700] px-[6px] py-[2px] text-[9px] not-italic text-white">
+              <em className="rounded-full bg-[#231e56] px-[6px] py-[2px] text-[9px] not-italic text-white">
                 +400 pts
               </em>
             </div>
@@ -86,7 +86,7 @@ export function HomeProjectDevice({
               <span className="block text-[8px] opacity-80">NL Delivery</span>
               <strong className="text-[12px]">Organic Açaí</strong>
             </div>
-            <span className="rounded-full bg-[#c83700] px-2 py-[3px] text-[8px] text-white">
+            <span className="rounded-full bg-[#231e56] px-2 py-[3px] text-[8px] text-white">
               Order Now
             </span>
           </div>
@@ -112,7 +112,7 @@ export function HomeProjectDevice({
             <span>Live Cohort</span>
           </div>
           <div className="flex items-center gap-[10px] rounded-[12px] bg-[#222227] p-2">
-            <div className="grid h-[38px] w-[38px] flex-none place-items-center rounded-full border-[3px] border-white/12 border-t-ember border-r-[#8fa0ff] text-[9px] font-semibold">
+            <div className="grid h-[38px] w-[38px] flex-none place-items-center rounded-full border-[3px] border-white/12 border-t-accent border-r-accent-soft text-[9px] font-semibold">
               88%
             </div>
             <div>
@@ -125,18 +125,18 @@ export function HomeProjectDevice({
           <div className="grid flex-1 gap-[6px]">
             <div className="flex items-center justify-between rounded-[10px] border border-white/6 bg-[#232329] p-2">
               <b className="text-[10px] font-medium text-white">Coach Session</b>
-              <em className="rounded-full bg-[#c83700] px-[6px] py-[2px] text-[9px] not-italic text-white">
+              <em className="rounded-full bg-[#231e56] px-[6px] py-[2px] text-[9px] not-italic text-white">
                 14:00
               </em>
             </div>
             <div className="flex items-center justify-between rounded-[10px] border border-white/6 bg-[#232329] p-2">
               <b className="text-[10px] font-medium text-white">Community</b>
-              <em className="rounded-full bg-[#c83700] px-[6px] py-[2px] text-[9px] not-italic text-white">
+              <em className="rounded-full bg-[#231e56] px-[6px] py-[2px] text-[9px] not-italic text-white">
                 24 New
               </em>
             </div>
           </div>
-          <div className="mt-auto grid h-6 place-items-center rounded-full bg-[#c83700] text-[9px] font-medium text-white">
+          <div className="mt-auto grid h-6 place-items-center rounded-full bg-accent text-[9px] font-medium text-white">
             Open Module
           </div>
         </div>
@@ -157,11 +157,11 @@ export function WorkPageProjectArt({
             <b>LYNK</b>
             <span>09:41</span>
           </div>
-          <div className="flex min-h-[94px] flex-col justify-end rounded-[15px] bg-[linear-gradient(135deg,#2438ff,#8fa0ff)] px-[13px] py-[18px] text-white">
+          <div className="flex min-h-[94px] flex-col justify-end rounded-[15px] bg-[linear-gradient(135deg,#231e56,#178bcc)] px-[13px] py-[18px] text-white">
             <small className="text-[9px] opacity-75">Weekly earnings</small>
             <strong className="text-[21px] tracking-[-0.05em]">$1,240.50</strong>
           </div>
-          <div className="flex flex-1 min-h-[96px] flex-col justify-between rounded-[14px] bg-[#20223a] p-3 text-[9px] text-white">
+          <div className="flex flex-1 min-h-[96px] flex-col justify-between rounded-[14px] bg-[#161b2e] p-3 text-[9px] text-white">
             <span>Active route · 4.2 km</span>
             <div className="h-[36px] skew-y-[-12deg] rounded-br-[50%] border-b-2 border-accent-soft" />
             <span>Downtown to Airport T2</span>
@@ -179,7 +179,7 @@ export function WorkPageProjectArt({
             <b>heu! wallet</b>
             <span>12 nearby</span>
           </div>
-          <div className="flex min-h-[94px] flex-col justify-end rounded-[15px] bg-[linear-gradient(135deg,#ff5a1f,#ff9b6a)] px-[13px] py-[18px] text-white">
+          <div className="flex min-h-[94px] flex-col justify-end rounded-[15px] bg-[linear-gradient(135deg,#178bcc,#5cb2e1)] px-[13px] py-[18px] text-white">
             <small className="text-[9px] opacity-75">Total saved</small>
             <strong className="text-[21px] tracking-[-0.05em]">$485.00</strong>
           </div>
@@ -213,7 +213,7 @@ export function WorkPageProjectArt({
               <br />
               Açaí.
             </strong>
-            <span className="rounded-full bg-[#c83700] px-[13px] py-[9px] text-[9px] text-white">
+            <span className="rounded-full bg-[#231e56] px-[13px] py-[9px] text-[9px] text-white">
               Order now
             </span>
           </div>

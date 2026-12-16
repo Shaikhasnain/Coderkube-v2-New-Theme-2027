@@ -41,11 +41,19 @@ export function Marquee({
       repeat: -1,
     });
 
+    const timeScaleTo = gsap.quickTo(tween, "timeScale", {
+      duration: 0.25,
+      ease: "power2.out",
+    });
+    let resetTimer: number | undefined;
+
     const onEnter = () => {
-      gsap.to(tween, { timeScale: 0.12, duration: 0.35, overwrite: true });
+      if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+      timeScaleTo(0.12);
     };
     const onLeave = () => {
-      gsap.to(tween, { timeScale: 1, duration: 0.45, overwrite: true });
+      if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+      timeScaleTo(1);
     };
 
     wrap.addEventListener("pointerenter", onEnter);
@@ -55,14 +63,11 @@ export function Marquee({
       trigger: wrap,
       onUpdate: (self) => {
         if (!wrap.matches(":hover")) {
-          gsap.to(tween, {
-            timeScale: 1 + Math.min(6, Math.abs(self.getVelocity()) / 300),
-            duration: 0.2,
-            overwrite: true,
-            onComplete: () => {
-              gsap.to(tween, { timeScale: 1, duration: 1 });
-            },
-          });
+          timeScaleTo(1 + Math.min(6, Math.abs(self.getVelocity()) / 300));
+          if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            if (!wrap.matches(":hover")) timeScaleTo(1);
+          }, 160);
         }
       },
     });

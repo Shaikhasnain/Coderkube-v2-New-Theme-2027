@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/utils/cn";
 import { LucideIcon } from "./LucideIcon";
+import { RollText } from "./RollText";
 
 type CtaVariant = "dark" | "light" | "light-soft";
 
@@ -52,14 +53,14 @@ export function CtaButton({
   );
 
   const badgeClasses = cn(
-    "btn-ico inline-grid place-items-center shrink-0 rounded-full transition-colors duration-300",
+    "btn-ico inline-grid place-items-center shrink-0 rounded-full transition-all duration-350 ease-[cubic-bezier(.22,1,.36,1)]",
     styles.badge,
     compact ? "w-[26px] h-[26px]" : "w-[34px] h-[34px]"
   );
 
   const content = (
     <>
-      {label}{" "}
+      <RollText label={label} />{" "}
       <span className={badgeClasses} aria-hidden="true">
         <LucideIcon
           name="arrow-right"

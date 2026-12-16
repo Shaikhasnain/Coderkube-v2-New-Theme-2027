@@ -462,7 +462,7 @@ export function HomeWorkPiste() {
                       className={cn(
                         "wc-img has-sheen group relative mb-2 grid aspect-[4/3.6] place-items-center overflow-hidden rounded-[22px] text-ink",
                         CARD_TINTS[project.cardClass],
-                        "[--sheen-r:260px] [--sheen-c:rgba(36,56,255,0.12)]"
+                        "[--sheen-r:260px] [--sheen-c:rgba(23,139,204,0.14)]"
                       )}
                       href={project.href}
                       target="_blank"
@@ -527,10 +527,10 @@ export function HomeWorkPiste() {
                 );
               })}
 
-              <div className="wc-end grid w-[clamp(280px,26vw,380px)] shrink-0 content-between rounded-[22px] border border-white/14 bg-[radial-gradient(circle_at_80%_20%,rgba(36,56,255,0.28),transparent_58%),rgba(255,255,255,0.03)] p-[clamp(26px,3vw,40px)] max-[900px]:w-full">
+              <div className="wc-end grid w-[clamp(280px,26vw,380px)] shrink-0 content-between rounded-[22px] border border-white/14 bg-[radial-gradient(circle_at_80%_20%,rgba(23,139,204,0.28),transparent_58%),rgba(255,255,255,0.03)] p-[clamp(26px,3vw,40px)] max-[900px]:w-full">
                 <div>
                   <b className="block text-[clamp(3.2rem,6vw,5.4rem)] font-medium leading-[0.95] tracking-[-0.05em] text-white">
-                    500<em className="not-italic text-ember">+</em>
+                    500<em className="not-italic text-accent-soft">+</em>
                   </b>
                   <p className="mt-[14px] max-w-[26ch] text-[15px] text-white/65">
                     More client builds across WordPress, Shopify, Laravel, React

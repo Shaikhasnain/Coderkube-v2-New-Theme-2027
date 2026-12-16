@@ -227,6 +227,117 @@ export const BLOG_DETAIL_BODY: Record<string, BlogDetailContent> = {
       },
     ],
   },
+  "nextjs-core-web-vitals": {
+    publishedDate: "March 2026",
+    author: "CoderKube Performance Engineering",
+    authorRole: "Frontend Architecture",
+    sections: [
+      {
+        id: "cwv-architecture",
+        heading: "Balancing Rich Motion with Instant First Paint",
+        paragraphs: [
+          "High-craft agency sites often suffer from bloated client bundles when entire pages opt into client hydration. By rendering static layout shells as React Server Components and scoping GSAP timelines strictly to mounted viewports, Time to First Byte and Largest Contentful Paint stay lean.",
+        ],
+        bullets: [
+          "Gate canvas particles and continuous loops with IntersectionObserver",
+          "Respect prefers-reduced-motion cleanly on both initial SSR and client mount",
+          "Configure self-hosted font fallbacks to eliminate layout shift during paint",
+        ],
+      },
+    ],
+  },
+  "headless-shopify-vs-liquid": {
+    publishedDate: "February 2026",
+    author: "CoderKube Commerce Practice",
+    authorRole: "Shopify & Storefront Systems",
+    sections: [
+      {
+        id: "choosing-storefront-tier",
+        heading: "Matching Storefront Complexity to Team Reality",
+        paragraphs: [
+          "Direct-to-consumer brands frequently hear that headless commerce is mandatory for growth. Yet custom Hydrogen or Next.js builds introduce dual deployment pipelines and app-extension work that smaller merchandising teams rarely need.",
+        ],
+        bullets: [
+          "Start with lean Liquid OS 2.0 modular templates for rapid campaign agility",
+          "Move headless when multi-country editorial content drives custom journeys",
+          "Audit third-party script execution regardless of storefront framework",
+        ],
+      },
+    ],
+  },
+  "accessible-design-tokens": {
+    publishedDate: "February 2026",
+    author: "CoderKube Design Systems Team",
+    authorRole: "UI Engineering & Accessibility",
+    sections: [
+      {
+        id: "semantic-contrast",
+        heading: "Keeping Brand Colors Crisp on Both Light and Dark Canvases",
+        paragraphs: [
+          "Deep brand navy looks sharp against crisp paper white, while light sky blue lifts contrast across dark editorial bands. Encoding semantic surface-aware tokens prevents low-contrast regressions when components move across dark sheets.",
+        ],
+        bullets: [
+          "Pair semantic ink, accent, and accent-soft tokens to container polarity",
+          "Check focus rings and interactive pill states on both light and dark strips",
+        ],
+      },
+    ],
+  },
+  "flutter-vs-react-native-2026": {
+    publishedDate: "January 2026",
+    author: "CoderKube Mobile Practice",
+    authorRole: "iOS, Android & Cross-Platform",
+    sections: [
+      {
+        id: "cross-platform-tradeoffs",
+        heading: "Selecting the Right Mobile Core for MVP to Scale",
+        paragraphs: [
+          "Both Flutter and React Native ship production apps with 60fps UI pipelines. Choosing between them comes down to your engineering team makeup, web code-sharing ambitions, and custom canvas UI demands.",
+        ],
+        bullets: [
+          "Standardize API schemas early with TypeScript or OpenAPI specs",
+          "Benchmark real mid-range Android devices before finalizing UI animations",
+        ],
+      },
+    ],
+  },
+  "zero-downtime-laravel-migrations": {
+    publishedDate: "January 2026",
+    author: "CoderKube Backend Systems",
+    authorRole: "PHP, Laravel & Cloud",
+    sections: [
+      {
+        id: "expand-contract",
+        heading: "Deploying Schema Changes Without Maintenance Windows",
+        paragraphs: [
+          "Active SaaS products with multi-timezone customers cannot afford Friday night downtime. Using expand-and-contract database migrations lets old and new application containers coexist cleanly while data backfills run safely.",
+        ],
+        bullets: [
+          "Deploy additive nullable columns prior to updating application writes",
+          "Batch heavy backfill jobs with queue rate throttling",
+          "Drop legacy columns only after full rollout verification",
+        ],
+      },
+    ],
+  },
+  "interactive-b2b-brief-builders": {
+    publishedDate: "December 2025",
+    author: "CoderKube Conversion UX",
+    authorRole: "Product Strategy",
+    sections: [
+      {
+        id: "guided-scoping",
+        heading: "Turning Visitor Intent into Actionable Discovery Briefs",
+        paragraphs: [
+          "Replacing generic open-ended textboxes with selectable discipline pills, timeline cues, and instant brief synthesis lowers abandonment and equips delivery leads for productive first calls.",
+        ],
+        bullets: [
+          "Keep scope options crisp and jargon-free for non-technical buyers",
+          "Provide instant clipboard export alongside one-click email dispatch",
+        ],
+      },
+    ],
+  },
 };
 
 export function getBlogBySlug(slug: string):

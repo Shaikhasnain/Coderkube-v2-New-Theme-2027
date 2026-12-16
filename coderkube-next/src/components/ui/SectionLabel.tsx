@@ -18,7 +18,9 @@ export function SectionLabel({
     <div
       className={cn(
         "lbl mb-5 flex items-center gap-[10px] text-[14px] font-medium uppercase tracking-[0.04em]",
-        theme === "dark" ? "text-white/55" : "text-mute",
+        theme === "dark"
+          ? "text-white/55 [--cube-top:#5CB2E1] [--cube-side:#178BCC]"
+          : "text-mute",
         className
       )}
     >

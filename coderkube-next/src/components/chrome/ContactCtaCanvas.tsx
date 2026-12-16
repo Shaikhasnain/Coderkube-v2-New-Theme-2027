@@ -51,7 +51,7 @@ export function ContactCtaCanvas() {
         if (Math.abs(tx - p.x) > 0.08 || Math.abs(ty - p.y) > 0.08) {
           moving = true;
         }
-        ctx.fillStyle = hot ? "#8b97ff" : "rgba(245,245,244,.25)";
+        ctx.fillStyle = hot ? "#5cb2e1" : "rgba(245,245,244,.25)";
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();

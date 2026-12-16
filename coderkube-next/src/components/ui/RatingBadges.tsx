@@ -12,7 +12,7 @@ export function StarsRow({
   return (
     <span
       role="img"
-      className="stars inline-flex items-center gap-[2px] text-ember leading-none"
+      className="stars inline-flex items-center gap-[2px] text-accent leading-none"
       aria-label={`${count} stars`}
     >
       {Array.from({ length: count }).map((_, idx) => (
@@ -41,7 +41,7 @@ export function RatingBadges({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "border border-line bg-paper text-[13px] transition-all duration-300 hover:-translate-y-0.5 hover:border-ink",
+            "pill-interactive group border border-line bg-paper text-[13px] hover:border-ink hover:shadow-[0_6px_16px_rgba(20,20,20,0.06)]",
             pillLayout
               ? "inline-flex items-center gap-[7px] rounded-full px-3 py-[6px]"
               : "flex flex-col gap-[3px] rounded-[14px] px-3 py-[7px]"

@@ -10,15 +10,15 @@
   --color-ink: #141414;
   --color-mute: #6f6f6a;
   --color-line: #e6e6e2;
-  --color-accent: #2438ff;
-  --color-accent-soft: #8b97ff;
-  --color-ember: #ff5a1f;
+  --color-accent: #178bcc;
+  --color-accent-soft: #5cb2e1;
+  --color-ember: #231e56;
   --color-live: #2ab36b;
   --color-surface-soft: #f5f5f4;
   --color-surface-warm: #ebe9e4;
-  --color-tint-blue: #e3e6ff;
-  --color-tint-blue-soft: #eef0ff;
-  --color-tint-peach: #ffe6d9;
+  --color-tint-blue: #e2f1fa;
+  --color-tint-blue-soft: #eff8fd;
+  --color-tint-peach: #e8e7f2;
   --color-tint-sage: #e2efdc;
 
   --spacing-gutter: 5vw;

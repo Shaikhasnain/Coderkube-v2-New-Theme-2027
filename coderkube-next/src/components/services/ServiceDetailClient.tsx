@@ -6,12 +6,10 @@ import type {
   ServiceOfferingDetail,
 } from "@/types/services";
 import { SERVICE_OFFERINGS } from "@/data/services";
-import { HOME_TOP_MARQUEE } from "@/data/site";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { setPointerVars } from "@/utils/pointer";
 import { cn } from "@/utils/cn";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
@@ -107,7 +105,7 @@ export function ServiceDetailClient({
         </div>
       </header>
 
-      <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} />
+      {/* <Marquee items={HOME_TOP_MARQUEE} speedDirection={-1} /> */}
 
       <main>
         <section
@@ -135,7 +133,7 @@ export function ServiceDetailClient({
 
           <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-[clamp(24px,4vw,52px)] max-[900px]:grid-cols-1">
             <div className="rounded-[24px] border border-white/14 bg-white/[0.04] p-[clamp(24px,3.2vw,38px)]">
-              <span className="mb-4 block text-[12px] font-medium uppercase tracking-[0.06em] text-[#94a5ff]">
+              <span className="mb-4 block text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                 What’s Included ({service.capabilities.length})
               </span>
               <ul className="grid grid-cols-2 gap-x-5 gap-y-3.5 max-[560px]:grid-cols-1">
@@ -147,7 +145,7 @@ export function ServiceDetailClient({
                     <LucideIcon
                       name="check"
                       size={15}
-                      className="mt-0.5 shrink-0 text-[#94a5ff]"
+                      className="mt-0.5 shrink-0 text-accent-soft"
                     />
                     <span>{cap}</span>
                   </li>
@@ -172,7 +170,7 @@ export function ServiceDetailClient({
             </div>
 
             <div className="rounded-[24px] border border-white/14 bg-white/[0.04] p-[clamp(24px,3.2vw,38px)]">
-              <span className="mb-4 block text-[12px] font-medium uppercase tracking-[0.06em] text-ember">
+              <span className="mb-4 block text-[12px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                 Ideal For Teams Who Need
               </span>
               <ul className="grid gap-4">
@@ -181,7 +179,7 @@ export function ServiceDetailClient({
                     key={item}
                     className="flex items-start gap-3.5 border-b border-white/10 pb-4 last:border-b-0 last:pb-0"
                   >
-                    <span className="mt-0.5 text-[12px] font-medium text-[#94a5ff] tabular-nums">
+                    <span className="mt-0.5 text-[12px] font-medium text-accent-soft tabular-nums">
                       0{idx + 1}
                     </span>
                     <p className="text-[15px] leading-[1.58] text-white/82">

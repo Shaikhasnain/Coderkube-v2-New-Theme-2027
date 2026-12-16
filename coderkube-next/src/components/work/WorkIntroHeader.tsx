@@ -42,27 +42,27 @@ export function WorkIntroHeader() {
       ref={headerRef}
       id="top"
       onMouseMove={canHover ? (e) => setPointerVars(e, "m") : undefined}
-      className="co-hero relative flex flex-col gap-[clamp(24px,3.8vh,42px)] overflow-hidden px-[5vw] pt-[calc(74px+clamp(38px,5.8vh,66px))] pb-[clamp(48px,7vh,84px)]"
+      className="co-hero relative flex flex-col gap-[clamp(24px,3.8vh,40px)] overflow-hidden px-[5vw] pt-[calc(74px+clamp(38px,5.8vh,66px))] pb-[clamp(48px,7vh,80px)]"
     >
       <div className="relative z-2 flex flex-wrap items-center justify-between gap-[14px]">
         <StatusMeta>
           Selected work · 500+ builds shipped globally since 2015
         </StatusMeta>
-        <BreadcrumbPill currentLabel="Our Work" />
+        <BreadcrumbPill currentLabel="Portfolio" />
       </div>
 
       <div className="work-intro-grid relative z-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
           <SectionLabel index="01" title="Selected Work" className="mb-3" />
-          <h1 className="big max-w-[14ch] text-[clamp(2.4rem,5.4vw,5.1rem)] font-medium leading-[1.01] tracking-[-0.045em]">
-            A few things we’ve put into the world
+          <h1 className="big max-w-[14ch] text-[clamp(2.8rem,6.4vw,6.2rem)] font-medium leading-[1] tracking-[-0.048em]">
+            Work
             <BrandCube variant="headline" />
           </h1>
         </div>
-        <div className="work-intro-aside flex max-w-[36ch] flex-col items-start gap-4">
+        <div className="work-intro-aside flex max-w-[38ch] flex-col items-start gap-4">
           <p className="text-[16px] leading-[1.55] text-mute">
-            Digital products, custom storefronts, and mobile apps engineered from
-            early wireframes to scale.
+            Since 2015, we have delivered more than 500 web platforms, mobile
+            apps, and e-commerce storefronts for clients globally.
           </p>
           <CtaButton href="/#quote" label="Start a project" />
         </div>

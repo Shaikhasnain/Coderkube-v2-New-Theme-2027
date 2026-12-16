@@ -293,7 +293,7 @@ export function RouteTransitionLoader() {
           </span>
           <span
             ref={slashRef}
-            className="ml-1 inline-flex items-center text-ember"
+            className="ml-1 inline-flex items-center [--cube-top:#5CB2E1] [--cube-side:#178BCC]"
           >
             <BrandCube className="h-[clamp(1.7rem,3.6vw,2.75rem)] w-[clamp(1.7rem,3.6vw,2.75rem)] -mt-[0.18em]" />
           </span>

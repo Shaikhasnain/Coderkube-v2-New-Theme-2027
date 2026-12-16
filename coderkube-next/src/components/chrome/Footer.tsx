@@ -6,6 +6,7 @@ import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BrandCube } from "@/components/ui/BrandCube";
+import { RollText } from "@/components/ui/RollText";
 
 export function Footer() {
   const { scrollToTarget } = useSmoothScroll();
@@ -19,7 +20,7 @@ export function Footer() {
             aria-label="Company logo space"
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-ink text-white">
-              <BrandCube className="h-[22px] w-[22px] text-white" />
+              <BrandCube monochrome className="h-[22px] w-[22px] text-white" />
             </span>
             <div>
               <strong className="inline-flex items-center text-[19px] font-semibold leading-[1.1] tracking-[-0.04em]">
@@ -68,17 +69,20 @@ export function Footer() {
                 href={OFFICE_ADDRESS.directionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative inline-block"
+                className="footer-roll-link relative inline-block text-ink"
               >
-                Get Directions
+                <RollText label="Get Directions" cloneClassName="text-accent" />
               </a>
             </li>
             <li className="mb-[7px] text-[15px]">
               <Link
                 href={OFFICE_ADDRESS.australiaHref}
-                className="relative inline-block"
+                className="footer-roll-link relative inline-block text-ink"
               >
-                CoderKube in Australia
+                <RollText
+                  label="CoderKube in Australia"
+                  cloneClassName="text-accent"
+                />
               </Link>
             </li>
           </ul>
@@ -97,17 +101,23 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative inline-block"
+                      className="footer-roll-link relative inline-block text-ink"
                     >
-                      {link.label}
+                      <RollText label={link.label} cloneClassName="text-accent" />
                     </a>
                   ) : link.href.startsWith("#") ? (
-                    <a href={link.href} className="relative inline-block">
-                      {link.label}
+                    <a
+                      href={link.href}
+                      className="footer-roll-link relative inline-block text-ink"
+                    >
+                      <RollText label={link.label} cloneClassName="text-accent" />
                     </a>
                   ) : (
-                    <Link href={link.href} className="relative inline-block">
-                      {link.label}
+                    <Link
+                      href={link.href}
+                      className="footer-roll-link relative inline-block text-ink"
+                    >
+                      <RollText label={link.label} cloneClassName="text-accent" />
                     </Link>
                   )}
                 </li>
@@ -127,20 +137,20 @@ export function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-ink"
+                className="footer-roll-link relative inline-block text-mute"
               >
-                {item.label}
+                <RollText label={item.label} cloneClassName="text-accent" />
               </a>
             </span>
           ))}
         </div>
         <button
           type="button"
-          className="group inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-line bg-paper px-3 py-[6px] text-[12.5px] text-ink transition-colors duration-250 hover:border-ink hover:bg-ink hover:text-white"
+          className="pill-interactive group inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-line bg-paper px-3 py-[6px] text-[12.5px] text-ink hover:border-ink hover:bg-ink hover:text-white"
           id="ft-top-btn"
           onClick={() => scrollToTarget(0, { duration: 1.4 })}
         >
-          Back to top{" "}
+          <RollText label="Back to top" />{" "}
           <span
             className="ico transition-transform duration-300 group-hover:-translate-y-0.5"
             aria-hidden="true"

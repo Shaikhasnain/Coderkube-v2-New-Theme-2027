@@ -82,18 +82,18 @@ export function useSectionReveals(scopeRef: RefObject<HTMLElement | null>) {
 
       if (canHover) {
         const magnetTargets = root.querySelectorAll<HTMLElement>(
-          ".cta, .pill, .pill-link, .poster-pill"
+          ".cta:not(.nav-cta), .pill, .pill-link, .poster-pill"
         );
         magnetTargets.forEach((el) => {
+          const xTo = gsap.quickTo(el, "x", { duration: 0.3, ease: "power3.out" });
+          const yTo = gsap.quickTo(el, "y", { duration: 0.3, ease: "power3.out" });
           const onMove = (e: MouseEvent) => {
             const r = el.getBoundingClientRect();
-            gsap.to(el, {
-              x: (e.clientX - r.left - r.width / 2) * 0.17,
-              y: (e.clientY - r.top - r.height / 2) * 0.25,
-              duration: 0.35,
-            });
+            xTo((e.clientX - r.left - r.width / 2) * 0.17);
+            yTo((e.clientY - r.top - r.height / 2) * 0.25);
           };
           const onLeave = () => {
+            gsap.killTweensOf(el, "x,y");
             gsap.to(el, {
               x: 0,
               y: 0,
@@ -104,6 +104,7 @@ export function useSectionReveals(scopeRef: RefObject<HTMLElement | null>) {
           el.addEventListener("mousemove", onMove);
           el.addEventListener("mouseleave", onLeave);
           cleanups.push(() => {
+            gsap.killTweensOf(el, "x,y");
             el.removeEventListener("mousemove", onMove);
             el.removeEventListener("mouseleave", onLeave);
           });

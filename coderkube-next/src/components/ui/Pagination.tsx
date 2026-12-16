@@ -2,6 +2,7 @@
 
 import { cn } from "@/utils/cn";
 import { LucideIcon } from "@/components/ui/LucideIcon";
+import { BrandCube } from "@/components/ui/BrandCube";
 
 interface PaginationProps {
   currentPage: number;
@@ -54,94 +55,145 @@ export function Pagination({
 
   const pages = buildPageNumbers(currentPage, totalPages);
   const isDark = variant === "dark";
+  const progressPct = Math.min(100, Math.max(0, (currentPage / totalPages) * 100));
 
-  const navBtnBase =
-    "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-all duration-250 cursor-pointer disabled:cursor-not-allowed disabled:opacity-35";
-
-  const navBtnTone = isDark
-    ? "border-white/20 bg-white/[0.04] text-white hover:border-white hover:bg-white hover:text-ink"
-    : "border-line bg-paper text-ink hover:border-ink hover:bg-ink hover:text-white";
+  const circleBtn = cn(
+    "pill-interactive grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border disabled:cursor-not-allowed disabled:opacity-30",
+    isDark
+      ? "border-white/22 bg-transparent text-white group-hover:border-white group-hover:bg-white group-hover:text-ink"
+      : "border-line bg-paper text-ink group-hover:border-ink group-hover:bg-ink group-hover:text-white"
+  );
 
   return (
     <div
       className={cn(
-        "mt-[clamp(36px,5.5vh,60px)] flex flex-wrap items-center justify-between gap-4 border-t pt-[clamp(24px,3.5vh,36px)]",
-        isDark ? "border-white/14" : "border-line",
+        "mt-[clamp(44px,6.5vh,76px)]",
         className
       )}
     >
-      <p
+      <div
+        aria-hidden="true"
         className={cn(
-          "text-[13.5px] tabular-nums",
-          isDark ? "text-white/62" : "text-mute"
+          "relative mb-[clamp(22px,3.2vh,34px)] h-[1.5px] w-full overflow-hidden",
+          isDark ? "bg-white/16" : "bg-line"
         )}
       >
-        Showing{" "}
-        <strong className={cn("font-medium", isDark ? "text-white" : "text-ink")}>
-          {String(startItem).padStart(2, "0")}–{String(endItem).padStart(2, "0")}
-        </strong>{" "}
-        of {String(totalItems).padStart(2, "0")} {itemLabel}
-      </p>
+        <div
+          className={cn(
+            "h-full transition-[width] duration-450 ease-[cubic-bezier(.22,1,.36,1)]",
+            isDark ? "bg-accent-soft" : "bg-accent"
+          )}
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
 
-      <nav aria-label={ariaLabel} className="flex flex-wrap items-center gap-2">
+      <nav
+        aria-label={ariaLabel}
+        className="flex flex-wrap items-center justify-between gap-4"
+      >
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
           aria-label="Previous page"
-          className={cn(navBtnBase, navBtnTone)}
+          className="group inline-flex cursor-pointer items-center gap-3 text-[13.5px] font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
         >
-          <LucideIcon name="arrow-left" size={14} />
-          <span className="max-[480px]:hidden">Prev</span>
+          <span className={circleBtn} aria-hidden="true">
+            <LucideIcon
+              name="arrow-left"
+              size={15}
+              className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+            />
+          </span>
+          <span
+            className={cn(
+              "max-[540px]:hidden",
+              isDark ? "text-white/75 group-hover:text-white" : "text-mute group-hover:text-ink"
+            )}
+          >
+            Previous
+          </span>
         </button>
 
-        <ul className="flex list-none items-center gap-1.5">
-          {pages.map((entry, idx) =>
-            entry === "ellipsis" ? (
-              <li
-                key={`ellipsis-${idx}`}
-                aria-hidden="true"
-                className={cn(
-                  "px-1.5 text-[13px]",
-                  isDark ? "text-white/45" : "text-mute"
-                )}
-              >
-                …
-              </li>
-            ) : (
-              <li key={entry}>
-                <button
-                  type="button"
-                  onClick={() => onPageChange(entry)}
-                  aria-label={`Page ${entry}`}
-                  aria-current={entry === currentPage ? "page" : undefined}
+        <div className="flex flex-col items-center gap-1.5">
+          <ul className="flex list-none items-center gap-[clamp(14px,2.4vw,28px)]">
+            {pages.map((entry, idx) =>
+              entry === "ellipsis" ? (
+                <li
+                  key={`ellipsis-${idx}`}
+                  aria-hidden="true"
                   className={cn(
-                    "grid h-10 min-w-10 cursor-pointer place-items-center rounded-full border px-2.5 text-[13px] font-medium tabular-nums transition-all duration-250",
-                    entry === currentPage
-                      ? isDark
-                        ? "border-white bg-white text-ink shadow-[0_6px_18px_rgba(255,255,255,0.16)]"
-                        : "border-ink bg-ink text-white shadow-[0_6px_18px_rgba(20,20,20,0.16)]"
-                      : isDark
-                        ? "border-white/18 bg-transparent text-white/75 hover:border-white/50 hover:text-white"
-                        : "border-line bg-paper text-mute hover:border-ink hover:text-ink"
+                    "text-[18px]",
+                    isDark ? "text-white/40" : "text-mute"
                   )}
                 >
-                  {String(entry).padStart(2, "0")}
-                </button>
-              </li>
-            )
-          )}
-        </ul>
+                  …
+                </li>
+              ) : (
+                <li key={entry}>
+                  <button
+                    type="button"
+                    onClick={() => onPageChange(entry)}
+                    aria-label={`Page ${entry}`}
+                    aria-current={entry === currentPage ? "page" : undefined}
+                    className={cn(
+                      "pill-interactive inline-flex cursor-pointer items-start gap-1 rounded-lg px-1 font-display text-[clamp(1.45rem,2.4vw,2.15rem)] font-medium leading-none tracking-[-0.04em] tabular-nums",
+                      entry === currentPage
+                        ? isDark
+                          ? "text-white"
+                          : "text-ink"
+                        : isDark
+                          ? "text-white/36 hover:text-white/75"
+                          : "text-mute/55 hover:text-ink"
+                    )}
+                  >
+                    <span>{String(entry).padStart(2, "0")}</span>
+                    {entry === currentPage ? (
+                      <BrandCube
+                        className={cn(
+                          "mt-[2px] h-[11px] w-[11px]",
+                          isDark && "[--cube-top:#5CB2E1] [--cube-side:#178BCC]"
+                        )}
+                      />
+                    ) : null}
+                  </button>
+                </li>
+              )
+            )}
+          </ul>
+          <span
+            className={cn(
+              "text-[12px] tabular-nums",
+              isDark ? "text-white/50" : "text-mute"
+            )}
+          >
+            {String(startItem).padStart(2, "0")}–{String(endItem).padStart(2, "0")} of{" "}
+            {String(totalItems).padStart(2, "0")} {itemLabel}
+          </span>
+        </div>
 
         <button
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
           aria-label="Next page"
-          className={cn(navBtnBase, navBtnTone)}
+          className="group inline-flex cursor-pointer items-center gap-3 text-[13.5px] font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
         >
-          <span className="max-[480px]:hidden">Next</span>
-          <LucideIcon name="arrow-right" size={14} />
+          <span
+            className={cn(
+              "max-[540px]:hidden",
+              isDark ? "text-white/75 group-hover:text-white" : "text-mute group-hover:text-ink"
+            )}
+          >
+            Next
+          </span>
+          <span className={circleBtn} aria-hidden="true">
+            <LucideIcon
+              name="arrow-right"
+              size={15}
+              className="transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0.5"
+            />
+          </span>
         </button>
       </nav>
     </div>

@@ -127,7 +127,7 @@ export function CustomCursor() {
     >
       <div
         ref={badgeRef}
-        className="grid h-[18px] w-[18px] place-items-center text-ember drop-shadow-[0_2px_6px_rgba(255,90,31,0.32)] transition-colors duration-200 [&.is-active]:text-accent [&.is-active]:drop-shadow-[0_3px_10px_rgba(36,56,255,0.36)]"
+        className="grid h-[18px] w-[18px] place-items-center [--cube-top:#231E56] [--cube-side:#178BCC] drop-shadow-[0_2px_6px_rgba(23,139,204,0.28)] transition-[filter,transform] duration-200 [&.is-active]:[--cube-top:#5CB2E1] [&.is-active]:[--cube-side:#178BCC] [&.is-active]:drop-shadow-[0_3px_10px_rgba(23,139,204,0.42)]"
       >
         <BrandCube className="h-[16px] w-[16px]" />
       </div>

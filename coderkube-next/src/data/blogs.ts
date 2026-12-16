@@ -157,4 +157,100 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     href: "/blogs/ux-mistakes-startup-conversions",
   },
+  {
+    id: "nextjs-core-web-vitals",
+    number: "10",
+    topic: "engineering",
+    topicLabel: "Engineering",
+    readTime: "6 min read",
+    title: "Achieving Sub-Second LCP and INP in Next.js 15 Apps",
+    excerpt:
+      "Modern React Server Components, smart image loading priorities, and non-blocking GSAP choreography let content-rich agency sites score 95+ without sacrificing motion.",
+    takeaways: [
+      "Reserve client hydration strictly for interactive stateful islands",
+      "Lazy-defer heavy canvas/animation loops until intersection triggers",
+      "Eliminate CLS by pinning aspect boxes and self-hosted font metrics",
+    ],
+    href: "/blogs/nextjs-core-web-vitals",
+  },
+  {
+    id: "headless-shopify-vs-liquid",
+    number: "11",
+    topic: "architecture",
+    topicLabel: "Architecture",
+    readTime: "7 min read",
+    title: "Headless Shopify vs. Modular Liquid Storefronts in 2026",
+    excerpt:
+      "When does a Shopify Hydrogen / Next.js frontend justify added orchestration, and when does a fast custom Liquid OS 2.0 storefront outperform both ROI and speed?",
+    takeaways: [
+      "Audit merchandising independence and multi-currency needs before splitting",
+      "Use Liquid OS 2.0 sections when team velocity outweighs bespoke routing",
+      "Adopt headless Storefront APIs for multi-region experiential flagship stores",
+    ],
+    href: "/blogs/headless-shopify-vs-liquid",
+  },
+  {
+    id: "accessible-design-tokens",
+    number: "12",
+    topic: "uiux",
+    topicLabel: "UI/UX Design",
+    readTime: "5 min read",
+    title: "Designing Accessible Color Tokens Across Light & Dark Surfaces",
+    excerpt:
+      "Dual-theme interfaces often break contrast when brand navy or cobalt tokens jump onto charcoal sections—semantic token pairs keep every badge and chart readable.",
+    takeaways: [
+      "Separate semantic foreground/surface tokens from raw brand hex values",
+      "Verify WCAG AA 4.5:1 ratios on dark overlays before Figma handoff",
+      "Pair reduced-motion CSS overrides with crisp static state indicators",
+    ],
+    href: "/blogs/accessible-design-tokens",
+  },
+  {
+    id: "flutter-vs-react-native-2026",
+    number: "13",
+    topic: "engineering",
+    topicLabel: "Engineering",
+    readTime: "7 min read",
+    title: "Flutter vs. React Native: Choosing Right for Cross-Platform MVPs",
+    excerpt:
+      "Startups targeting simultaneous iOS and Android launches need predictable frame rates, native GPS/payment hooks, and a hiring path that scales beyond launch.",
+    takeaways: [
+      "Favor React Native when sharing TypeScript types and web engineers",
+      "Choose Flutter for custom brand micro-interactions and pixel parity",
+      "Isolate native hardware bridges early during discovery prototyping",
+    ],
+    href: "/blogs/flutter-vs-react-native-2026",
+  },
+  {
+    id: "zero-downtime-laravel-migrations",
+    number: "14",
+    topic: "architecture",
+    topicLabel: "Architecture",
+    readTime: "6 min read",
+    title: "Zero-Downtime Database Migrations for Live SaaS Platforms",
+    excerpt:
+      "Rolling out column renames and foreign-key updates on active production databases requires expand-and-contract patterns so live customer traffic never drops.",
+    takeaways: [
+      "Ship backward-compatible schema additions before code switches",
+      "Backfill large production tables in throttled background queue batches",
+      "Keep rollback scripts verified cleanly against staging snapshots",
+    ],
+    href: "/blogs/zero-downtime-laravel-migrations",
+  },
+  {
+    id: "interactive-b2b-brief-builders",
+    number: "15",
+    topic: "uiux",
+    topicLabel: "UI/UX Design",
+    readTime: "5 min read",
+    title: "Replacing Static Contact Forms with Interactive Scope Estimators",
+    excerpt:
+      "Service agencies lose qualified leads to 10-field generic forms. Interactive pill configurators turn visitor intent into structured, high-clarity briefs in 30 seconds.",
+    takeaways: [
+      "Let prospects select capabilities and timeline before entering contact info",
+      "Summarize selections live in plain language to confirm mutual fit",
+      "Pass structured metadata straight to project managers for faster replies",
+    ],
+    href: "/blogs/interactive-b2b-brief-builders",
+  },
 ];

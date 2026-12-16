@@ -64,20 +64,20 @@ export function FilterBar<T extends string>({
         const variantClasses =
           variant === "tabs-light"
             ? cn(
-                "rounded-full px-[18px] py-[9px] text-[13.5px] font-medium inline-flex items-center gap-[6px] cursor-pointer transition-all duration-250 border border-transparent",
+                "pill-interactive rounded-full px-[18px] py-[9px] text-[13.5px] font-medium inline-flex items-center gap-[6px] cursor-pointer border border-transparent",
                 isActive
                   ? "bg-ink text-white shadow-[0_6px_16px_rgba(20,20,20,0.14)]"
                   : "text-mute hover:text-ink"
               )
             : variant === "pills-dark"
               ? cn(
-                  "rounded-full border px-[15px] py-[7px] text-[13px] font-medium cursor-pointer transition-all duration-250",
+                  "pill-interactive rounded-full border px-[15px] py-[7px] text-[13px] font-medium cursor-pointer",
                   isActive
                     ? "bg-white text-ink border-white"
                     : "border-white/22 text-white/75 hover:border-white hover:text-white"
                 )
               : cn(
-                  "rounded-full border px-[14px] py-[7px] text-[13px] font-medium cursor-pointer transition-all duration-250",
+                  "pill-interactive rounded-full border px-[14px] py-[7px] text-[13px] font-medium cursor-pointer",
                   isActive
                     ? "bg-ink text-white border-ink"
                     : "bg-white border-line text-mute hover:border-ink hover:text-ink"
