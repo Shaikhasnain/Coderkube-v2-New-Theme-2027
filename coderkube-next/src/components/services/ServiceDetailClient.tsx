@@ -65,7 +65,17 @@ export function ServiceDetailClient({
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <CtaButton
-                href="/contact-us"
+                href={`/contact-us?service=${encodeURIComponent(
+                  service.id === "web-designing"
+                    ? "UI/UX Design"
+                    : service.id === "mobile-apps"
+                      ? "Mobile Apps"
+                      : service.id === "digital-marketing"
+                        ? "SEO & Digital Marketing"
+                        : "Web Development"
+                )}&brief=${encodeURIComponent(
+                  `Interested in scoping a ${service.title} engagement.`
+                )}#inquiry`}
                 label={`Scope ${service.title.split(" ")[0]} project`}
               />
               <Link

@@ -5,9 +5,13 @@ export type PageRouteKey =
   | "portfolio"
   | "case-studies"
   | "services"
+  | "hire-developers"
   | "career"
   | "blogs"
-  | "contact-us";
+  | "contact-us"
+  | "privacy-policy"
+  | "terms-and-conditions"
+  | "site-map";
 
 export type LucideIconName =
   | "arrow-right"

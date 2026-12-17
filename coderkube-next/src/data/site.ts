@@ -195,6 +195,27 @@ export const RAIL_SECTIONS: Record<PageRouteKey, RailSectionTarget[]> = {
     { id: "studios", label: "Studios" },
     { id: "contact", label: "CTA" },
   ],
+  "hire-developers": [
+    { id: "top", label: "Hire Team" },
+    { id: "tracks", label: "Developers" },
+    { id: "models", label: "Engagement" },
+    { id: "contact", label: "Contact" },
+  ],
+  "privacy-policy": [
+    { id: "top", label: "Privacy" },
+    { id: "document", label: "Policy" },
+    { id: "contact", label: "Contact" },
+  ],
+  "terms-and-conditions": [
+    { id: "top", label: "Terms" },
+    { id: "document", label: "Agreement" },
+    { id: "contact", label: "Contact" },
+  ],
+  "site-map": [
+    { id: "top", label: "Directory" },
+    { id: "routes", label: "All Pages" },
+    { id: "contact", label: "Contact" },
+  ],
 };
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
@@ -207,6 +228,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Portfolio", href: "/portfolio" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "Services", href: "/services" },
+      { label: "Hire Developers", href: "/hire-developers" },
       { label: "Career", href: "/career" },
       { label: "Blogs", href: "/blogs" },
       { label: "Contact Us", href: "/contact-us" },
@@ -275,14 +297,14 @@ export const OFFICE_ADDRESS = {
 export const LEGAL_LINKS = [
   {
     label: "Sitemap",
-    href: "https://coderkube.com/sitemap/",
+    href: "/site-map",
   },
   {
     label: "Terms and Conditions",
-    href: "https://coderkube.com/terms-and-conditions/",
+    href: "/terms-and-conditions",
   },
   {
     label: "Privacy Policy",
-    href: "https://coderkube.com/privacy-policy/",
+    href: "/privacy-policy",
   },
 ];

@@ -133,14 +133,23 @@ export function Footer() {
           {LEGAL_LINKS.map((item, idx) => (
             <span key={item.label} className="inline-flex gap-[10px]">
               {idx > 0 ? "·" : null}
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-roll-link relative inline-block text-mute"
-              >
-                <RollText label={item.label} cloneClassName="text-accent" />
-              </a>
+              {item.href.startsWith("/") ? (
+                <Link
+                  href={item.href}
+                  className="footer-roll-link relative inline-block text-mute"
+                >
+                  <RollText label={item.label} cloneClassName="text-accent" />
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-roll-link relative inline-block text-mute"
+                >
+                  <RollText label={item.label} cloneClassName="text-accent" />
+                </a>
+              )}
             </span>
           ))}
         </div>

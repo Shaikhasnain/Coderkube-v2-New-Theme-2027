@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
+    { url: `${baseUrl}/hire-developers`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/career`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/blogs`, changeFrequency: "weekly", priority: 0.85 },
     ...BLOG_ARTICLES.map((article) => ({
@@ -34,5 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     })),
     { url: `${baseUrl}/contact-us`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/site-map`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.4 },
+    {
+      url: `${baseUrl}/terms-and-conditions`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 }

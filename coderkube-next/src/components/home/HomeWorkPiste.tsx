@@ -423,7 +423,7 @@ export function HomeWorkPiste() {
 
             <Link
               className="piste-all group inline-flex items-center gap-[6px] border-b border-white/35 pb-[3px] text-[13px] font-medium text-white transition-colors hover:border-accent-soft hover:text-accent-soft"
-              href="/work"
+              href="/portfolio"
             >
               View all projects{" "}
               <span
@@ -538,10 +538,9 @@ export function HomeWorkPiste() {
                   </p>
                 </div>
                 <CtaButton
-                  href="https://coderkube.com/portfolio/"
+                  href="/portfolio"
                   label="Full Portfolio"
                   variant="light"
-                  external
                   className="mt-5 w-fit"
                 />
               </div>

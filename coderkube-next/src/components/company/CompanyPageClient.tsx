@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { CLIENT_NAMES } from "@/data/site";
 import {
   COMPANY_ACHIEVEMENTS,
   COMPANY_MANIFESTO_HIGHLIGHTS,
@@ -10,7 +9,6 @@ import {
 } from "@/data/company";
 import { useStudioClock } from "@/hooks/useStudioClock";
 import { PageShell } from "@/components/chrome/PageShell";
-import { Marquee } from "@/components/chrome/Marquee";
 import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { RatingBadges } from "@/components/ui/RatingBadges";
@@ -95,14 +93,17 @@ export function CompanyPageClient() {
                   </div>
                 ))}
               </div>
-              <a
-                className="pill-link group inline-flex w-fit items-center gap-2 rounded-full border border-line bg-paper px-[18px] py-[10px] text-[14.5px] font-medium transition-all duration-250 hover:border-ink hover:text-accent"
-                href="https://coderkube.com/about-us/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                className="pill-link pill-interactive group inline-flex w-fit items-center gap-2 rounded-full border border-line bg-paper px-[18px] py-[10px] text-[14.5px] font-medium hover:border-ink hover:text-accent"
+                href="/services"
               >
-                View agency brochure <LucideIcon name="arrow-up-right" size={14} />
-              </a>
+                <span>Explore all capabilities</span>
+                <LucideIcon
+                  name="arrow-right"
+                  size={14}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+              </Link>
             </aside>
           </div>
         </section>

@@ -94,6 +94,16 @@ export function BriefBuilderSection({
     }
   };
 
+  const mappedContactService = selectedServices.includes("E-commerce Development")
+    ? "Shopify / E-Commerce"
+    : selectedServices.includes("UI/UX Design")
+      ? "UI/UX Design"
+      : selectedServices.includes("SEO")
+        ? "SEO & Digital Marketing"
+        : "Web Development";
+
+  const sendHref = `/contact-us?service=${encodeURIComponent(mappedContactService)}&timeline=${encodeURIComponent(timeline)}&brief=${encodeURIComponent(briefSentence)}#inquiry`;
+
   return (
     <section
       className="border-t border-line px-[5vw] py-[clamp(70px,10vh,110px)]"
@@ -119,7 +129,7 @@ export function BriefBuilderSection({
                   type="button"
                   onClick={() => onToggleService(opt)}
                   className={cn(
-                    "cursor-pointer rounded-full border px-5 py-[9px] text-[16px] font-medium transition-all duration-300",
+                    "pill-interactive cursor-pointer rounded-full border px-5 py-[9px] text-[16px] font-medium",
                     active
                       ? "border-ink bg-ink text-white"
                       : "border-line text-ink hover:border-ink"
@@ -143,7 +153,7 @@ export function BriefBuilderSection({
                   type="button"
                   onClick={() => setTimeline(opt)}
                   className={cn(
-                    "cursor-pointer rounded-full border px-5 py-[9px] text-[16px] font-medium transition-all duration-300",
+                    "pill-interactive cursor-pointer rounded-full border px-5 py-[9px] text-[16px] font-medium",
                     active
                       ? "border-ink bg-ink text-white"
                       : "border-line text-ink hover:border-ink"
@@ -195,10 +205,9 @@ export function BriefBuilderSection({
           <div className="flex flex-wrap items-center gap-3">
             <CtaButton
               id="go"
-              href="https://coderkube.com/get-a-quote/"
+              href={sendHref}
               label="Send this brief"
               variant="light-soft"
-              external
               className="m-0 self-start"
               onClick={() => {
                 void handleCopy(false);

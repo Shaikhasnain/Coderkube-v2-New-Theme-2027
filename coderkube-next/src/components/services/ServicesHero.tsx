@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { setPointerVars } from "@/utils/pointer";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { RollText } from "@/components/ui/RollText";
+import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
 export function ServicesHero() {
@@ -64,7 +67,20 @@ export function ServicesHero() {
             Strategy, UI/UX craft, full-stack engineering, and growth systems
             under one roof—tailored to drive measurable results.
           </p>
-          <CtaButton href="/#quote" label="Start a project" />
+          <div className="flex flex-wrap items-center gap-3">
+            <CtaButton href="/#quote" label="Start a project" />
+            <Link
+              href="/hire-developers"
+              className="pill-interactive group inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink hover:border-ink hover:text-accent"
+            >
+              <RollText label="Hire developers" />
+              <LucideIcon
+                name="arrow-right"
+                size={14}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     </header>

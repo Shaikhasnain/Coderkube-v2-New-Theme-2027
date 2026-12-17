@@ -61,7 +61,18 @@ export function CaseStudyDetailClient({ study }: { study: CaseStudyItem }) {
               {study.headline}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <CtaButton href="/contact-us" label="Start a similar build" />
+              <CtaButton
+                href={`/contact-us?service=${encodeURIComponent(
+                  study.categories.includes("mobile")
+                    ? "Mobile Apps"
+                    : study.categories.includes("uiux")
+                      ? "UI/UX Design"
+                      : "Web Development"
+                )}&brief=${encodeURIComponent(
+                  `Interested in a build similar to ${study.title} (${study.domain}).`
+                )}#inquiry`}
+                label="Start a similar build"
+              />
               <Link
                 href="/case-studies"
                 className="pill-interactive group inline-flex h-[46px] items-center gap-2 rounded-full border border-line bg-paper px-5 text-[14.5px] font-medium text-ink hover:border-ink hover:text-accent"

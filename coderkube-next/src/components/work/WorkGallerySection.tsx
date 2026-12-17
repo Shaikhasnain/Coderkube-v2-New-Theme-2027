@@ -275,10 +275,9 @@ export function WorkGallerySection() {
           Flutter, and custom APIs globally.
         </p>
         <CtaButton
-          href="https://coderkube.com/portfolio/"
-          label="Explore full portfolio"
+          href="/case-studies"
+          label="Explore case studies"
           variant="light"
-          external
         />
       </div>
     </section>

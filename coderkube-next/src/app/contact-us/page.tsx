@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ContactPageClient } from "@/components/contact/ContactPageClient";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactUsPage() {
-  return <ContactPageClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+      <ContactPageClient />
+    </Suspense>
+  );
 }

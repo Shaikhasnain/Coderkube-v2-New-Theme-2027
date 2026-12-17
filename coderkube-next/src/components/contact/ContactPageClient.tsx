@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { HOME_TOP_MARQUEE } from "@/data/site";
 import {
   CONTACT_CHANNELS,
@@ -18,6 +19,7 @@ import { BridgeLink } from "@/components/chrome/BridgeLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BrandCube } from "@/components/ui/BrandCube";
 import { SplitHeading } from "@/components/ui/SplitHeading";
+import { RollText } from "@/components/ui/RollText";
 import { LucideIcon } from "@/components/ui/LucideIcon";
 import { BreadcrumbPill, StatusMeta } from "@/components/ui/StatusMeta";
 
@@ -26,6 +28,7 @@ const CONTACT_TZ = ["Asia/Kolkata", "Australia/Sydney"];
 export function ContactPageClient() {
   const { canHover } = useSmoothScroll();
   const times = useStudioClock(CONTACT_TZ);
+  const searchParams = useSearchParams();
 
   const [selectedService, setSelectedService] = useState(INQUIRY_SERVICES[0]);
   const [selectedBudget, setSelectedBudget] = useState(INQUIRY_BUDGETS[1]);
@@ -34,10 +37,48 @@ export function ContactPageClient() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    const serviceParam = searchParams.get("service");
+    const briefParam = searchParams.get("brief");
+    const timelineParam = searchParams.get("timeline");
+
+    if (serviceParam) {
+      const matched = INQUIRY_SERVICES.find(
+        (item) => item.toLowerCase() === serviceParam.toLowerCase()
+      );
+      if (matched) setSelectedService(matched);
+    }
+
+    if (briefParam) {
+      setMessage((prev) =>
+        prev.trim()
+          ? prev
+          : timelineParam
+            ? `${briefParam}\nTarget timeline: ${timelineParam}`
+            : briefParam
+      );
+    }
+  }, [searchParams]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
   };
+
+  const compiledBrief = [
+    `Hi CoderKube Team,`,
+    name ? `Name: ${name}` : null,
+    email ? `Email: ${email}` : null,
+    `Service: ${selectedService}`,
+    `Estimated Budget: ${selectedBudget}`,
+    message ? `Details: ${message}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const whatsappHref = `https://wa.me/918951645105?text=${encodeURIComponent(
+    compiledBrief
+  )}`;
 
   return (
     <PageShell route="contact-us" pageClassName="page-contact-us">
@@ -188,7 +229,7 @@ export function ContactPageClient() {
                           setSubmitted(false);
                         }}
                         className={cn(
-                          "cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors",
+                          "pill-interactive cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-medium",
                           active
                             ? "border-accent bg-accent text-white"
                             : "border-white/18 text-white/80 hover:border-white/50 hover:text-white"
@@ -253,24 +294,41 @@ export function ContactPageClient() {
                   type="submit"
                   className="cta group inline-flex cursor-pointer items-center gap-[14px] rounded-full bg-paper py-2 pr-2 pl-5 text-[15px] font-medium leading-none tracking-[-0.01em] text-ink transition-colors duration-300 hover:bg-accent hover:text-white"
                 >
-                  <span>Send inquiry</span>
+                  <RollText label="Send inquiry" />
                   <span
-                    className="btn-ico inline-grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-ink text-white transition-colors duration-300 group-hover:bg-white group-hover:text-accent"
+                    className="btn-ico inline-grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-ink text-white transition-all duration-350 ease-[cubic-bezier(.22,1,.36,1)] group-hover:bg-white group-hover:text-accent"
                     aria-hidden="true"
                   >
-                    <LucideIcon name="arrow-right" size={14} />
+                    <LucideIcon
+                      name="arrow-right"
+                      size={14}
+                      className="transition-transform duration-360 ease-[cubic-bezier(.22,1,.36,1)]"
+                    />
                   </span>
                 </button>
 
-                <span
-                  role="status"
-                  aria-live="polite"
-                  className="text-[13.5px] text-[#96a7ff]"
-                >
-                  {submitted
-                    ? `Brief prepared for ${name || "your project"} (${selectedService} · ${selectedBudget}). Reach us directly on WhatsApp or +91 89516 45105 for instant scheduling.`
-                    : "Direct response within 1 business day."}
-                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    className="text-[13.5px] text-accent-soft"
+                  >
+                    {submitted
+                      ? `Brief prepared for ${name || "your project"} (${selectedService} · ${selectedBudget}).`
+                      : "Direct response within 1 business day."}
+                  </span>
+                  {submitted ? (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pill-interactive inline-flex items-center gap-1.5 rounded-full border border-accent-soft/50 bg-accent/20 px-3.5 py-1.5 text-[12.5px] font-medium text-white hover:border-white hover:bg-accent"
+                    >
+                      <span>Send via WhatsApp</span>
+                      <LucideIcon name="arrow-up-right" size={13} />
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </form>
           </div>
@@ -283,7 +341,7 @@ export function ContactPageClient() {
           <h2 className="sr-only">Global Studios</h2>
           <div className="grid grid-cols-2 gap-6 max-[760px]:grid-cols-1">
             <div className="rounded-[22px] border border-line bg-surface-soft p-7">
-              <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#c83b07]">
+              <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-ember">
                 India Headquarters
               </span>
               <h3 className="mt-2 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-medium tracking-[-0.03em] text-ink">

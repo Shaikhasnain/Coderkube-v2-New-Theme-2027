@@ -23,9 +23,12 @@ interface PageShellProps {
     | "page-portfolio"
     | "page-case-studies"
     | "page-services"
+    | "page-hire-developers"
     | "page-career"
     | "page-blogs"
     | "page-contact-us"
+    | "page-legal"
+    | "page-site-map"
     | "page-work";
   heroDark?: boolean;
   children: React.ReactNode;
